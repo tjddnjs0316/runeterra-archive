@@ -1,0 +1,29 @@
+import { useEffect, useState } from 'react';
+
+/*
+    주소(#) 로 화면을 나눈다. 새로고침해도 보던 화면이 그대로 나오고, 링크를 복사해 보낼 수 있다.
+      #/                  표지
+      #/champions/Ahri    챔피언
+      #/regions           지역 목록
+      #/regions/ionia     지역 페이지
+      #/timeline          연대기
+    # 뒤는 서버로 보내지지 않아서, 어디에 배포해도 서버 설정 없이 동작한다.
+*/
+function readRoute() {
+    const [page, id] = window.location.hash.replace(/^#\/?/, '').split('/');
+    return {page: page || 'home', id: id || null};
+}
+
+export function go(path) {
+    window.location.hash = path;
+}
+
+export function useRoute() {
+    const [route, setRoute] = useState(readRoute);
+    useEffect(() => {
+        const onChange = () => setRoute(readRoute());
+        window.addEventListener('hashchange', onChange);
+        return () => window.removeEventListener('hashchange', onChange);
+    }, []);
+    return route;
+}

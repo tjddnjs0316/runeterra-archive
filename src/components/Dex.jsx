@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import ChampionCard from './ChampionCard.jsx';
+import { sortRegions } from './Regions.jsx';
 import { TAG_KO, iconUrl, loadChampionDetail, matchName, voiceUrl } from '../lol/api.js';
 
 // 이 브라우저가 ogg(Vorbis) 소리를 재생할 수 있는지. 빈 글자('')면 못 한다.
@@ -18,6 +20,7 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
 
     // useRef: 화면에 그려진 DOM 요소(오른쪽 카드 영역)를 가리킨다. 값이 바뀌어도 다시 렌더링되지 않는다.
     const mainRef = useRef(null);
+    const gridRef = useRef(null);   // 왼쪽 아이콘 목록
 
     const current = champions[index];
     const champId = current.id;
@@ -29,15 +32,6 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
         && (role === '' || c.tags.includes(role))
         && (region === '' || c.faction === region)
     );
-
-    // 지역 버튼 목록: 가나다순, '무소속'은 맨 뒤
-    const regionList = factions
-        ? Object.values(factions).sort((a, b) => {
-            if (a.slug === 'unaffiliated') return 1;
-            if (b.slug === 'unaffiliated') return -1;
-            return a.name.localeCompare(b.name, 'ko');
-        })
-        : [];
 
     /*
         선택 대사 재생
@@ -90,6 +84,18 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
         if (filtered.length > 0) selectChampion(filtered[0]);
     }
 
+    // 링크로 들어오거나 이전/다음으로 넘겼을 때, 목록 안에서 지금 챔피언이 보이는 곳까지 스크롤한다.
+    // scrollIntoView 는 페이지까지 같이 움직이므로 목록의 스크롤 값만 직접 바꾼다.
+    useEffect(() => {
+        const grid = gridRef.current;
+        const active = grid?.querySelector('.active');
+        if (!active) return;
+        const box = grid.getBoundingClientRect();
+        const item = active.getBoundingClientRect();
+        if (item.top < box.top || item.bottom > box.bottom) grid.scrollTop += item.top - box.top - box.height / 2;
+        if (item.left < box.left || item.right > box.right) grid.scrollLeft += item.left - box.left - box.width / 2;
+    }, [champId]);
+
     // 선택된 챔피언이 바뀔 때마다 상세 정보(스킬·스킨 + 유니버스 스토리)를 요청한다.
     useEffect(() => {
         let ignore = false;
@@ -103,64 +109,66 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
     return (
         <div className="layout">
             <aside className="sidebar">
-                <div className="panel nav">
-                    <button className="btn" onClick={() => goTo(index - 1)} disabled={index === 0}>← 이전</button>
-                    <span className="pos"><b>{index + 1}</b> / {champions.length}</span>
-                    <button className="btn" onClick={() => goTo(index + 1)} disabled={index === champions.length - 1}>다음 →</button>
-                </div>
-
-                <div className="panel">
+                <div className="picker">
                     {/* input 이 하나뿐인 form 은 submit 버튼이 없어도 엔터를 누르면 onSubmit 이 실행된다. */}
                     <form className="search" onSubmit={handleSubmit}>
-                        <span className="muted">⌕</span>
+                        <Search size={16} strokeWidth={1.5} aria-hidden="true"/>
                         <input
                             value={search}
                             onChange={e => setSearch(e.target.value)}
-                            placeholder="챔피언 검색 (예: 오공, wukong)"
+                            placeholder="오공, wukong"
+                            aria-label="챔피언 검색"
                         />
-                        {search && <button type="button" className="icon-btn" onClick={() => setSearch('')} aria-label="지우기">✕</button>}
-                        <span className="count">{filtered.length}명</span>
+                        {search && (
+                            <button type="button" className="icon-btn" onClick={() => setSearch('')} aria-label="검색어 지우기">
+                                <X size={16} strokeWidth={1.5}/>
+                            </button>
+                        )}
                     </form>
 
-                    <div className="filter-label">역할</div>
-                    <div className="chips">
-                        {['', ...Object.keys(TAG_KO)].map(tag => (
-                            <button key={tag || 'all'} className={role === tag ? 'chip active' : 'chip'} onClick={() => setRole(tag)}>
-                                {tag === '' ? '전체' : TAG_KO[tag]}
-                            </button>
-                        ))}
+                    <div className="filters">
+                        <select value={role} onChange={e => setRole(e.target.value)} aria-label="역할">
+                            <option value="">모든 역할</option>
+                            {Object.entries(TAG_KO).map(([tag, label]) => <option key={tag} value={tag}>{label}</option>)}
+                        </select>
+                        {factions && (
+                            <select value={region} onChange={e => setRegion(e.target.value)} aria-label="지역">
+                                <option value="">모든 지역</option>
+                                {sortRegions(factions).map(f => (
+                                    <option key={f.slug} value={f.slug}>
+                                        {f.name} ({champions.filter(c => c.faction === f.slug).length})
+                                    </option>
+                                ))}
+                            </select>
+                        )}
                     </div>
 
-                    {factions && (
-                        <>
-                            <div className="filter-label">지역</div>
-                            <div className="chips">
-                                <button className={region === '' ? 'chip active' : 'chip'} onClick={() => setRegion('')}>전체</button>
-                                {regionList.map(f => (
-                                    <button key={f.slug} className={region === f.slug ? 'chip active' : 'chip'} onClick={() => setRegion(f.slug)}>
-                                        {f.name}<span className="n">{champions.filter(c => c.faction === f.slug).length}</span>
-                                    </button>
-                                ))}
-                            </div>
-                        </>
-                    )}
+                    <div className="nav">
+                        <span className="count">
+                            {filtered.length === champions.length ? `${index + 1} / ${champions.length}` : `${filtered.length}명 찾음`}
+                        </span>
+                        <button className="icon-btn" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="이전 챔피언">
+                            <ChevronLeft size={18} strokeWidth={1.5}/>
+                        </button>
+                        <button className="icon-btn" onClick={() => goTo(index + 1)} disabled={index === champions.length - 1} aria-label="다음 챔피언">
+                            <ChevronRight size={18} strokeWidth={1.5}/>
+                        </button>
+                    </div>
                 </div>
 
-                <div className="panel grid-panel">
-                    <div className="champ-grid">
-                        {filtered.length === 0 && <p className="muted empty">검색 결과가 없습니다.</p>}
-                        {filtered.map(c => (
-                            <button
-                                key={c.id}
-                                className={c.id === champId ? 'champ active' : 'champ'}
-                                onClick={() => selectChampion(c)}
-                                title={`${c.name} (${c.enName})`}
-                            >
-                                <img src={iconUrl(c)} alt={c.name} loading="lazy"/>
-                                <span>{c.name}</span>
-                            </button>
-                        ))}
-                    </div>
+                <div className="champ-grid" ref={gridRef}>
+                    {filtered.length === 0 && <p className="muted empty">조건에 맞는 챔피언이 없어요.</p>}
+                    {filtered.map(c => (
+                        <button
+                            key={c.id}
+                            className={c.id === champId ? 'champ active' : 'champ'}
+                            onClick={() => selectChampion(c)}
+                            title={`${c.name} (${c.enName})`}
+                        >
+                            <img src={iconUrl(c)} alt="" loading="lazy"/>
+                            <span>{c.name}</span>
+                        </button>
+                    ))}
                 </div>
             </aside>
 
@@ -168,9 +176,9 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
                 {/* 아직 응답이 오지 않았거나, 이전 챔피언의 데이터라면 로딩 문구를 보여준다. */}
                 {/* key 가 바뀌면 ChampionCard 를 새로 만든다. 다른 챔피언으로 넘어가면 선택한 스킨·펼친 스토리가 처음 값으로 돌아간다. */}
                 {champion?.id !== champId ? (
-                    <div className="panel center-msg"><div className="spinner"/>불러오는 중...</div>
+                    <div className="center-msg"><div className="spinner"/>불러오는 중</div>
                 ) : champion.failed ? (
-                    <div className="panel center-msg">상세 정보를 불러오지 못했어요. 다른 챔피언을 눌렀다가 다시 시도해 주세요.</div>
+                    <div className="center-msg">상세 정보를 불러오지 못했어요. 다른 챔피언을 눌렀다가 다시 시도해 주세요.</div>
                 ) : (
                     <ChampionCard
                         key={champion.id}

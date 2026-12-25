@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Music, Pause, Play, X } from 'lucide-react';
 
 const VOLUME_STORE = 'lol-music-volume';
 
@@ -74,7 +75,7 @@ export default function MusicPlayer({music, autoPlay}) {
             {open ? (
                 <div className="music-player">
                     <button className={playing ? 'music-play playing' : 'music-play'} onClick={toggle} aria-label={playing ? '일시정지' : '재생'}>
-                        {playing ? '❚❚' : '▶'}
+                        {playing ? <Pause size={16} strokeWidth={1.5}/> : <Play size={16} strokeWidth={1.5}/>}
                     </button>
                     <div className="music-info">
                         <small>배경음악</small>
@@ -90,10 +91,10 @@ export default function MusicPlayer({music, autoPlay}) {
                         onChange={e => setVolume(Number(e.target.value))}
                         aria-label="음량"
                     />
-                    <button className="music-close" onClick={close} aria-label="배경음악 끄기">✕</button>
+                    <button className="music-close" onClick={close} aria-label="배경음악 끄기"><X size={16} strokeWidth={1.5}/></button>
                 </div>
             ) : (
-                <button className="music-reopen" onClick={reopen}>♪ 배경음악</button>
+                <button className="music-reopen" onClick={reopen}><Music size={16} strokeWidth={1.5} aria-hidden="true"/>배경음악</button>
             )}
         </>
     );

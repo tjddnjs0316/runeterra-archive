@@ -17,14 +17,17 @@ npm run stories # 지역별 단편 소설 목록(src/lol/stories.json) 다시 �
 ```
 src/
   main.jsx               시작점
-  App.jsx                머리말·탭(챔피언/지역)·소리 설정, 목록 요청
+  App.jsx                머리말·탭·소리 설정, 목록 요청, 주소에 맞는 화면 고르기
   styles.css             전체 스타일
   lol/api.js             Data Dragon·유니버스 요청, 공통 도구
+  lol/route.js           주소(#/champions/Ahri 등)로 화면 나누기
+  lol/regionColor.js     지역별 강조색
   lol/relations.json     챔피언 사이의 관계 설명
   lol/stories.json       단편 소설 목록 (npm run stories 로 생성)
   lol/timeline.js        연대기 사건 데이터
   lol/regionMusic.js     지역 배경음악 (유튜브 영상 id)
   components/
+    Home.jsx             표지
     Dex.jsx              도감 (검색·필터·목록)
     ChampionCard.jsx     챔피언 상세 카드 (세계관·관계·소설·스킬·스킨)
     Regions.jsx          지역 목록 + 지역 페이지
@@ -33,6 +36,14 @@ src/
 scripts/build-stories.mjs  소설 목록 생성 스크립트
 lol.jsx                  수업용 원본 (한 파일 버전, 앱에서는 쓰지 않음)
 ```
+
+## 주소
+
+챔피언과 지역마다 주소가 따로 있어서 링크로 보낼 수 있다.
+
+- `#/champions/Ahri` 챔피언 (Data Dragon 영문 id)
+- `#/regions/ionia` 지역
+- `#/timeline` 연대기
 
 ## 데이터
 

@@ -30,6 +30,12 @@ export const loadingUrl = (id, num = 0) => `${CDN}/img/champion/loading/${id}_${
 export const passiveUrl = file => `${CDN}/${version}/img/passive/${file}`;
 export const spellUrl = file => `${CDN}/${version}/img/spell/${file}`;
 
+// 유니버스 그림은 원본이 1MB 를 넘기도 해서, 필요한 너비로 줄여서 받는다. (이미지 서버가 w 값을 지원한다)
+export function sizedImage(url, width) {
+    if (!url?.includes('cmsassets.rgpub.io')) return url;
+    return `${url}${url.includes('?') ? '&' : '?'}w=${width}&q=80&auto=format`;
+}
+
 // 챔피언 선택 대사 (한국어 음성)
 // Data Dragon 에는 소리가 없어서, 게임 파일을 공개하는 CommunityDragon 의 파일을 쓴다.
 // 파일 이름은 영문 id 가 아니라 숫자 key 이다. (가렌 = 86) key 는 champion.json 에 들어 있다.
@@ -57,9 +63,14 @@ const UNAFFILIATED = {
     image: null,
 };
 
-// HTML 태그를 지우고 글자만 남긴다.
+// HTML 태그를 지우고 글자만 남긴다. &nbsp; 같은 HTML 기호도 원래 글자로 바꾼다.
+const ENTITIES = {nbsp: ' ', amp: '&', quot: '"', lt: '<', gt: '>', '#39': "'"};
 export function stripTags(text = '') {
-    return text.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').trim();
+    return text
+        .replace(/<br\s*\/?>/gi, ' ')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&(nbsp|amp|quot|lt|gt|#39);/g, (_, name) => ENTITIES[name])
+        .trim();
 }
 
 // "<p>문단1</p><p>문단2</p>" → ['문단1', '문단2']

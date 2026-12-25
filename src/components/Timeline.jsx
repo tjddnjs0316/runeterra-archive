@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { ArrowRight, BookOpen } from 'lucide-react';
 import { ERAS, TIMELINE } from '../lol/timeline.js';
 import { iconUrl, loadStories } from '../lol/api.js';
+import { regionColor } from '../lol/regionColor.js';
 import { sortRegions } from './Regions.jsx';
 
 /*
@@ -48,7 +50,7 @@ export default function Timeline({champions, factions, onOpenChampion, onOpenReg
     }
 
     return (
-        <div className="timeline-page">
+        <div className="page timeline-page">
             <div className="page-intro">
                 <h2>룬테라 연대기</h2>
                 <p className="muted">라이엇은 정확한 연도를 거의 밝히지 않아서, 공식 설정의 시대 순서대로 정리했어요. 지역을 여러 개 고르면 서로 얽힌 사건을 따라갈 수 있어요.</p>
@@ -74,18 +76,19 @@ export default function Timeline({champions, factions, onOpenChampion, onOpenReg
                     return (
                         <li key={era} className="era">
                             <h3 className="era-title">{era}</h3>
+                            <div className="era-events">
                             {events.map(e => {
                                 const cross = selected.length > 1 && selected.filter(s => e.regions.includes(s)).length > 1;
                                 const related = storiesFor(e);
                                 return (
-                                    <article key={e.id} id={`event-${e.id}`} className={flash === e.id ? 'event flash' : 'event'}>
+                                    <article key={e.id} id={`event-${e.id}`} className={flash === e.id ? 'event flash' : 'event'} style={{'--accent': regionColor(e.regions[0])}}>
                                         <div className="event-head">
                                             <h4>{e.title}</h4>
                                             {cross && <span className="cross-badge">교차</span>}
                                         </div>
-                                        <div className="chips">
+                                        <div className="event-regions">
                                             {e.regions.map(r => (
-                                                <button key={r} className="chip" onClick={() => onOpenRegion(r)}>{regionName(r)}</button>
+                                                <button key={r} className="region-link" style={{'--accent': regionColor(r)}} onClick={() => onOpenRegion(r)}>{regionName(r)}</button>
                                             ))}
                                         </div>
                                         <p>{e.summary}</p>
@@ -103,7 +106,7 @@ export default function Timeline({champions, factions, onOpenChampion, onOpenReg
                                             <div className="event-stories">
                                                 <span className="muted small">관련 소설</span>
                                                 {related.map(s => (
-                                                    <button key={s.slug} className="story-chip" onClick={() => onOpenStory(s)}>📖 {s.title}</button>
+                                                    <button key={s.slug} className="story-chip" onClick={() => onOpenStory(s)}><BookOpen size={16} strokeWidth={1.5} aria-hidden="true"/>{s.title}</button>
                                                 ))}
                                             </div>
                                         )}
@@ -112,13 +115,14 @@ export default function Timeline({champions, factions, onOpenChampion, onOpenReg
                                             <div className="event-links">
                                                 <span className="muted small">이어지는 사건</span>
                                                 {e.links.map(id => (
-                                                    <button key={id} className="link-btn" onClick={() => jumpTo(id)}>→ {eventById[id].title}</button>
+                                                    <button key={id} className="link-btn" onClick={() => jumpTo(id)}><ArrowRight size={16} strokeWidth={1.5} aria-hidden="true"/>{eventById[id].title}</button>
                                                 ))}
                                             </div>
                                         )}
                                     </article>
                                 );
                             })}
+                            </div>
                         </li>
                     );
                 })}

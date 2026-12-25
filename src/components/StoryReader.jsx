@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { loadStory } from '../lol/api.js';
+import { ArrowUpRight, X } from 'lucide-react';
+import { loadStory, sizedImage } from '../lol/api.js';
 import { REGION_MUSIC } from '../lol/regionMusic.js';
 import MusicPlayer from './MusicPlayer.jsx';
 
@@ -41,17 +42,17 @@ export default function StoryReader({story, onClose, soundOn}) {
         {/* 바깥 어두운 부분을 누르면 닫히고, 안쪽(article)을 누를 때는 닫히지 않게 stopPropagation */}
         <div className="reader-backdrop" onClick={onClose}>
             <article className="reader" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={story.title}>
-                <button className="reader-close" onClick={onClose} aria-label="닫기">✕</button>
-                <div className="reader-hero" style={{backgroundImage: `url("${story.image}")`}}>
+                <button className="reader-close" onClick={onClose} aria-label="닫기"><X size={18} strokeWidth={1.5}/></button>
+                <div className="reader-hero" style={{backgroundImage: `url("${sizedImage(story.image, 1200)}")`}}>
                     <div>
-                        <p className="eyebrow">단편 소설 · {story.minutes}분</p>
                         <h2>{story.title}</h2>
+                        <p className="muted small">단편 소설, 읽는 데 {story.minutes}분</p>
                     </div>
                 </div>
 
                 <div className="reader-body">
                     {failed && <p className="muted">이야기를 불러오지 못했어요.</p>}
-                    {!data && !failed && <div className="center-msg"><div className="spinner"/>이야기를 불러오는 중...</div>}
+                    {!data && !failed && <div className="center-msg"><div className="spinner"/>이야기를 불러오는 중</div>}
                     {data?.sections.map((sec, i) => (
                         <section key={i}>
                             {sec.title && <h3>{sec.title}</h3>}
@@ -64,7 +65,7 @@ export default function StoryReader({story, onClose, soundOn}) {
                     ))}
                     {data && (
                         <a className="link" href={`https://universe.leagueoflegends.com/ko_KR/story/${story.slug}/`} target="_blank" rel="noreferrer">
-                            유니버스에서 원문 보기 ↗
+                            유니버스에서 원문 보기<ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true"/>
                         </a>
                     )}
                 </div>
