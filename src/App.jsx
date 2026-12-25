@@ -165,6 +165,7 @@ export default function App() {
             )}
             {page === 'timeline' && (
                 <Timeline
+                    focusId={route.id}
                     champions={champions}
                     factions={factions}
                     onOpenChampion={openChampion}

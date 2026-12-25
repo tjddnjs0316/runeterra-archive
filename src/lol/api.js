@@ -1,6 +1,6 @@
 /*
     데이터 요청과 공통 도구를 모아 둔 파일
-    [Data Dragon] https://developer.riotgames.com/docs/lol#data-dragon : 이름, 칭호, 역할, 스탯, 스킬, 스킨 이미지
+    [Data Dragon] https://developer.riotgames.com/docs/lol#data-dragon : 이름, 칭호, 역할, 원화
     [유니버스]   https://universe.leagueoflegends.com/ko_KR/        : 소속 지역, 지역 소개, 전체 스토리, 대표 대사, 관련 챔피언
                  (공식 문서가 있는 API 는 아니라서, 실패해도 도감은 보이게 만든다.)
 */
@@ -26,9 +26,6 @@ export async function loadVersion() {
 // 이미지 주소 만들기
 export const iconUrl = c => `${CDN}/${version}/img/champion/${c.image.full}`;
 export const splashUrl = (id, num = 0) => `${CDN}/img/champion/splash/${id}_${num}.jpg`;
-export const loadingUrl = (id, num = 0) => `${CDN}/img/champion/loading/${id}_${num}.jpg`;
-export const passiveUrl = file => `${CDN}/${version}/img/passive/${file}`;
-export const spellUrl = file => `${CDN}/${version}/img/spell/${file}`;
 
 // 유니버스 그림은 원본이 1MB 를 넘기도 해서, 필요한 너비로 줄여서 받는다. (이미지 서버가 w 값을 지원한다)
 export function sizedImage(url, width) {
@@ -202,7 +199,7 @@ export async function loadStory(slug) {
     };
 }
 
-// 챔피언 상세 (스킬·스킨)만 요청
+// 챔피언 상세 (칭호·짧은 이야기)만 요청
 export async function loadChampionData(id) {
     const json = await fetch(`${CDN}/${version}/data/${LANG}/champion/${id}.json`).then(res => res.json());
     return json.data[id];

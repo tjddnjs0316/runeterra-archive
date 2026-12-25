@@ -11,14 +11,20 @@ import { sortRegions } from './Regions.jsx';
     - "이어지는 사건"을 누르면 그 사건으로 스크롤하고 잠깐 빛나게 한다.
     - 사건에 나오는 챔피언과 지역이 같은 단편 소설을 몇 편 붙여 준다.
 */
-export default function Timeline({champions, factions, onOpenChampion, onOpenRegion, onOpenStory}) {
+export default function Timeline({focusId, champions, factions, onOpenChampion, onOpenRegion, onOpenStory}) {
     const [selected, setSelected] = useState([]);   // 고른 지역 slug 들 ([] = 전체)
     const [flash, setFlash] = useState(null);       // 잠깐 강조할 사건 id
     const [stories, setStories] = useState([]);
+    const [ready, setReady] = useState(false);      // 소설 목록까지 붙어서 사건들의 높이가 정해졌는지
 
     useEffect(() => {
-        loadStories().then(setStories).catch(() => {});
+        loadStories().then(setStories).catch(() => {}).finally(() => setReady(true));
     }, []);
+
+    // 주소에 사건이 적혀 있으면(챔피언 화면에서 넘어온 경우) 그 사건으로 이동한다.
+    useEffect(() => {
+        if (ready && eventById[focusId]) jumpTo(focusId);
+    }, [ready, focusId]);
 
     const byId = Object.fromEntries(champions.map(c => [c.id, c]));
     const eventById = Object.fromEntries(TIMELINE.map(e => [e.id, e]));

@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
       #/regions           지역 목록
       #/regions/ionia     지역 페이지
       #/timeline          연대기
+      #/timeline/icathia  연대기의 한 사건
     # 뒤는 서버로 보내지지 않아서, 어디에 배포해도 서버 설정 없이 동작한다.
 */
 function readRoute() {
