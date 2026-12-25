@@ -2,10 +2,8 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Play } from 'lucide-react';
 import { iconUrl, loadFaction, loadStories, sizedImage } from '../lol/api.js';
 import { regionColor } from '../lol/regionColor.js';
-import { REGION_MUSIC } from '../lol/regionMusic.js';
 import { TIMELINE } from '../lol/timeline.js';
 import EventList from './EventList.jsx';
-import MusicPlayer from './MusicPlayer.jsx';
 
 // 지역 순서: 가나다순, '무소속'은 맨 뒤
 export function sortRegions(factions) {
@@ -64,7 +62,7 @@ function RegionList({factions, champions, stories, onSelect}) {
 }
 
 // 지역 페이지
-function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpenStory, soundOn, storyOpen}) {
+function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpenStory}) {
     const [detail, setDetail] = useState(null);   // 유니버스 지역 상세 (무소속은 없음)
     const [showAll, setShowAll] = useState(false);
     const [showEvents, setShowEvents] = useState(false);
@@ -211,10 +209,6 @@ function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpen
 
             {detail?.failed && <p className="section muted">지역 상세 정보를 불러오지 못했어요.</p>}
 
-            {/* 배경음악이 있는 지역만. 지역 페이지를 나가면 컴포넌트가 사라지면서 음악도 멈춘다. */}
-            {/* 소설 창이 열려 있으면 소설 음악이 나오므로 지역 음악은 잠시 내린다. (두 곡이 겹치지 않게) */}
-            {REGION_MUSIC[faction.slug] && !storyOpen && <MusicPlayer music={REGION_MUSIC[faction.slug]} autoPlay={soundOn}/>}
-
             {/* 풍경 사진 크게 보기: 아무 데나 누르면 닫힌다. */}
             {photo && (
                 <div className="reader-backdrop" onClick={() => setPhoto(null)}>
@@ -232,7 +226,7 @@ function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpen
     지역 화면
     regionSlug 가 없으면 지역 목록, 있으면 그 지역 페이지를 보여준다. (App 이 regionSlug 를 가지고 있다)
 */
-export default function Regions({factions, champions, regionSlug, setRegionSlug, onOpenChampion, onOpenStory, soundOn, storyOpen}) {
+export default function Regions({factions, champions, regionSlug, setRegionSlug, onOpenChampion, onOpenStory}) {
     const [stories, setStories] = useState(null);
 
     useEffect(() => {
@@ -262,8 +256,6 @@ export default function Regions({factions, champions, regionSlug, setRegionSlug,
             onBack={() => setRegionSlug(null)}
             onOpenChampion={onOpenChampion}
             onOpenStory={onOpenStory}
-            soundOn={soundOn}
-            storyOpen={storyOpen}
         />
     );
 }

@@ -133,8 +133,8 @@ export default function App() {
                     className="sound-toggle"
                     onClick={() => setSoundOn(prev => !prev)}
                     aria-pressed={soundOn}
-                    aria-label="챔피언 대사와 배경음악 자동 재생"
-                    title="챔피언 대사와 배경음악 자동 재생"
+                    aria-label="챔피언 대사 자동 재생"
+                    title="챔피언 대사 자동 재생"
                 >
                     {soundOn ? <Volume2 size={18} strokeWidth={1.5}/> : <VolumeX size={18} strokeWidth={1.5}/>}
                     <span>{soundOn ? '소리 켜짐' : '소리 꺼짐'}</span>
@@ -165,8 +165,6 @@ export default function App() {
                     setRegionSlug={openRegion}
                     onOpenChampion={openChampion}
                     onOpenStory={setStory}
-                    soundOn={soundOn}
-                    storyOpen={story !== null}
                 />
             )}
             {page === 'relations' && <Relations centerId={route.id} champions={champions} factions={factions}/>}
@@ -181,7 +179,7 @@ export default function App() {
             )}
 
             <Footer/>
-            {story && <StoryReader story={story} onClose={() => setStory(null)} soundOn={soundOn}/>}
+            {story && <StoryReader story={story} onClose={() => setStory(null)}/>}
         </div>
     );
 }

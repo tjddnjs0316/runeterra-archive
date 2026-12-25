@@ -234,18 +234,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .photo-view img { max-width: 100%; max-height: 84vh; border-radius: 8px; }
 .photo-view figcaption { margin-top: 12px; font-size: 14px; color: var(--soft); }
 
-/* 배경음악 */
-.music-player, .music-reopen { position: fixed; right: 16px; bottom: 16px; z-index: 60; border: 1px solid var(--line); background: var(--raised); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); }
-.music-player { width: 336px; max-width: calc(100vw - 32px); display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; animation: rise 0.3s var(--ease); }
-.music-play { width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: var(--text); color: var(--deep); }
-.music-info { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.4; }
-.music-info small { font-size: 12px; color: var(--muted); }
-.music-info span { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.music-volume { width: 72px; accent-color: var(--text); }
-.music-close { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--soft); }
-.music-close:hover { color: var(--text); }
-.music-reopen { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 8px; font-size: 14px; }
-
 /* ───────────── 연대기 ───────────── */
 .text-btn { padding: 4px 0; border: 0; background: none; color: var(--soft); font-size: 14px; white-space: nowrap; }
 .text-btn:hover:not(:disabled) { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
