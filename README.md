@@ -53,13 +53,12 @@ lol.jsx                  수업용 원본 (한 파일 버전, 앱에서는 쓰�
 
 ## 배포
 
-GitHub Pages 로 배포한다. 내 컴퓨터에서 빌드한 `dist/` 를 `gh-pages` 브랜치에 올린다.
+https://runeterra-archive.vercel.app/
 
-```bash
-npm run deploy   # 빌드 + gh-pages 브랜치로 업로드 (1~2분 뒤 사이트에 반영)
-```
+Vercel 이 GitHub 저장소와 연결되어 있어서, `main` 브랜치에 push 하면 자동으로 빌드하고 배포한다.
+다른 브랜치에 push 하면 공개 사이트는 그대로 두고 미리보기 주소가 따로 생긴다.
 
-코드 저장(main 브랜치)은 따로 `git add` / `git commit` / `git push` 한다.
+예전 GitHub Pages 주소(https://tjddnjs0316.github.io/runeterra-archive/)는 자동으로 갱신되지 않는다. 거기에도 올리려면 `npm run deploy` 를 실행한다.
 
 - 화면 아래의 라이엇 안내문(팬 콘텐츠 정책)은 지우지 않는다.
 - 관계 설명은 나무위키(CC BY-NC-SA 2.0 KR)를 참고했으므로 출처 표시를 유지하고, 광고 등 영리 목적으로 쓰지 않는다.
