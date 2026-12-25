@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import Dex from './components/Dex.jsx';
 import Home from './components/Home.jsx';
+import Relations from './components/Relations.jsx';
 import Regions from './components/Regions.jsx';
 import StoryReader from './components/StoryReader.jsx';
 import Timeline from './components/Timeline.jsx';
 import { loadChampionList } from './lol/api.js';
 import { regionColor } from './lol/regionColor.js';
+import { TIMELINE } from './lol/timeline.js';
 import { go, useRoute } from './lol/route.js';
 
 const SOUND_STORE = 'lol-sound-on';
@@ -43,7 +45,7 @@ export default function App() {
     const [loadError, setLoadError] = useState(false);
 
     // 모르는 주소는 표지로 보낸다.
-    const page = ['champions', 'regions', 'timeline'].includes(route.page) ? route.page : 'home';
+    const page = ['champions', 'relations', 'regions', 'timeline'].includes(route.page) ? route.page : 'home';
 
     // 보고 있는 챔피언: 주소에 적힌 챔피언 → 없으면 마지막으로 본 챔피언 → 그것도 없으면 첫 번째
     const routeIndex = page === 'champions'
@@ -51,6 +53,7 @@ export default function App() {
         : -1;
     const index = routeIndex >= 0 ? routeIndex : lastIndex ?? 0;
     const champion = champions[index];
+    const centerChampion = page === 'relations' ? champions.find(c => c.id === route.id) : null;   // 관계도 가운데 인물
     const regionSlug = page === 'regions' ? route.id : null;
 
     const openChampion = c => go(`/champions/${c.id}`);
@@ -73,15 +76,17 @@ export default function App() {
 
     // 화면이 바뀌면 맨 위에서 시작하고, 열려 있던 소설은 닫는다. (챔피언끼리 넘길 때의 스크롤은 Dex 가 맡는다)
     useEffect(() => {
-        window.scrollTo(0, 0);
+        // 연대기는 지도로 돌아올 때 보던 자리를 복원해야 해서 Timeline 이 직접 맡는다.
+        if (page !== 'timeline') window.scrollTo(0, 0);
         setStory(null);
-    }, [page, regionSlug]);
+    }, [page, route.page === 'champions' ? null : route.id]);
 
     // 브라우저 탭 제목
     const pageName = {
         champions: champion?.name,
+        relations: centerChampion ? `${centerChampion.name}의 관계` : '관계도',
         regions: factions?.[regionSlug]?.name ?? '지역',
-        timeline: '연대기',
+        timeline: TIMELINE.find(e => e.id === route.id)?.title ?? '연대기',
     }[page];
     useEffect(() => {
         document.title = pageName ? `${pageName} | 룬테라 아카이브` : '룬테라 아카이브';
@@ -104,10 +109,11 @@ export default function App() {
     }
 
     // 강조색: 챔피언 화면은 소속 지역의 색, 지역 페이지는 그 지역의 색
-    const accent = regionColor(page === 'champions' ? champion.faction : regionSlug);
+    const accent = regionColor(page === 'champions' ? champion.faction : page === 'relations' ? centerChampion?.faction : regionSlug);
 
     const tabs = [
         ['champions', '챔피언', `#/champions/${champion.id}`],
+        ['relations', '관계도', '#/relations'],
         ['regions', '지역', '#/regions'],
         ['timeline', '연대기', '#/timeline'],
     ];
@@ -163,13 +169,13 @@ export default function App() {
                     storyOpen={story !== null}
                 />
             )}
+            {page === 'relations' && <Relations centerId={route.id} champions={champions} factions={factions}/>}
             {page === 'timeline' && (
                 <Timeline
-                    focusId={route.id}
+                    eventId={route.id}
                     champions={champions}
                     factions={factions}
                     onOpenChampion={openChampion}
-                    onOpenRegion={openRegion}
                     onOpenStory={setStory}
                 />
             )}

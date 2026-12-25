@@ -1,138 +1,143 @@
-import { useEffect, useState } from 'react';
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { ERAS, TIMELINE } from '../lol/timeline.js';
-import { iconUrl, loadStories } from '../lol/api.js';
+import { iconUrl } from '../lol/api.js';
+import { LANES, LANE_WIDTH, laneX } from '../lol/lanes.js';
 import { regionColor } from '../lol/regionColor.js';
-import { sortRegions } from './Regions.jsx';
+import EventPage from './EventPage.jsx';
 
 /*
     룬테라 연대기
-    - 지역 버튼을 여러 개 고를 수 있다. (예: 녹서스 + 아이오니아 → 두 지역의 사건만, 둘 다 얽힌 사건은 "교차" 표시)
-    - "이어지는 사건"을 누르면 그 사건으로 스크롤하고 잠깐 빛나게 한다.
-    - 사건에 나오는 챔피언과 지역이 같은 단편 소설을 몇 편 붙여 준다.
+    - eventId 가 없으면 연대기 지도, 있으면 그 사건 페이지를 보여준다. (#/timeline/사건id)
+    - 지도: 지역마다 세로줄이 하나씩 있고, 사건은 관련된 지역 줄 위에 점으로 찍힌다. 여러 지역이 얽히면 가로선으로 잇는다.
+    - 지역 이름을 누르면 그 지역 사건만, 인물을 고르면 그 인물이 겪은 사건만 남는다.
 */
-export default function Timeline({focusId, champions, factions, onOpenChampion, onOpenRegion, onOpenStory}) {
+export default function Timeline({eventId, champions, factions, onOpenChampion, onOpenStory}) {
     const [selected, setSelected] = useState([]);   // 고른 지역 slug 들 ([] = 전체)
-    const [flash, setFlash] = useState(null);       // 잠깐 강조할 사건 id
-    const [stories, setStories] = useState([]);
-    const [ready, setReady] = useState(false);      // 소설 목록까지 붙어서 사건들의 높이가 정해졌는지
+    const [person, setPerson] = useState('');       // 따라갈 인물 id ('' = 전체)
+    const scrollRef = useRef(0);                    // 사건을 열기 직전의 지도 스크롤 위치
 
-    useEffect(() => {
-        loadStories().then(setStories).catch(() => {}).finally(() => setReady(true));
-    }, []);
+    const event = TIMELINE.find(e => e.id === eventId);
 
-    // 주소에 사건이 적혀 있으면(챔피언 화면에서 넘어온 경우) 그 사건으로 이동한다.
-    useEffect(() => {
-        if (ready && eventById[focusId]) jumpTo(focusId);
-    }, [ready, focusId]);
+    // 사건을 열면 맨 위에서 시작하고, 지도로 돌아오면 보던 자리로 돌아간다.
+    useLayoutEffect(() => {
+        window.scrollTo(0, event ? 0 : scrollRef.current);
+    }, [event]);
+
+    if (event) {
+        return <EventPage key={event.id} event={event} champions={champions} factions={factions} onOpenChampion={onOpenChampion} onOpenStory={onOpenStory}/>;
+    }
 
     const byId = Object.fromEntries(champions.map(c => [c.id, c]));
-    const eventById = Object.fromEntries(TIMELINE.map(e => [e.id, e]));
     const regionName = slug => factions?.[slug]?.name ?? slug;
 
     // 지역 버튼: 누르면 넣고, 다시 누르면 뺀다.
-    function toggleRegion(slug) {
+    const toggleRegion = slug =>
         setSelected(prev => prev.includes(slug) ? prev.filter(s => s !== slug) : [...prev, slug]);
-    }
 
-    const visible = selected.length === 0
-        ? TIMELINE
-        : TIMELINE.filter(e => e.regions.some(r => selected.includes(r)));
+    const visible = TIMELINE.filter(e =>
+        (selected.length === 0 || e.regions.some(r => selected.includes(r)))
+        && (person === '' || e.champions.includes(person)));
 
-    function jumpTo(id) {
-        // 필터 때문에 안 보이는 사건이면 필터를 풀고 이동한다.
-        if (!visible.some(e => e.id === id)) setSelected([]);
-        setFlash(id);
-        setTimeout(() => document.getElementById(`event-${id}`)?.scrollIntoView({behavior: 'smooth', block: 'center'}), 50);
-        setTimeout(() => setFlash(null), 1800);
-    }
+    // 인물 목록: 사건에 한 번이라도 나오는 챔피언만, 가나다순 (champions 가 이미 가나다순이다)
+    const people = champions
+        .map(c => ({c, count: TIMELINE.filter(e => e.champions.includes(c.id)).length}))
+        .filter(p => p.count > 0);
 
-    // 사건과 관련된 소설: 사건 챔피언이 나오고, 지역도 겹치는 소설 (최신순 3편)
-    function storiesFor(e) {
-        const slugs = e.champions.map(id => byId[id]?.slug).filter(Boolean);
-        return stories
-            .filter(s => s.champions.some(c => slugs.includes(c)) && s.regions.some(r => e.regions.includes(r)))
-            .slice(0, 3);
-    }
+    const isOn = slug => selected.length === 0 || selected.includes(slug);
+
+    // 세로줄 14개는 배경 그라데이션 하나로 그린다. (줄마다 태그를 만들면 사건 수 × 14 개가 필요하다)
+    const laneLines = LANES.map(slug => {
+        const x = laneX(slug);
+        const color = `color-mix(in srgb, ${regionColor(slug)} ${isOn(slug) ? 45 : 10}%, transparent)`;
+        return `transparent ${x - 1}px, ${color} ${x - 1}px, ${color} ${x + 1}px, transparent ${x + 1}px`;
+    }).join(', ');
+
+    const jumpToEra = i => document.getElementById(`era-${i}`)?.scrollIntoView({behavior: 'smooth', block: 'start'});
 
     return (
-        <div className="page timeline-page">
+        <div className="page timeline-page" style={{'--lane': `${LANE_WIDTH}px`, '--lanes': LANES.length}}>
             <div className="page-intro">
                 <h2>룬테라 연대기</h2>
-                <p className="muted">라이엇은 정확한 연도를 거의 밝히지 않아서, 공식 설정의 시대 순서대로 정리했어요. 지역을 여러 개 고르면 서로 얽힌 사건을 따라갈 수 있어요.</p>
+                <p><span className="wide-only">세로줄은 지역, 점은 사건입니다. 여러 지역이 얽힌 사건은 줄 사이가 이어집니다. </span>라이엇은 정확한 연도를 거의 밝히지 않아 시대 순서로 정리했고, 같은 시대 안에서는 이어지는 이야기끼리 모았습니다.</p>
             </div>
 
-            {factions && (
-                <div className="chips timeline-filter">
-                    <button className={selected.length === 0 ? 'chip active' : 'chip'} onClick={() => setSelected([])}>전체</button>
-                    {sortRegions(factions).map(f => (
-                        <button key={f.slug} className={selected.includes(f.slug) ? 'chip active' : 'chip'} onClick={() => toggleRegion(f.slug)}>
-                            {f.name}
+            <div className="map-head">
+                <div className="lane-names" role="group" aria-label="지역으로 거르기">
+                    {LANES.map(slug => (
+                        <button
+                            key={slug}
+                            style={{'--accent': regionColor(slug)}}
+                            className={isOn(slug) ? '' : 'off'}
+                            aria-pressed={selected.includes(slug)}
+                            onClick={() => toggleRegion(slug)}
+                        >
+                            {regionName(slug)}
                         </button>
                     ))}
                 </div>
+                <div className="map-tools">
+                    <div className="map-filter">
+                        <select value={person} onChange={e => setPerson(e.target.value)} aria-label="인물 따라가기">
+                            <option value="">인물 따라가기</option>
+                            {people.map(({c, count}) => <option key={c.id} value={c.id}>{c.name} ({count})</option>)}
+                        </select>
+                        <span className="muted small">사건 {visible.length}개</span>
+                        {(selected.length > 0 || person) && (
+                            <button className="text-btn" onClick={() => { setSelected([]); setPerson(''); }}>모두 보기</button>
+                        )}
+                    </div>
+                    <nav className="era-nav" aria-label="시대로 이동">
+                        {ERAS.map((era, i) => (
+                            <button key={era} className="text-btn" disabled={!visible.some(e => e.era === era)} onClick={() => jumpToEra(i)}>{era}</button>
+                        ))}
+                    </nav>
+                </div>
+            </div>
+
+            {visible.length === 0 && (
+                <p className="muted map-empty">고른 지역과 인물이 함께 나오는 사건이 없어요.</p>
             )}
 
-            {visible.length === 0 && <p className="muted">고른 지역의 사건이 아직 없어요.</p>}
-
-            <ol className="timeline">
-                {ERAS.map(era => {
+            <div className="map" style={{'--lane-lines': `linear-gradient(90deg, ${laneLines})`}}>
+                {ERAS.map((era, i) => {
                     const events = visible.filter(e => e.era === era);
                     if (events.length === 0) return null;
                     return (
-                        <li key={era} className="era">
+                        <section key={era} id={`era-${i}`} className="era">
                             <h3 className="era-title">{era}</h3>
-                            <div className="era-events">
                             {events.map(e => {
-                                const cross = selected.length > 1 && selected.filter(s => e.regions.includes(s)).length > 1;
-                                const related = storiesFor(e);
+                                const xs = e.regions.map(laneX);
+                                const left = Math.min(...xs);
                                 return (
-                                    <article key={e.id} id={`event-${e.id}`} className={flash === e.id ? 'event flash' : 'event'} style={{'--accent': regionColor(e.regions[0])}}>
-                                        <div className="event-head">
-                                            <h4>{e.title}</h4>
-                                            {cross && <span className="cross-badge">교차</span>}
-                                        </div>
-                                        <div className="event-regions">
-                                            {e.regions.map(r => (
-                                                <button key={r} className="region-link" style={{'--accent': regionColor(r)}} onClick={() => onOpenRegion(r)}>{regionName(r)}</button>
-                                            ))}
-                                        </div>
-                                        <p>{e.summary}</p>
-
-                                        <div className="event-champs">
-                                            {e.champions.map(id => byId[id] && (
-                                                <button key={id} onClick={() => onOpenChampion(byId[id])} title={byId[id].name}>
-                                                    <img src={iconUrl(byId[id])} alt=""/>
-                                                    <span>{byId[id].name}</span>
-                                                </button>
-                                            ))}
-                                        </div>
-
-                                        {related.length > 0 && (
-                                            <div className="event-stories">
-                                                <span className="muted small">관련 소설</span>
-                                                {related.map(s => (
-                                                    <button key={s.slug} className="story-chip" onClick={() => onOpenStory(s)}><BookOpen size={16} strokeWidth={1.5} aria-hidden="true"/>{s.title}</button>
-                                                ))}
-                                            </div>
-                                        )}
-
-                                        {e.links.length > 0 && (
-                                            <div className="event-links">
-                                                <span className="muted small">이어지는 사건</span>
-                                                {e.links.map(id => (
-                                                    <button key={id} className="link-btn" onClick={() => jumpTo(id)}><ArrowRight size={16} strokeWidth={1.5} aria-hidden="true"/>{eventById[id].title}</button>
-                                                ))}
-                                            </div>
-                                        )}
-                                    </article>
+                                    <a
+                                        key={e.id}
+                                        className="map-row"
+                                        href={`#/timeline/${e.id}`}
+                                        style={{'--accent': regionColor(e.regions[0])}}
+                                        onClick={() => { scrollRef.current = window.scrollY; }}
+                                    >
+                                        <span className="map-track" aria-hidden="true">
+                                            {xs.length > 1 && <i className="map-link" style={{left, width: Math.max(...xs) - left}}/>}
+                                            {e.regions.map(r => <i key={r} className="map-dot" style={{left: laneX(r), '--accent': regionColor(r)}}/>)}
+                                        </span>
+                                        <span className="map-text">
+                                            <strong>{e.title}</strong>
+                                            <span className="map-regions">
+                                                {e.regions.map(r => <span key={r} style={{color: regionColor(r)}}>{regionName(r)}</span>)}
+                                            </span>
+                                            <span className="map-summary">{e.summary}</span>
+                                        </span>
+                                        <span className="map-faces">
+                                            {e.champions.slice(0, 6).map(id => byId[id] && <img key={id} src={iconUrl(byId[id])} alt={byId[id].name} title={byId[id].name} loading="lazy"/>)}
+                                            {e.champions.length > 6 && <span className="muted small">+{e.champions.length - 6}</span>}
+                                        </span>
+                                    </a>
                                 );
                             })}
-                            </div>
-                        </li>
+                        </section>
                     );
                 })}
-            </ol>
+            </div>
         </div>
     );
 }

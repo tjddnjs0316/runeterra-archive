@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { ArrowUpRight, Square, Volume2 } from 'lucide-react';
 import { TAG_KO, iconUrl, loadStories, sizedImage, splashUrl, stripTags, toParagraphs } from '../lol/api.js';
 import { TIMELINE } from '../lol/timeline.js';
+import EventList from './EventList.jsx';
+import RelationCredit from './RelationCredit.jsx';
 import { StoryCard } from './Regions.jsx';
 // 챔피언 사이의 관계 설명 { Garen: { Lux: { label: '여동생', desc: '...' }, ... }, ... }
 // JSON 파일은 import 하면 바로 객체로 들어온다. (Vite 가 처리해 준다)
@@ -130,13 +132,8 @@ export default function ChampionCard({champion, summary, faction, champions, onS
                                 </button>
                             ))}
                         </div>
-                        <p className="credit">
-                            관계 설명은 라이엇 공식 설정과{' '}
-                            <a className="link" href="https://namu.wiki/w/%EB%A6%AC%EA%B7%B8%20%EC%98%A4%EB%B8%8C%20%EB%A0%88%EC%A0%84%EB%93%9C/%EC%B1%94%ED%94%BC%EC%96%B8/%EA%B4%80%EA%B3%84" target="_blank" rel="noreferrer">
-                                나무위키 「리그 오브 레전드/챔피언/관계」
-                            </a>
-                            {' '}문서를 참고해 요약했습니다. (CC BY-NC-SA 2.0 KR)
-                        </p>
+                        <a className="btn more-btn" href={`#/relations/${champion.id}`}>관계도에서 보기</a>
+                        <RelationCredit/>
                     </div>
                 </section>
             )}
@@ -146,24 +143,7 @@ export default function ChampionCard({champion, summary, faction, champions, onS
                     <h3 className="section-title">연대기 <span className="n">{events.length}</span></h3>
                     <div className="section-body">
                         {/* 이 챔피언이 겪은 사건. 누르면 연대기의 그 사건으로 간다. */}
-                        <ol className="champ-events">
-                            {events.map(e => (
-                                <li key={e.id}>
-                                    <span className="muted">{e.era}</span>
-                                    <div>
-                                        <a className="event-link" href={`#/timeline/${e.id}`}>{e.title}</a>
-                                        <p>{e.summary}</p>
-                                        <div className="event-champs">
-                                            {e.champions.filter(id => id !== champion.id).map(id => champions.find(c => c.id === id)).filter(Boolean).map(c => (
-                                                <button key={c.id} onClick={() => onSelect(c)}>
-                                                    <img src={iconUrl(c)} alt=""/>{c.name}
-                                                </button>
-                                            ))}
-                                        </div>
-                                    </div>
-                                </li>
-                            ))}
-                        </ol>
+                        <EventList events={events} champions={champions} onSelect={onSelect} selfId={champion.id}/>
                     </div>
                 </section>
             )}

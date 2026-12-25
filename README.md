@@ -24,7 +24,11 @@ src/
   lol/regionColor.js     지역별 강조색
   lol/relations.json     챔피언 사이의 관계 설명
   lol/stories.json       단편 소설 목록 (npm run stories 로 생성)
-  lol/timeline.js        연대기 사건 데이터
+  lol/relationGraph.js   관계도 계산 (이웃, 두 인물을 잇는 길, 얼굴 배치)
+  lol/timeline.js        연대기 (시대 목록, 데이터 설명)
+  lol/events.json        연대기 사건 100개 (제목·요약·인물마다 한 일·이어진 사건)
+  lol/eventDetails.json  사건 본문과 근거가 된 챔피언 이야기
+  lol/lanes.js           연대기 지도의 지역 줄 순서
   lol/regionMusic.js     지역 배경음악 (유튜브 영상 id)
   components/
     Home.jsx             표지
@@ -32,7 +36,11 @@ src/
     ChampionCard.jsx     챔피언 상세 카드 (이야기·관계·연대기·소설·지역)
     Regions.jsx          지역 목록 + 지역 페이지
     StoryReader.jsx      단편 소설 읽기 창
-    Timeline.jsx         룬테라 연대기
+    Timeline.jsx         연대기 지도
+    EventPage.jsx        사건 페이지
+    EventList.jsx        사건 짧은 목록 (챔피언·지역 화면)
+    Relations.jsx        인물 관계도, 두 인물 잇기
+    RelationCredit.jsx   관계 설명 출처 (나무위키)
 scripts/build-stories.mjs  소설 목록 생성 스크립트
 lol.jsx                  수업용 원본 (한 파일 버전, 앱에서는 쓰지 않음)
 ```
@@ -42,6 +50,7 @@ lol.jsx                  수업용 원본 (한 파일 버전, 앱에서는 쓰�
 챔피언과 지역마다 주소가 따로 있어서 링크로 보낼 수 있다.
 
 - `#/champions/Ahri` 챔피언 (Data Dragon 영문 id)
+- `#/relations` 전체 관계도, `#/relations/Ahri` 한 인물의 관계도
 - `#/regions/ionia` 지역
 - `#/timeline` 연대기, `#/timeline/icathia` 연대기의 한 사건
 

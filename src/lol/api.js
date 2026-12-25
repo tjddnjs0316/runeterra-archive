@@ -25,6 +25,8 @@ export async function loadVersion() {
 
 // 이미지 주소 만들기
 export const iconUrl = c => `${CDN}/${version}/img/champion/${c.image.full}`;
+// 인물이 가운데 오도록 자른 원화. 좁은 칸에 넣을 때 쓴다.
+export const centeredUrl = id => `${CDN}/img/champion/centered/${id}_0.jpg`;
 export const splashUrl = (id, num = 0) => `${CDN}/img/champion/splash/${id}_${num}.jpg`;
 
 // 유니버스 그림은 원본이 1MB 를 넘기도 해서, 필요한 너비로 줄여서 받는다. (이미지 서버가 w 값을 지원한다)

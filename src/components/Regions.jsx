@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowUpRight, Play } from 'lucide-react';
 import { iconUrl, loadFaction, loadStories, sizedImage } from '../lol/api.js';
 import { regionColor } from '../lol/regionColor.js';
 import { REGION_MUSIC } from '../lol/regionMusic.js';
+import { TIMELINE } from '../lol/timeline.js';
+import EventList from './EventList.jsx';
 import MusicPlayer from './MusicPlayer.jsx';
 
 // 지역 순서: 가나다순, '무소속'은 맨 뒤
@@ -65,6 +67,7 @@ function RegionList({factions, champions, stories, onSelect}) {
 function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpenStory, soundOn, storyOpen}) {
     const [detail, setDetail] = useState(null);   // 유니버스 지역 상세 (무소속은 없음)
     const [showAll, setShowAll] = useState(false);
+    const [showEvents, setShowEvents] = useState(false);
     const [photo, setPhoto] = useState(null);     // 크게 보는 풍경 사진
 
     useEffect(() => {
@@ -79,6 +82,7 @@ function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpen
     const members = champions.filter(c => c.faction === faction.slug);
     const regionStories = (stories ?? []).filter(s => s.regions.includes(faction.slug));
     const shownStories = showAll ? regionStories : regionStories.slice(0, 6);
+    const events = TIMELINE.filter(e => e.regions.includes(faction.slug));
     const overview = detail?.overview?.length ? detail.overview : [faction.description];
     const mainVideo = detail?.videos?.[0];
 
@@ -106,6 +110,20 @@ function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpen
                     )}
                 </div>
             </section>
+
+            {events.length > 0 && (
+                <section className="section">
+                    <h3 className="section-title">연대기 <span className="n">{events.length}</span></h3>
+                    <div className="section-body">
+                        <EventList events={showEvents ? events : events.slice(0, 4)} champions={champions} onSelect={onOpenChampion}/>
+                        {events.length > 4 && (
+                            <button className="btn more-btn" onClick={() => setShowEvents(prev => !prev)}>
+                                {showEvents ? '접기' : `사건 ${events.length - 4}개 더 보기`}
+                            </button>
+                        )}
+                    </div>
+                </section>
+            )}
 
             {mainVideo && (
                 <section className="section">
