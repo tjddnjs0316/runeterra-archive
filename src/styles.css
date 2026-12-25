@@ -348,11 +348,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .rel-region { position: absolute; transform: translate(-50%, -50%); font-family: var(--serif); font-size: 17px; font-weight: 700; white-space: nowrap; pointer-events: none; }
 .rel-node { position: absolute; width: 2.7%; aspect-ratio: 1; transform: translate(-50%, -50%); transition: opacity 0.15s var(--ease); }
 .rel-node img { width: 100%; height: 100%; display: block; border-radius: 50%; border: 2px solid var(--bg); background: var(--raised); }
-.rel-node span { display: none; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); padding: 0 4px; border-radius: 4px; background: rgba(18, 17, 15, 0.9); font-size: 12px; line-height: 18px; white-space: nowrap; pointer-events: none; }
+.rel-label { position: absolute; z-index: 3; transform: translate(-50%, -50%); padding: 0 4px; border-radius: 4px; background: rgba(18, 17, 15, 0.9); font-size: 12px; line-height: 18px; white-space: nowrap; pointer-events: none; }
 .rel-map.hovering .rel-node { opacity: 0.25; }
 .rel-map.hovering .rel-node.near { opacity: 1; z-index: 2; }
 .rel-node.near img { border-color: var(--accent); }
-.rel-node.near span { display: block; }
+.rel-map line { stroke: var(--soft); stroke-width: 1; stroke-dasharray: 2 3; }
 
 .focus-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 20px; }
 .focus-head h2 { font-size: 40px; line-height: 1.3; }

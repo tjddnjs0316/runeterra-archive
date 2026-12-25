@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Shuffle } from 'lucide-react';
 import { centeredUrl, iconUrl } from '../lol/api.js';
 import { regionColor } from '../lol/regionColor.js';
-import { EDGES, MAP_SIZE, findPath, layoutMap, neighborsOf, relationOf } from '../lol/relationGraph.js';
+import { EDGES, MAP_SIZE, findPath, layoutMap, neighborsOf, placeLabels, relationOf } from '../lol/relationGraph.js';
 import RelationCredit from './RelationCredit.jsx';
 
 // "가렌에게 럭스 / 여동생 / 설명" 한 덩어리. 한쪽 방향만 적힌 관계는 있는 쪽만 나온다.
@@ -78,6 +78,11 @@ function Overview({champions, byId, factions}) {
     const [hover, setHover] = useState(null);
     const {pos, clusters} = useMemo(() => layoutMap(champions), [champions]);
     const near = hover ? new Set([hover, ...neighborsOf(hover)]) : null;
+    const labels = useMemo(() => {
+        if (!hover) return [];
+        const people = [hover, ...neighborsOf(hover)].filter(id => pos[id]).map(id => byId[id]);
+        return placeLabels(people, pos, clusters.map(c => ({x: c.x, y: c.y, name: factions?.[c.slug]?.name ?? ''})));
+    }, [hover, pos, clusters, byId, factions]);
     const pct = ([x, y]) => ({left: `${x / MAP_SIZE.width * 100}%`, top: `${y / MAP_SIZE.height * 100}%`});
 
     return (
@@ -100,6 +105,10 @@ function Overview({champions, byId, factions}) {
                             />
                         );
                     })}
+                    {/* 자리가 없어 멀리 놓인 이름표는 점선으로 얼굴과 이어 준다. */}
+                    {labels.filter(l => l.far).map(l => (
+                        <line key={l.id} x1={pos[l.id][0]} y1={pos[l.id][1]} x2={l.x} y2={l.y}/>
+                    ))}
                 </svg>
                 {clusters.map(c => (
                     <span key={c.slug} className="rel-region" style={{...pct([c.x, c.y]), color: regionColor(c.slug)}}>{factions?.[c.slug]?.name}</span>
@@ -116,9 +125,9 @@ function Overview({champions, byId, factions}) {
                         aria-label={`${c.name}, 관계 ${neighborsOf(c.id).length}명`}
                     >
                         <img src={iconUrl(c)} alt=""/>
-                        <span>{c.name}</span>
                     </a>
                 ))}
+                {labels.map(l => <span key={l.id} className="rel-label" style={pct([l.x, l.y])} aria-hidden="true">{l.name}</span>)}
             </div>
         </div>
     );

@@ -71,3 +71,42 @@ export function layoutMap(champions) {
     }
     return {pos, clusters};
 }
+
+/*
+    이름표 자리 정하기
+    얼굴 바로 아래부터 시작해 둘레를 돌며, 밝아진 얼굴·다른 이름표·지역 이름과 겹치지 않는 첫 자리를 고른다.
+    글자 크기는 화면이 좁아져도 그대로라서, 지도가 가장 작을 때(960px)를 기준으로 재면 어느 너비에서도 겹치지 않는다.
+    people: 이름을 보여줄 챔피언들 (앞사람부터 좋은 자리를 갖는다)
+    돌려주는 값: [{id, name, x, y, far}]  far 는 얼굴에서 떨어져 있어 이어 주는 선이 필요하다는 뜻
+*/
+const UNIT = MAP_SIZE.width / 960;   // 화면 1px 이 지도에서 차지하는 길이
+const FACE = 18;                     // 얼굴 반지름
+const textWidth = (text, size) => [...text].reduce((sum, ch) => sum + (ch >= '가' ? size : size * 0.6), 0);
+const hit = (a, b) => Math.abs(a.x - b.x) < a.w + b.w && Math.abs(a.y - b.y) < a.h + b.h;   // w, h 는 절반 길이
+
+export function placeLabels(people, pos, regions) {
+    const taken = [
+        ...people.map(c => ({x: pos[c.id][0], y: pos[c.id][1], w: FACE, h: FACE})),
+        ...regions.map(r => ({x: r.x, y: r.y, w: textWidth(r.name, 17) * UNIT / 2, h: 13 * UNIT})),
+    ];
+    return people.map(c => {
+        const [px, py] = pos[c.id];
+        const w = (textWidth(c.name, 12) + 8) * UNIT / 2;
+        const h = 9 * UNIT;
+        for (let gap = 1; gap < 200; gap += 6) {
+            for (let i = 0; i < 24; i++) {
+                // 아래 → 양옆 → 위 순서로 살핀다.
+                const angle = Math.PI / 2 + Math.ceil(i / 2) * (i % 2 ? 1 : -1) * Math.PI / 12;
+                const x = px + Math.cos(angle) * (FACE + w + gap);
+                const y = py + Math.sin(angle) * (FACE + h + gap);
+                const box = {x, y, w, h};
+                const inside = x > w && x < MAP_SIZE.width - w && y > h && y < MAP_SIZE.height - h;
+                if (inside && !taken.some(t => hit(box, t))) {
+                    taken.push(box);
+                    return {id: c.id, name: c.name, x, y, far: gap > 12};
+                }
+            }
+        }
+        return {id: c.id, name: c.name, x: px, y: py + FACE + h, far: false};
+    });
+}
