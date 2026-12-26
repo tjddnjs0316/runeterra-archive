@@ -37,8 +37,6 @@ function rank(c, keyword) {
     return places.includes(0) ? 0 : 1;
 }
 
-export const matchName = (c, keyword) => rank(c, keyword) >= 0;
-
 // 맞는 챔피언을 '그 글자로 시작하는 이름' 먼저 늘어놓는다. (sort 는 순서가 같으면 원래 이름순을 지킨다)
 export function searchChampions(champions, keyword) {
     return champions

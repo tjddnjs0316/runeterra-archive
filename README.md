@@ -37,8 +37,7 @@ src/
   lol/search.js          챔피언 이름 검색 (한글·영어·초성)
   components/
     Home.jsx             표지
-    Dex.jsx              도감 (필터·목록)
-    ChampionSearch.jsx   챔피언 검색창과 미리보기
+    Dex.jsx              도감 (검색·필터·목록)
     ChampionCard.jsx     챔피언 상세 카드 (이야기·관계·연대기·소설·지역)
     Regions.jsx          지역 목록 + 지역 페이지
     StoryReader.jsx      단편 소설 읽기 창

@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import ChampionCard from './ChampionCard.jsx';
-import ChampionSearch from './ChampionSearch.jsx';
 import { sortRegions } from './Regions.jsx';
 import { TAG_NAMES, iconUrl, loadChampionDetail, voiceUrl } from '../lol/api.js';
 import { t } from '../lol/i18n.js';
-import { matchName } from '../lol/search.js';
+import { searchChampions } from '../lol/search.js';
 
 // 이 브라우저가 ogg(Vorbis) 소리를 재생할 수 있는지. 빈 글자('')면 못 한다.
 const CAN_PLAY_OGG = typeof Audio !== 'undefined' && new Audio().canPlayType('audio/ogg; codecs="vorbis"') !== '';
@@ -30,9 +29,9 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
     const faction = factions && current.faction ? factions[current.faction] : null;
 
     // 검색어·역할·지역 세 조건을 모두 만족하는 챔피언만 남긴다.
-    const filtered = champions.filter(c =>
-        matchName(c, search)
-        && (role === '' || c.tags.includes(role))
+    // 글자를 칠 때마다 다시 계산되므로 아래 아이콘 목록이 바로바로 바뀐다. 그 글자로 시작하는 이름이 앞에 온다.
+    const filtered = searchChampions(champions, search).filter(c =>
+        (role === '' || c.tags.includes(role))
         && (region === '' || c.faction === region)
     );
 
@@ -81,6 +80,12 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
         }
     }
 
+    // 검색창에서 엔터를 누르면 목록의 첫 번째 챔피언을 보여준다.
+    function handleSubmit(e) {
+        e.preventDefault();
+        if (filtered.length > 0) selectChampion(filtered[0]);
+    }
+
     // 링크로 들어오거나 이전/다음으로 넘겼을 때, 목록 안에서 지금 챔피언이 보이는 곳까지 스크롤한다.
     // scrollIntoView 는 페이지까지 같이 움직이므로 목록의 스크롤 값만 직접 바꾼다.
     useEffect(() => {
@@ -107,7 +112,23 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
         <div className="layout">
             <aside className="sidebar">
                 <div className="picker">
-                    <ChampionSearch champions={champions} value={search} onChange={setSearch} onSelect={selectChampion}/>
+                    {/* input 이 하나뿐인 form 은 submit 버튼이 없어도 엔터를 누르면 onSubmit 이 실행된다. */}
+                    <form className="search" onSubmit={handleSubmit}>
+                        <Search size={16} strokeWidth={1.5} aria-hidden="true"/>
+                        <input
+                            value={search}
+                            onChange={e => setSearch(e.target.value)}
+                            placeholder={t('챔피언 이름 검색', 'Search champions')}
+                            aria-label={t('챔피언 검색', 'Search champions')}
+                            autoComplete="off"
+                            spellCheck="false"
+                        />
+                        {search && (
+                            <button type="button" className="icon-btn" onClick={() => setSearch('')} aria-label={t('검색어 지우기', 'Clear search')}>
+                                <X size={16} strokeWidth={1.5}/>
+                            </button>
+                        )}
+                    </form>
 
                     <div className="filters">
                         <select value={role} onChange={e => setRole(e.target.value)} aria-label={t('역할', 'Role')}>
