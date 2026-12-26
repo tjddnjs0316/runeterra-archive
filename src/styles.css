@@ -35,20 +35,16 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 /* ───────────── 머리말 ───────────── */
 .lol-header { position: sticky; top: 0; z-index: 20; height: var(--header); flex-shrink: 0; display: flex; align-items: center; gap: 32px; padding: 0 24px; background: var(--deep); border-bottom: 1px solid var(--line); }
 .lol-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; text-decoration: none; }
-.logo-mark { width: 44px; height: 44px; }
-.logo-inner { transition: stroke 0.15s var(--ease); }
-.lol-logo:hover .logo-inner { stroke: #f0d48a; }
+.logo-mark { height: 44px; }
 .logo-text { display: grid; font-family: var(--serif); font-weight: 900; line-height: 1; white-space: nowrap; }
-.logo-name { justify-self: center; font-size: 33px; letter-spacing: 0.14em; margin-right: -0.14em; color: transparent; background: linear-gradient(#fbf0cc 15%, #d9ae58 55%, #a87a34 95%); -webkit-background-clip: text; background-clip: text; }
-.logo-sub { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 11px; letter-spacing: 0.12em; color: #d8c08a; }
-.logo-sub > span { margin-right: -0.12em; }
-.logo-sub::before, .logo-sub::after { content: ''; flex: 1; height: 1px; background: #8a6126; }
-.logo-sub::after { margin-left: 0.12em; }
+.logo-name { justify-self: start; font-size: 30px; letter-spacing: 0.1em; color: transparent; background: linear-gradient(#fbf0cc 15%, #d9ae58 55%, #a87a34 95%); -webkit-background-clip: text; background-clip: text; }
+.logo-sub { margin-top: 4px; font-size: 11px; letter-spacing: 0.03em; color: #d8c08a; }
 :lang(en) .logo-text { font-family: Cinzel, var(--serif); font-weight: 700; }
-:lang(en) .logo-name { font-size: 24px; letter-spacing: 0.06em; margin-right: -0.06em; }
+:lang(en) .logo-name { font-size: 25px; letter-spacing: 0.06em; }
+:lang(en) .logo-sub { letter-spacing: 0.09em; }
 @media (max-width: 900px) {
-  .logo-mark { width: 36px; height: 36px; }
-  .logo-name { font-size: 28px; }
+  .logo-mark { height: 38px; }
+  .logo-name { font-size: 25px; }
   :lang(en) .logo-name { font-size: 20px; }
 }
 .tabs { display: flex; gap: 24px; height: 100%; }
