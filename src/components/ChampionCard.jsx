@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Square, Volume2 } from 'lucide-react';
-import { TAG_KO, iconUrl, loadStories, sizedImage, splashUrl, stripTags, toParagraphs } from '../lol/api.js';
+import { TAG_NAMES, iconUrl, loadStories, sizedImage, splashUrl, stripTags, toParagraphs, universeLink } from '../lol/api.js';
+import { lang, t } from '../lol/i18n.js';
+import { RELATIONS } from '../lol/relations.js';
 import { TIMELINE } from '../lol/timeline.js';
 import EventList from './EventList.jsx';
 import RelationCredit from './RelationCredit.jsx';
 import { StoryCard } from './Regions.jsx';
-// 챔피언 사이의 관계 설명 { Garen: { Lux: { label: '여동생', desc: '...' }, ... }, ... }
-// JSON 파일은 import 하면 바로 객체로 들어온다. (Vite 가 처리해 준다)
-import RELATIONS from '../lol/relations.json';
 
 // 지역 소개 카드: 지역 이미지를 배경으로 깔고 소개글을 보여준다. 버튼을 누르면 지역 페이지로 간다.
 function RegionCard({faction, onOpenRegion}) {
@@ -16,7 +15,7 @@ function RegionCard({faction, onOpenRegion}) {
             <div className="region-body">
                 <h4>{faction.name}</h4>
                 <p>{faction.description}</p>
-                <button className="btn" onClick={() => onOpenRegion(faction.slug)}>{faction.name} 이야기 보기</button>
+                <button className="btn" onClick={() => onOpenRegion(faction.slug)}>{t(`${faction.name} 이야기 보기`, `Explore ${faction.name}`)}</button>
             </div>
         </div>
     );
@@ -39,7 +38,7 @@ export default function ChampionCard({champion, summary, faction, champions, onS
     // 유니버스 스토리가 있으면 그것을, 실패했으면 Data Dragon 의 짧은 lore 를 보여준다.
     const story = champion.story;
     const paragraphs = story ? toParagraphs(story.biography.full) : [champion.lore];
-    const isLong = paragraphs.join('').length > 900;
+    const isLong = paragraphs.join('').length > t(900, 1800);
 
     // 연대기에서 이 챔피언이 나오는 사건 (timeline.js 가 이미 시대 순서라 그대로 쓴다)
     const events = TIMELINE.filter(e => e.champions.includes(champion.id));
@@ -66,10 +65,10 @@ export default function ChampionCard({champion, summary, faction, champions, onS
                 <div className="hero-shade"/>
                 <div className="hero-text">
                     <p className="hero-title">{champion.title}</p>
-                    <h2>{champion.name}<span className="en-name" lang="en">{summary.enName}</span></h2>
+                    <h2>{champion.name}{lang === 'ko' && <span className="en-name" lang="en">{summary.otherName}</span>}</h2>
                     <div className="hero-meta">
                         {faction && <button className="region-link" onClick={() => onOpenRegion(faction.slug)}>{faction.name}</button>}
-                        {champion.tags.map(tag => <span key={tag}>{TAG_KO[tag] ?? tag}</span>)}
+                        {champion.tags.map(tag => <span key={tag}>{TAG_NAMES[tag] ?? tag}</span>)}
                     </div>
                 </div>
                 {/* 선택 대사 듣기: 재생 중이면 소리 막대가 움직이고, 다시 누르면 멈춘다. */}
@@ -77,16 +76,16 @@ export default function ChampionCard({champion, summary, faction, champions, onS
                     className={playing ? 'voice-btn playing' : 'voice-btn'}
                     onClick={onPlayVoice}
                     disabled={!canPlay}
-                    title={canPlay ? '챔피언 선택 대사 듣기' : '이 브라우저는 ogg 소리를 재생할 수 없어요'}
+                    title={canPlay ? t('챔피언 선택 대사 듣기', 'Hear the champion select line') : t('이 브라우저는 ogg 소리를 재생할 수 없어요', 'This browser cannot play ogg audio')}
                 >
                     {playing
-                        ? <><span className="voice-bars" aria-hidden="true"><i/><i/><i/><i/></span>멈춤<Square size={12} fill="currentColor" aria-hidden="true"/></>
-                        : <><Volume2 size={18} strokeWidth={1.5} aria-hidden="true"/>대사 듣기</>}
+                        ? <><span className="voice-bars" aria-hidden="true"><i/><i/><i/><i/></span>{t('멈춤', 'Stop')}<Square size={12} fill="currentColor" aria-hidden="true"/></>
+                        : <><Volume2 size={18} strokeWidth={1.5} aria-hidden="true"/>{t('대사 듣기', 'Hear voice line')}</>}
                 </button>
             </div>
 
             <section className="section">
-                <h3 className="section-title">이야기</h3>
+                <h3 className="section-title">{t('이야기', 'Story')}</h3>
                 <div className="section-body">
 
                     {story?.biography.quote && (
@@ -103,11 +102,11 @@ export default function ChampionCard({champion, summary, faction, champions, onS
                     <div className="row-gap">
                         {isLong && (
                             <button className="btn" onClick={() => setExpanded(prev => !prev)}>
-                                {expanded ? '접기' : '이야기 전체 읽기'}
+                                {expanded ? t('접기', 'Show less') : t('이야기 전체 읽기', 'Read the full story')}
                             </button>
                         )}
-                        <a className="link" href={`https://universe.leagueoflegends.com/ko_KR/champion/${summary.slug}/`} target="_blank" rel="noreferrer">
-                            유니버스 원문 보기<ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true"/>
+                        <a className="link" href={universeLink(`champion/${summary.slug}`)} target="_blank" rel="noreferrer">
+                            {t('유니버스 원문 보기', 'Read on Universe')}<ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true"/>
                         </a>
                     </div>
                 </div>
@@ -115,7 +114,7 @@ export default function ChampionCard({champion, summary, faction, champions, onS
 
             {related.length > 0 && (
                 <section className="section">
-                    <h3 className="section-title">관계 <span className="n">{related.length}</span></h3>
+                    <h3 className="section-title">{t('관계', 'Relations')} <span className="n">{related.length}</span></h3>
                     <div className="section-body">
                         {/* 카드를 누르면 그 챔피언으로 이동한다. */}
                         <div className="relations">
@@ -132,7 +131,7 @@ export default function ChampionCard({champion, summary, faction, champions, onS
                                 </button>
                             ))}
                         </div>
-                        <a className="btn more-btn" href={`#/relations/${champion.id}`}>관계도에서 보기</a>
+                        <a className="btn more-btn" href={`#/relations/${champion.id}`}>{t('관계도에서 보기', 'See the relation map')}</a>
                         <RelationCredit/>
                     </div>
                 </section>
@@ -140,7 +139,7 @@ export default function ChampionCard({champion, summary, faction, champions, onS
 
             {events.length > 0 && (
                 <section className="section">
-                    <h3 className="section-title">연대기 <span className="n">{events.length}</span></h3>
+                    <h3 className="section-title">{t('연대기', 'Timeline')} <span className="n">{events.length}</span></h3>
                     <div className="section-body">
                         {/* 이 챔피언이 겪은 사건. 누르면 연대기의 그 사건으로 간다. */}
                         <EventList events={events} champions={champions} onSelect={onSelect} selfId={champion.id}/>
@@ -150,7 +149,7 @@ export default function ChampionCard({champion, summary, faction, champions, onS
 
             {stories.length > 0 && (
                 <section className="section">
-                    <h3 className="section-title">단편 소설 <span className="n">{stories.length}</span></h3>
+                    <h3 className="section-title">{t('단편 소설', 'Short stories')} <span className="n">{stories.length}</span></h3>
                     <div className="section-body">
                         <div className="story-grid">
                             {stories.map(st => <StoryCard key={st.slug} story={st} champions={champions} onOpen={onOpenStory}/>)}
@@ -161,7 +160,7 @@ export default function ChampionCard({champion, summary, faction, champions, onS
 
             {faction && (
                 <section className="section">
-                    <h3 className="section-title">소속 지역</h3>
+                    <h3 className="section-title">{t('소속 지역', 'Home region')}</h3>
                     <div className="section-body">
                         <RegionCard faction={faction} onOpenRegion={onOpenRegion}/>
                     </div>

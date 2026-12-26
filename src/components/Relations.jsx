@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Shuffle } from 'lucide-react';
 import { centeredUrl, iconUrl } from '../lol/api.js';
 import { regionColor } from '../lol/regionColor.js';
+import { plural, t } from '../lol/i18n.js';
 import { EDGES, MAP_SIZE, findPath, layoutMap, neighborsOf, placeLabels, relationOf } from '../lol/relationGraph.js';
 import RelationCredit from './RelationCredit.jsx';
 
@@ -11,7 +12,7 @@ function RelationText({a, b}) {
         const r = relationOf(from.id, to.id);
         return r && (
             <span key={from.id} className="rel-text">
-                <span className="muted small">{from.name}에게 {to.name}</span>
+                <span className="muted small">{t(`${from.name}에게 ${to.name}`, `${to.name} to ${from.name}:`)}</span>
                 <b>{r.label}</b>
                 <span>{r.desc}</span>
             </span>
@@ -45,17 +46,19 @@ function PathFinder({champions, byId}) {
     return (
         <section className="path">
             <div className="path-form">
-                <h3>두 인물 잇기</h3>
-                {select(from, setFrom, '첫 번째 인물')}
-                {select(to, setTo, '두 번째 인물')}
-                <button className="btn" onClick={pickRandom}><Shuffle size={16} strokeWidth={1.5} aria-hidden="true"/>아무나 잇기</button>
+                <h3>{t('두 인물 잇기', 'Connect two characters')}</h3>
+                {select(from, setFrom, t('첫 번째 인물', 'First character'))}
+                {select(to, setTo, t('두 번째 인물', 'Second character'))}
+                <button className="btn" onClick={pickRandom}><Shuffle size={16} strokeWidth={1.5} aria-hidden="true"/>{t('아무나 잇기', 'Surprise me')}</button>
             </div>
-            {from && from === to && <p className="muted">서로 다른 두 인물을 골라 주세요.</p>}
-            {from && to && from !== to && !path && <p className="muted">두 인물을 잇는 관계가 아직 없어요.</p>}
+            {from && from === to && <p className="muted">{t('서로 다른 두 인물을 골라 주세요.', 'Pick two different characters.')}</p>}
+            {from && to && from !== to && !path && <p className="muted">{t('두 인물을 잇는 관계가 아직 없어요.', 'No known relations link these two yet.')}</p>}
             {path && (
                 <div aria-live="polite">
                     <p className="path-count">
-                        {path.length === 2 ? '바로 아는 사이입니다.' : `${path.length - 2}명을 거쳐 이어집니다.`}
+                        {path.length === 2
+                            ? t('바로 아는 사이입니다.', 'They are directly connected.')
+                            : t(`${path.length - 2}명을 거쳐 이어집니다.`, `Connected through ${plural(path.length - 2, 'other person', 'other people')}.`)}
                     </p>
                     <ol className="path-steps">
                         {path.map((id, i) => (
@@ -122,7 +125,7 @@ function Overview({champions, byId, factions}) {
                         onMouseEnter={() => setHover(c.id)}
                         onFocus={() => setHover(c.id)}
                         onBlur={() => setHover(null)}
-                        aria-label={`${c.name}, 관계 ${neighborsOf(c.id).length}명`}
+                        aria-label={t(`${c.name}, 관계 ${neighborsOf(c.id).length}명`, `${c.name}, ${plural(neighborsOf(c.id).length, 'relation')}`)}
                     >
                         <img src={iconUrl(c)} alt=""/>
                     </a>
@@ -138,7 +141,7 @@ function Focus({center, byId}) {
     const [hover, setHover] = useState(null);
     const others = neighborsOf(center.id).map(id => byId[id]).filter(Boolean)
         // 같은 지역끼리 붙여 놓아야 무리가 보인다.
-        .sort((a, b) => (a.faction ?? '').localeCompare(b.faction ?? '') || a.name.localeCompare(b.name, 'ko'));
+        .sort((a, b) => (a.faction ?? '').localeCompare(b.faction ?? '') || a.name.localeCompare(b.name));
 
     // 타원 위에 고르게 놓는다. (가로·세로 0~100)
     const spots = others.map((c, i) => {
@@ -186,7 +189,7 @@ function Focus({center, byId}) {
                 })}
             </div>
             <div className="focus-list">
-                {others.length === 0 && <p className="muted">아직 정리된 관계가 없어요.</p>}
+                {others.length === 0 && <p className="muted">{t('아직 정리된 관계가 없어요.', 'No relations recorded yet.')}</p>}
                 {others.map(c => (
                     <a
                         key={c.id}
@@ -225,13 +228,13 @@ export default function Relations({centerId, champions, factions}) {
         return (
             <div className="page">
                 <div className="focus-head">
-                    <a className="btn" href="#/relations"><ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true"/>전체 관계도</a>
+                    <a className="btn" href="#/relations"><ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true"/>{t('전체 관계도', 'Full map')}</a>
                     <h2>{center.name}</h2>
                     <span className="region-link">{factions?.[center.faction]?.name}</span>
-                    <a className="btn btn-primary" href={`#/champions/${center.id}`}>이야기 읽기</a>
+                    <a className="btn btn-primary" href={`#/champions/${center.id}`}>{t('이야기 읽기', 'Read the story')}</a>
                 </div>
                 {trail.length > 1 && (
-                    <nav className="trail" aria-label="따라온 길">
+                    <nav className="trail" aria-label={t('따라온 길', 'Path so far')}>
                         {trail.map(id => (
                             <a key={id} href={`#/relations/${id}`} aria-current={id === center.id ? 'page' : undefined}>
                                 <img src={iconUrl(byId[id])} alt=""/>{byId[id].name}
@@ -248,8 +251,8 @@ export default function Relations({centerId, champions, factions}) {
     return (
         <div className="page">
             <div className="page-intro">
-                <h2>인물 관계도</h2>
-                <p>얼굴을 누르면 그 인물을 중심으로 관계가 펼쳐집니다. 관계가 많은 인물일수록 지역의 가운데에 있습니다.</p>
+                <h2>{t('인물 관계도', 'Relation map')}</h2>
+                <p>{t('얼굴을 누르면 그 인물을 중심으로 관계가 펼쳐집니다. 관계가 많은 인물일수록 지역의 가운데에 있습니다.', 'Select a face to see that character’s relations. The best connected characters sit at the center of their region.')}</p>
             </div>
             <PathFinder champions={champions} byId={byId}/>
             <Overview champions={champions} byId={byId} factions={factions}/>

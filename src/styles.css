@@ -40,7 +40,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .tab:hover { color: var(--text); }
 .tab.active { color: var(--text); border-bottom-color: var(--accent); }
 .sound-toggle { margin-left: auto; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border: 0; background: none; color: var(--soft); font-size: 14px; white-space: nowrap; border-radius: 8px; }
-.sound-toggle:hover { color: var(--text); }
+.lang-toggle { height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--soft); font-size: 14px; white-space: nowrap; }
+.sound-toggle:hover, .lang-toggle:hover { color: var(--text); }
 /* 표지에서는 머리말이 그림 위에 얹힌다. */
 .page-home .lol-header { background: rgba(18, 17, 15, 0.55); border-color: transparent; }
 
@@ -221,6 +222,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .reader { position: relative; width: 100%; max-width: 800px; overflow: hidden; border-radius: 16px; background: var(--bg); animation: rise 0.3s var(--ease); }
 .reader-close { position: absolute; top: 16px; right: 16px; z-index: 2; width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: rgba(18, 17, 15, 0.75); }
 .reader-close:hover { background: var(--raised); }
+.reader-lang { position: absolute; top: 16px; left: 16px; z-index: 2; display: flex; padding: 4px; border-radius: 8px; background: rgba(18, 17, 15, 0.75); }
+.reader-lang button { height: 32px; padding: 0 12px; border: 0; border-radius: 4px; background: none; color: var(--soft); font-size: 14px; }
+.reader-lang button[aria-pressed="true"] { background: var(--text); color: var(--deep); font-weight: 500; }
 .reader-hero { position: relative; aspect-ratio: 16 / 9; display: flex; align-items: flex-end; background: var(--deep) center / cover no-repeat; }
 .reader-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg), transparent 70%); }
 .reader-hero > div { position: relative; padding: 0 64px; }
@@ -412,14 +416,22 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
   .cast { position: static; max-height: none; }
   .event-body, .event-links, .event-stories, .event-pager { padding: 40px 32px; }
 }
+@media (max-width: 800px) {
+  .lol-header, .tabs { gap: 16px; }
+  .sound-toggle span { display: none; }
+}
+@media (max-width: 680px) {
+  /* 머리말을 두 줄로: 이름·언어·소리 / 탭 */
+  :root { --header: 92px; }
+  .lol-header { flex-wrap: wrap; align-content: center; gap: 0 12px; padding: 0 12px 0 16px; }
+  .tabs { order: 1; width: 100%; height: 44px; gap: 20px; font-size: 15px; }
+  .lang-toggle { height: 32px; }
+}
 @media (max-width: 600px) {
-  .lol-header { gap: 12px; padding: 0 12px 0 16px; }
   .lol-logo { font-size: 15px; }
-  .tabs { gap: 12px; font-size: 14px; }
   .path { padding: 20px 16px; }
   .path-form h3 { width: 100%; }
   .path-form select { flex: 1 1 40%; min-width: 0; }
-  .sound-toggle span { display: none; }
   .home-body { padding-left: 20px; padding-right: 20px; }
   .home-text p { font-size: 16px; }
   .home-regions { justify-content: flex-start; gap: 0 20px; }
@@ -446,6 +458,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
   .reader-hero > div { padding: 0 20px; }
   .reader-body { padding: 32px 20px 96px; }
 }
+/* 영어: 연대기 지역 이름은 글자를 세로로 쌓지 않고 통째로 돌려 세운다. */
+:lang(en) .lane-names button { text-orientation: mixed; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

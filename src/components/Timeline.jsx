@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { ERAS, TIMELINE } from '../lol/timeline.js';
 import { iconUrl } from '../lol/api.js';
+import { plural, t } from '../lol/i18n.js';
 import { LANES, LANE_WIDTH, laneX } from '../lol/lanes.js';
 import { regionColor } from '../lol/regionColor.js';
 import EventPage from './EventPage.jsx';
@@ -57,12 +58,12 @@ export default function Timeline({eventId, champions, factions, onOpenChampion, 
     return (
         <div className="page timeline-page" style={{'--lane': `${LANE_WIDTH}px`, '--lanes': LANES.length}}>
             <div className="page-intro">
-                <h2>룬테라 연대기</h2>
-                <p><span className="wide-only">세로줄은 지역, 점은 사건입니다. 여러 지역이 얽힌 사건은 줄 사이가 이어집니다. </span>라이엇은 정확한 연도를 거의 밝히지 않아 시대 순서로 정리했고, 같은 시대 안에서는 이어지는 이야기끼리 모았습니다.</p>
+                <h2>{t('룬테라 연대기', 'Runeterra timeline')}</h2>
+                <p><span className="wide-only">{t('세로줄은 지역, 점은 사건입니다. 여러 지역이 얽힌 사건은 줄 사이가 이어집니다. ', 'Each vertical line is a region and each dot an event. A bar joins the regions an event touched. ')}</span>{t('라이엇은 정확한 연도를 거의 밝히지 않아 시대 순서로 정리했고, 같은 시대 안에서는 이어지는 이야기끼리 모았습니다.', 'Riot rarely gives exact years, so events are ordered by era, with connected stories kept together inside each one.')}</p>
             </div>
 
             <div className="map-head">
-                <div className="lane-names" role="group" aria-label="지역으로 거르기">
+                <div className="lane-names" role="group" aria-label={t('지역으로 거르기', 'Filter by region')}>
                     {LANES.map(slug => (
                         <button
                             key={slug}
@@ -77,16 +78,16 @@ export default function Timeline({eventId, champions, factions, onOpenChampion, 
                 </div>
                 <div className="map-tools">
                     <div className="map-filter">
-                        <select value={person} onChange={e => setPerson(e.target.value)} aria-label="인물 따라가기">
-                            <option value="">인물 따라가기</option>
+                        <select value={person} onChange={e => setPerson(e.target.value)} aria-label={t('인물 따라가기', 'Follow a character')}>
+                            <option value="">{t('인물 따라가기', 'Follow a character')}</option>
                             {people.map(({c, count}) => <option key={c.id} value={c.id}>{c.name} ({count})</option>)}
                         </select>
-                        <span className="muted small">사건 {visible.length}개</span>
+                        <span className="muted small">{t(`사건 ${visible.length}개`, plural(visible.length, 'event'))}</span>
                         {(selected.length > 0 || person) && (
-                            <button className="text-btn" onClick={() => { setSelected([]); setPerson(''); }}>모두 보기</button>
+                            <button className="text-btn" onClick={() => { setSelected([]); setPerson(''); }}>{t('모두 보기', 'Show all')}</button>
                         )}
                     </div>
-                    <nav className="era-nav" aria-label="시대로 이동">
+                    <nav className="era-nav" aria-label={t('시대로 이동', 'Jump to an era')}>
                         {ERAS.map((era, i) => (
                             <button key={era} className="text-btn" disabled={!visible.some(e => e.era === era)} onClick={() => jumpToEra(i)}>{era}</button>
                         ))}
@@ -95,7 +96,7 @@ export default function Timeline({eventId, champions, factions, onOpenChampion, 
             </div>
 
             {visible.length === 0 && (
-                <p className="muted map-empty">고른 지역과 인물이 함께 나오는 사건이 없어요.</p>
+                <p className="muted map-empty">{t('고른 지역과 인물이 함께 나오는 사건이 없어요.', 'No event matches both the regions and the character you picked.')}</p>
             )}
 
             <div className="map" style={{'--lane-lines': `linear-gradient(90deg, ${laneLines})`}}>

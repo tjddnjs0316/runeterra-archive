@@ -1,0 +1,2826 @@
+{
+ "Aatrox": {
+  "Kayn": {
+   "label": "Wielder of the darkin scythe",
+   "desc": "Rhaast, the scythe in Kayn's hands, is a darkin just like Aatrox, and the two recognize each other as kin."
+  },
+  "Varus": {
+   "label": "Fellow darkin",
+   "desc": "Varus is a darkin like Aatrox, one of the Ascended who fell to corruption in ancient times."
+  },
+  "Tryndamere": {
+   "label": "Host he covets",
+   "desc": "Aatrox marked Tryndamere as his next host and slaughtered his tribe, awakening an endless rage in him."
+  },
+  "Naafiri": {
+   "label": "Fellow darkin",
+   "desc": "Naafiri is a darkin like Aatrox, a being sealed in a dagger who became an entire pack."
+  },
+  "Nasus": {
+   "label": "Former Ascended comrade",
+   "desc": "The darkin were once Ascended too. Nasus fought beside them in the war against the Void, but remained an Ascended who never fell to corruption."
+  },
+  "Renekton": {
+   "label": "Former Ascended comrade",
+   "desc": "Renekton came from the same Ascended of Shurima as Aatrox, but walked a different path from the darkin, who were corrupted by the Void."
+  },
+  "Pantheon": {
+   "label": "Foe among the Aspects",
+   "desc": "The Aspects of Targon brought down the darkin and sealed them away, and Pantheon once led mortals into battle against them."
+  },
+  "Zoe": {
+   "label": "Aspect he despises",
+   "desc": "The Aspect of Twilight before Zoe provided the means to seal the darkin, so Aatrox bears a bitter hatred for the Aspect of Twilight."
+  }
+ },
+ "Ahri": {
+  "Lillia": {
+   "label": "Spirit tied to forgetting",
+   "desc": "The Garden of Forgetting in southern Ionia, where Ahri went to cast off her memories, appears to be connected to Lillia."
+  },
+  "MonkeyKing": {
+   "label": "Fellow vastaya",
+   "desc": "Wukong is a vastaya from Ionia like Ahri, and both are friendly toward humans."
+  }
+ },
+ "Akali": {
+  "Kennen": {
+   "label": "Former mentor",
+   "desc": "Kennen taught Akali how to fight during her days in the Kinkou Order, though she later left the Kinkou behind."
+  },
+  "Shen": {
+   "label": "Former mentor",
+   "desc": "Shen was the Kinkou master who taught Akali. She left because they disagreed on the path to take, but they remain on friendly terms and worry about each other."
+  },
+  "Zed": {
+   "label": "Her father's killer",
+   "desc": "Akali lost her father when Zed attacked the Kinkou Order, and she regards him as an enemy."
+  },
+  "Jhin": {
+   "label": "Target to eliminate",
+   "desc": "Jhin is a brutal serial killer Akali is hunting down. She once chased him all the way to Piltover, only to fall into a trap."
+  }
+ },
+ "Akshan": {
+  "Lucian": {
+   "label": "Fellow Sentinel of Light",
+   "desc": "Lucian serves alongside Akshan in the Sentinels of Light, a comrade in the stand against the Ruination."
+  },
+  "Senna": {
+   "label": "Fellow Sentinel of Light",
+   "desc": "Like Akshan, Senna belongs to the Sentinels of Light and fights against Viego, the Ruined King."
+  },
+  "Viego": {
+   "label": "Sworn enemy",
+   "desc": "Viego, the Ruined King who unleashed the Ruination, is the enemy that Akshan's Sentinels of Light stand against."
+  },
+  "Gwen": {
+   "label": "Ally against the Ruination",
+   "desc": "Gwen fought alongside the Sentinels of Light against Viego's Ruination, standing on the same side as Akshan."
+  }
+ },
+ "Alistar": {
+  "XinZhao": {
+   "label": "Fellow former gladiator",
+   "desc": "Like Alistar, Xin Zhao has a past as an enslaved gladiator, oppressed in the arenas of Noxus."
+  }
+ },
+ "Ambessa": {
+  "Mel": {
+   "label": "Daughter",
+   "desc": "Mel is Ambessa's daughter. Ambessa sent her far away to Piltover to keep her clear of the dangers of Noxus."
+  },
+  "Caitlyn": {
+   "label": "Enforcer she allied with",
+   "desc": "In Arcane, Ambessa approached Caitlyn after the loss of her mother, joined forces with her, and helped her take hold of military power."
+  },
+  "Leblanc": {
+   "label": "Black Rose nemesis",
+   "desc": "LeBlanc, leader of the Black Rose, is Ambessa's nemesis in the Noxian struggle for power, scheming to keep her in check."
+  }
+ },
+ "Anivia": {
+  "Ornn": {
+   "label": "Demigod brother",
+   "desc": "Ornn is a demigod of the Freljord like Anivia, and he disapproves of her involvement with mortals."
+  },
+  "Volibear": {
+   "label": "Opposing demigod brother",
+   "desc": "Volibear is Anivia's sibling among the demigods of the Freljord, but their views on mortals are exact opposites, and they stand opposed."
+  },
+  "Ashe": {
+   "label": "Ally on the same side",
+   "desc": "Ashe leads the Avarosans, whom Anivia protects, so the two stand on the same side."
+  },
+  "Nunu": {
+   "label": "Boy who knows her legend",
+   "desc": "Nunu knows Anivia as a legendary being from the songs his mother sang to him, and he adores her story."
+  },
+  "Lissandra": {
+   "label": "Ice Witch of calamity",
+   "desc": "Lissandra is a dangerous figure who seeks to freeze the world and plunge it into calamity, an enemy Anivia is wary of."
+  },
+  "Brand": {
+   "label": "Fiery nemesis",
+   "desc": "Brand, who wants to burn the world, is the opposite of Anivia, a spirit of ice. The two have long kept each other in check."
+  },
+  "Sejuani": {
+   "label": "Warmother she watches",
+   "desc": "Sejuani is the warmother of the Winter's Claw, rivals of the Avarosans, and leads a Freljordian power that Anivia keeps an eye on."
+  }
+ },
+ "Aphelios": {
+  "Diana": {
+   "label": "Lunar Aspect he seeks",
+   "desc": "Diana is the Aspect of the Moon revered by the Lunari. Aphelios and Alune are searching for her since she vanished from sight."
+  },
+  "Leona": {
+   "label": "Champion of a hostile faith",
+   "desc": "Leona, the Aspect of the Sun, is a central figure among the Solari, who have long persecuted the Lunari. She and Aphelios are on opposing sides."
+  }
+ },
+ "Ashe": {
+  "Sejuani": {
+   "label": "Estranged sworn sister",
+   "desc": "They swore an oath of sisterhood as children, but their differences drove them apart, and now they vie for supremacy over the Freljord."
+  },
+  "Tryndamere": {
+   "label": "Husband",
+   "desc": "Tryndamere is the barbarian warrior who entered a marriage alliance with Ashe to unite the tribes, and a steadfast partner to the Avarosans."
+  },
+  "Braum": {
+   "label": "Ally on the same side",
+   "desc": "Braum belongs to the Avarosan tribe led by Ashe, and helps people no matter which side they are on."
+  },
+  "Lissandra": {
+   "label": "Iceborn adversary",
+   "desc": "Lissandra is the Ice Witch who leads the Frostguard. She and Ashe each lead a different tribe of the Freljord."
+  },
+  "Anivia": {
+   "label": "Guardian spirit",
+   "desc": "Anivia is a demigod of the Freljord who shares the cause of Ashe's Avarosans."
+  },
+  "Gragas": {
+   "label": "Unlikely peacemaker",
+   "desc": "Thanks to Gragas, Ashe reconciled by chance with a tribe she had been at odds with. He is friendly toward the Avarosans."
+  },
+  "Trundle": {
+   "label": "Hostile troll king",
+   "desc": "Trundle is the troll king who allied with Lissandra and attacks humans, making him an enemy of Ashe."
+  }
+ },
+ "AurelionSol": {
+  "Soraka": {
+   "label": "Starchild of Targon",
+   "desc": "Aurelion Sol is a creator of stars and Soraka is a Starchild, and both are connected to Mount Targon."
+  },
+  "Leona": {
+   "label": "Aspect he hates",
+   "desc": "Aurelion Sol loathes the Aspects of Targon, who bound him and used him as a weapon of war, and Leona is one of them."
+  },
+  "Diana": {
+   "label": "Aspect he hates",
+   "desc": "Tricked by Targon and exploited as a weapon, Aurelion Sol dislikes the Aspects, including Diana, the Aspect of the Moon."
+  },
+  "Taric": {
+   "label": "Aspect who pities him",
+   "desc": "Aurelion Sol is hostile to the Aspects, but Taric feels sorry for the plight of the dragon Pantheon used."
+  },
+  "Pantheon": {
+   "label": "Most hated Aspect",
+   "desc": "Pantheon is the Aspect who used Aurelion Sol as a tool of war more than any other, and the one he hates most."
+  },
+  "Zoe": {
+   "label": "Aspect he will spare",
+   "desc": "When Zoe shielded him, if only a little, from Targon's oppression, Aurelion Sol promised not to harm her."
+  }
+ },
+ "Aurora": {
+  "Ornn": {
+   "label": "Demigod she sought out",
+   "desc": "Searching for a way to save the spirit of her elk friend, Aurora opened a door between realms and visited Ornn's forge."
+  },
+  "Udyr": {
+   "label": "Spirit walker who advised her",
+   "desc": "Udyr, the greatest spirit walker in the Freljord, examined Aurora's spirit friend and advised her to seek out the demigods."
+  },
+  "Anivia": {
+   "label": "Demigod she turns to",
+   "desc": "Anivia is one of the Freljord's demigods whose help Aurora sought to restore the spirit of her elk friend."
+  },
+  "Volibear": {
+   "label": "Demigod she turns to",
+   "desc": "Volibear is one of the Freljord's demigods Aurora sought out to restore the spirit of her elk friend."
+  }
+ },
+ "Azir": {
+  "Nasus": {
+   "label": "Former vassal",
+   "desc": "Nasus is an Ascended who served Azir in ancient Shurima. They do not work side by side, but they share the goals of rebuilding Shurima and stopping Xerath."
+  },
+  "Sivir": {
+   "label": "Descendant",
+   "desc": "Azir was resurrected by the royal blood Sivir shed, but she turned down his offer to join his cause as his descendant."
+  },
+  "Xerath": {
+   "label": "Friend who betrayed him",
+   "desc": "Once a slave and a friend Azir cherished like a brother, Xerath hijacked the Ascension ritual and destroyed the empire. Now they are enemies fighting for supremacy."
+  },
+  "Renekton": {
+   "label": "Fallen former vassal",
+   "desc": "Renekton was an Ascended who served Azir in ancient Shurima, but he was sealed away with Xerath and succumbed to madness."
+  },
+  "Taliyah": {
+   "label": "Foe who misjudges him",
+   "desc": "Taliyah believes Azir will enslave the Shuriman people again, and mistakenly blames him for Xerath's massacres as well."
+  },
+  "Cassiopeia": {
+   "label": "Culprit of his return",
+   "desc": "Cassiopeia gravely wounded Sivir and set Xerath and Renekton free, but her actions also brought Azir back to life."
+  }
+ },
+ "Bard": {
+  "AurelionSol": {
+   "label": "Celestial being",
+   "desc": "Aurelion Sol is an ancient star dragon who roams the cosmos. Arrogant as he is, Bard is one of the few beings he respects."
+  }
+ },
+ "Belveth": {
+  "Kaisa": {
+   "label": "Hunter of the Void",
+   "desc": "Kai'Sa, who has long fought against the Void, is an enemy who threatens Bel'Veth, the empress born from it."
+  },
+  "Malzahar": {
+   "label": "Prophet of the Void",
+   "desc": "Malzahar, a prophet who serves the Void, is bound up with the same Void forces as its empress, Bel'Veth."
+  },
+  "Velkoz": {
+   "label": "Fellow Voidborn",
+   "desc": "Vel'Koz, a Voidborn that hungers for knowledge, comes from the Void just as Bel'Veth does."
+  }
+ },
+ "Blitzcrank": {
+  "Orianna": {
+   "label": "Contrasting machine",
+   "desc": "Orianna is a human becoming a machine, while Blitzcrank is a machine becoming more human. They are kindred figures who both help Zaun."
+  },
+  "Viktor": {
+   "label": "Creator",
+   "desc": "Viktor is the inventor who built Blitzcrank to improve conditions in Zaun, and he took a keen interest in the golem's awakening to self-awareness."
+  }
+ },
+ "Brand": {
+  "Ryze": {
+   "label": "Former master",
+   "desc": "Ryze was his master when Brand was still Kegan Rodhe. Since the World Runes enthralled and corrupted Brand, the two have clashed over the runes."
+  },
+  "Anivia": {
+   "label": "Icy nemesis",
+   "desc": "Brand, who wants to burn the world, and Anivia, demigod of ice, are opposites and rivals who keep each other in check."
+  },
+  "Lissandra": {
+   "label": "Icy nemesis",
+   "desc": "Lissandra wants to freeze the world and Brand wants to burn it, making them nemeses with completely opposite goals."
+  },
+  "Nasus": {
+   "label": "Subduer of a fire spirit",
+   "desc": "Before the fall of Shurima, Nasus and his brother carried out a mission to subdue a fire spirit that appears to be linked to Brand."
+  },
+  "Renekton": {
+   "label": "Subduer of a fire spirit",
+   "desc": "Renekton and his older brother Nasus once subdued a fire spirit that appears to be linked to Brand."
+  },
+  "Xerath": {
+   "label": "Linked by a failed seal",
+   "desc": "The sarcophagus meant to seal Xerath had a fire spirit, seemingly Brand, bound to it, but it was no use."
+  }
+ },
+ "Braum": {
+  "Ashe": {
+   "label": "Leader he follows",
+   "desc": "Ashe leads the Avarosan tribe to which Braum belongs. He helps people no matter which side they are on."
+  },
+  "Tryndamere": {
+   "label": "Ally on the same side",
+   "desc": "Tryndamere is Ashe's husband and a warrior on the Avarosan side, just like Braum."
+  },
+  "Lissandra": {
+   "label": "Villain of the Freljord",
+   "desc": "Lissandra is the Ice Witch who threatens the Freljord, and an enemy of Braum, who sides with the Avarosans."
+  },
+  "Ornn": {
+   "label": "Maker of his shield",
+   "desc": "Braum's shield was made by Ornn, and is said to have lost none of its strength even after thousands of years."
+  },
+  "Gragas": {
+   "label": "Drinking buddy",
+   "desc": "While looking for ice for his brew, Gragas got into a brawl with the Avarosans, then joined them for a drinking feast."
+  },
+  "Yuumi": {
+   "label": "Cat who protected him",
+   "desc": "Yuumi cast protective magic on Braum and kept him from danger, and Braum gave her a fish in return."
+  }
+ },
+ "Briar": {
+  "Sion": {
+   "label": "Weapon of Noxus",
+   "desc": "Sion is an undead weapon Noxus revives and sends into battle. Like Briar, he is a living weapon kept under control."
+  },
+  "Swain": {
+   "label": "Target who got away",
+   "desc": "Briar was deployed to put down Swain's coup, but while she rampaged through friend and foe alike, her target Swain slipped away."
+  },
+  "Vladimir": {
+   "label": "Member of the Black Rose",
+   "desc": "Vladimir is a Black Rose member who wields blood magic, which ties him to Briar, the living weapon the Black Rose created."
+  }
+ },
+ "Caitlyn": {
+  "Vi": {
+   "label": "Partner",
+   "desc": "Vi, raised in the back alleys of Zaun, is the dependable partner who investigates Piltover's cases alongside Caitlyn."
+  },
+  "Jinx": {
+   "label": "Criminal she hunts",
+   "desc": "Jinx is a criminal from Zaun who throws Piltover into chaos, and Vi's own younger sister. She is the nemesis Caitlyn pursues."
+  },
+  "Jayce": {
+   "label": "Fellow Piltovan",
+   "desc": "Jayce is an inventor hailed as the hero of Piltover, and a Piltovan just like Caitlyn."
+  },
+  "Ekko": {
+   "label": "Boy who resents her",
+   "desc": "Ekko, a boy from Zaun, sees the people of Piltover as hypocrites and resents Caitlyn, one of its Wardens, as well."
+  },
+  "Camille": {
+   "label": "Agent who belittles her",
+   "desc": "Camille, the intelligencer of Clan Ferros, finds fault with Caitlyn, who keeps the peace in Piltover, and looks down on her."
+  }
+ },
+ "Camille": {
+  "Caitlyn": {
+   "label": "Warden she looks down on",
+   "desc": "Camille finds fault with how Caitlyn keeps the peace in Piltover, and looks down on her."
+  },
+  "Ezreal": {
+   "label": "Immature explorer",
+   "desc": "Camille treats Ezreal, the free-spirited explorer, as nothing more than a child."
+  },
+  "Jayce": {
+   "label": "Inventor she belittles",
+   "desc": "Both of them protect Piltover, but Camille still finds fault with the arrogant genius Jayce and looks down on him."
+  },
+  "Viktor": {
+   "label": "Reformer she mocks",
+   "desc": "Both are mechanized humans, yet Camille scoffs at Viktor's ideas about mechanization and his ideals."
+  },
+  "Vi": {
+   "label": "Warden she looks down on",
+   "desc": "They share the goal of keeping order in Piltover, but Camille looks down on Vi for coming from Zaun."
+  },
+  "Ekko": {
+   "label": "Immature boy",
+   "desc": "Camille treats Ekko, the Zaunite boy who calls Piltover hypocritical, as nothing more than a child."
+  },
+  "Orianna": {
+   "label": "The one she calls a doll",
+   "desc": "Orianna is a human who replaced her body with machinery, just as Camille did, but Camille calls her a doll and looks down on her."
+  },
+  "Warwick": {
+   "label": "Hunter she mocks",
+   "desc": "Both of them punish the wicked, but Camille scoffs at Warwick's mechanized body and his way of passing judgment."
+  },
+  "Skarner": {
+   "label": "Source of her clan's wealth",
+   "desc": "Camille's Clan Ferros is said to have built its vast fortune by harvesting crystals from the brackern, Skarner's kind."
+  }
+ },
+ "Cassiopeia": {
+  "Katarina": {
+   "label": "Older sister",
+   "desc": "Katarina is Cassiopeia's older sister. They get along well, but differ on how to raise up Noxus and their family."
+  },
+  "Renekton": {
+   "label": "Ascended she set free",
+   "desc": "Cassiopeia broke the seal in the ruins of Shurima and returned Renekton to the world."
+  },
+  "Nasus": {
+   "label": "Guardian of Shurima",
+   "desc": "By breaking the seal on Xerath and Renekton, Cassiopeia made an enemy of Nasus, who protects Shurima."
+  },
+  "Xerath": {
+   "label": "Ascended she set free",
+   "desc": "In the ruins of Shurima, Cassiopeia set off the events that freed the imprisoned Xerath."
+  },
+  "Sivir": {
+   "label": "Mercenary she betrayed",
+   "desc": "Cassiopeia betrayed Sivir, who had been hired for her Shuriman expedition, and stabbed her in the back, leaving her on the brink of death."
+  },
+  "Azir": {
+   "label": "Resurrected emperor",
+   "desc": "When Cassiopeia stabbed Sivir, it led to the resurrection of Azir, emperor of Shurima."
+  },
+  "Talon": {
+   "label": "Her father's man",
+   "desc": "Talon serves Cassiopeia's father, General Du Couteau, who took him in. Talon is searching for the general, who has disappeared."
+  }
+ },
+ "Chogath": {
+  "KogMaw": {
+   "label": "Fellow Voidborn",
+   "desc": "Kog'Maw is Voidborn like Cho'Gath, but beyond a faint sense of kinship, they pay each other no mind."
+  },
+  "Khazix": {
+   "label": "Fellow Voidborn",
+   "desc": "Kha'Zix is Voidborn like Cho'Gath. There is a sense of kinship, but neither takes much interest in the other."
+  },
+  "Velkoz": {
+   "label": "Voidborn who scorns it",
+   "desc": "Both come from the Void, but Vel'Koz considers Cho'Gath, driven purely by instinct, a lesser being."
+  }
+ },
+ "Corki": {
+  "Heimerdinger": {
+   "label": "Maker of his aircraft",
+   "desc": "Heimerdinger is the yordle inventor who built the aircraft Corki flies."
+  },
+  "Veigar": {
+   "label": "Public enemy of yordles",
+   "desc": "Veigar is an evil sorcerer branded a public enemy in yordle society, and someone Corki is wary of too."
+  }
+ },
+ "Darius": {
+  "Draven": {
+   "label": "Younger brother",
+   "desc": "Draven is Darius's younger brother. Darius disapproves of his willful nature, but they have each other's backs in every crisis."
+  },
+  "Katarina": {
+   "label": "Daughter of a rival house",
+   "desc": "Katarina is a daughter of the once-powerful House Du Couteau, and a political opponent who resents the regime of Swain, whom Darius follows."
+  },
+  "Swain": {
+   "label": "Leader he respects",
+   "desc": "Swain is part of the Trifarix and leads Noxus together with Darius, who respects his strength and treats him as a superior."
+  },
+  "Vladimir": {
+   "label": "Rival he keeps in check",
+   "desc": "Vladimir is a member of the Black Rose who uses dark magic, a political rival in Noxus whom Darius despises and keeps in check."
+  }
+ },
+ "Diana": {
+  "Leona": {
+   "label": "Former lover and nemesis",
+   "desc": "They were once fellow Solari who loved each other, but when Diana became a heretic, sun and moon parted ways, leaving them torn between love and hate."
+  },
+  "Taric": {
+   "label": "Friendly Aspect",
+   "desc": "Taric is an Aspect who is fond of Diana for rejecting the Solari and pursuing the truth of the Lunari, and offers her advice and praise."
+  },
+  "Zoe": {
+   "label": "Fellow Aspect",
+   "desc": "Like Diana, Zoe is one of the Aspects who hold the power of Mount Targon."
+  },
+  "Pantheon": {
+   "label": "Fellow avatar of Targon",
+   "desc": "Like Diana, Pantheon is an avatar tied to the Aspects of Mount Targon, though they do not appear to be on friendly terms."
+  },
+  "AurelionSol": {
+   "label": "Dragon who hates Aspects",
+   "desc": "Tricked by Targon and exploited as a weapon, Aurelion Sol dislikes the Aspects, Diana included."
+  }
+ },
+ "DrMundo": {
+  "Ekko": {
+   "label": "Boy he tried to treat",
+   "desc": "When Mundo ran into Ekko beneath Zaun, the boy kept rewinding time to shake him off. Mundo decided he was mentally ill and tried to treat him."
+  }
+ },
+ "Draven": {
+  "Darius": {
+   "label": "Older brother",
+   "desc": "Darius is Draven's older brother. Their personalities could not be more different, but they respect each other as brothers and help each other in a crisis."
+  },
+  "Swain": {
+   "label": "Friend he stood by",
+   "desc": "Draven stayed by the fallen Swain to the end and joined his rebellion, and Swain in turn treats Draven, if no one else, with warmth."
+  }
+ },
+ "Ekko": {
+  "Jinx": {
+   "label": "Childhood friend",
+   "desc": "Jinx is a childhood friend who grew up with Ekko in Zaun, and he seems to have once had feelings for her."
+  },
+  "Camille": {
+   "label": "Hypocritical Piltovan",
+   "desc": "Ekko sees the people of Piltover as hypocrites, and Camille, who upholds its order, is no exception."
+  },
+  "Vi": {
+   "label": "Old friend who left",
+   "desc": "They were close in Zaun, but Ekko feels betrayed by Vi, who took Piltover's side."
+  },
+  "Viktor": {
+   "label": "Scientist he despises",
+   "desc": "Ekko sees Viktor as one of the main culprits ruining Zaun, and despises him, vowing never to become like him."
+  },
+  "Caitlyn": {
+   "label": "Hypocritical Warden",
+   "desc": "Ekko sees the people of Piltover as hypocrites, and also resents Caitlyn, a Warden who goes after Zaunites."
+  },
+  "Jayce": {
+   "label": "Hypocritical inventor",
+   "desc": "To Ekko, even Jayce, the hero of Piltover, is just another hypocritical Piltovan who turns his back on Zaun."
+  },
+  "Janna": {
+   "label": "Guardian spirit of Zaun",
+   "desc": "Janna is a wind spirit worshipped by the people of Zaun, and she watches over the city Ekko calls home."
+  }
+ },
+ "Elise": {
+  "Leblanc": {
+   "label": "Trading partner",
+   "desc": "LeBlanc supplies Elise with followers to offer to the spider god, and in return Elise hands the Black Rose relics from the Shadow Isles."
+  },
+  "Vladimir": {
+   "label": "Black Rose connection",
+   "desc": "Vladimir is also tied to the Black Rose, and he and Elise seem to have known each other since she was the lady of House Kythera."
+  }
+ },
+ "Evelynn": {
+  "Vayne": {
+   "label": "Hunter she orphaned",
+   "desc": "Evelynn is the one who murdered Vayne's parents. In pursuit of that enemy, Vayne hunts creatures of darkness."
+  },
+  "TahmKench": {
+   "label": "Fellow demon",
+   "desc": "Tahm Kench is an ancient demon who, like Evelynn, feeds on human desire and suffering."
+  },
+  "Ryze": {
+   "label": "Mage she is wary of",
+   "desc": "Ryze is a wandering mage who guards the World Runes. The details of his relationship with Evelynn have not been revealed."
+  }
+ },
+ "Ezreal": {
+  "Kassadin": {
+   "label": "Guide of Shurima",
+   "desc": "Kassadin is a renowned guide in Shurima, where Ezreal goes exploring, and something of an ally who stands against the Void."
+  },
+  "Lux": {
+   "label": "Mage he has a crush on",
+   "desc": "Lux is a mage from Demacia for whom Ezreal shows a one-sided affection, which comes through in their interaction lines."
+  },
+  "RekSai": {
+   "label": "Monster of Shurima",
+   "desc": "Rek'Sai is a monster of the Void who prowls beneath the deserts of Shurima, where Ezreal goes exploring."
+  }
+ },
+ "Fiddlesticks": {
+  "Nocturne": {
+   "label": "Creature of nightmares",
+   "desc": "Nocturne, a being that spreads nightmares, is a supernatural entity bound up with human fear, just like Fiddlesticks."
+  }
+ },
+ "Fiora": {
+  "JarvanIV": {
+   "label": "Prince she serves",
+   "desc": "Both are Demacians: Fiora rebels against Demacia's rigid society, and Jarvan is the prince who leads it."
+  },
+  "Garen": {
+   "label": "Friendly rival",
+   "desc": "A broken arranged marriage left their families on bad terms, but personally they are friendly rivals who respect each other."
+  },
+  "Jax": {
+   "label": "Rival she crossed blades with",
+   "desc": "Fiora, master of the duel, and Jax, master of weapons, see each other as rivals and have actually fought."
+  },
+  "Lux": {
+   "label": "Linked by noble houses",
+   "desc": "When House Laurent broke off an arranged marriage with the Crownguards, relations with Lux's family turned awkward."
+  }
+ },
+ "Fizz": {
+  "Illaoi": {
+   "label": "Priestess he stole from",
+   "desc": "Fizz once playfully snatched Kraken coins offered to Nagakabouros, which entangled him with a priestess of that faith."
+  },
+  "Nami": {
+   "label": "Ally of the sea",
+   "desc": "Like Fizz, Nami has deep ties to the sea, and both belong to peoples bound up with magic."
+  },
+  "Nautilus": {
+   "label": "Rival of the deep",
+   "desc": "Fizz pesters Nautilus, the ship-sinking giant of the deep, entirely unprovoked, and Nautilus finds him a nuisance."
+  }
+ },
+ "Galio": {
+  "Kayle": {
+   "label": "Guardian from the founding",
+   "desc": "Like Galio, Kayle is a winged, nonhuman guardian connected to the early days of Demacia's founding."
+  },
+  "Morgana": {
+   "label": "Figure from the founding",
+   "desc": "Like Galio, Morgana is deeply entwined with the early days of Demacia's founding."
+  },
+  "Lux": {
+   "label": "Girl who awakened him",
+   "desc": "Awakened by Lux's magic, Galio encouraged the troubled girl, and the two came to care for each other."
+  },
+  "Sylas": {
+   "label": "Rebel bound in his stone",
+   "desc": "Sylas's shackles were made of petricite, the same magic-dampening material from which Galio was carved."
+  },
+  "Shyvana": {
+   "label": "Fellow Demacian ally",
+   "desc": "Like Galio, Shyvana is a nonhuman champion who fights for Demacia."
+  },
+  "Sion": {
+   "label": "Worthy opponent",
+   "desc": "Sion and Galio are well-matched foes who have clashed countless times, and Galio considers him a good opponent."
+  }
+ },
+ "Gangplank": {
+  "MissFortune": {
+   "label": "Mortal enemy",
+   "desc": "Gangplank killed Miss Fortune's mother, and her revenge brought about his downfall and nearly his death."
+  },
+  "Swain": {
+   "label": "Foe whose ship he stole",
+   "desc": "Gangplank stole Swain's flagship, the Leviathan, and Swain means to catch him and kill him for it."
+  },
+  "Zed": {
+   "label": "Foe whose temple he raided",
+   "desc": "Gangplank attacked a temple where the Order of Shadow trained, earning Zed's fury and making them enemies."
+  },
+  "Illaoi": {
+   "label": "Ex-lover",
+   "desc": "They were once lovers until she left him. After his downfall he went to her, passed her test, and now has her help in making a comeback."
+  },
+  "TwistedFate": {
+   "label": "Swindler he punished",
+   "desc": "When Twisted Fate stole from him, Gangplank captured him and tried to drown him at sea."
+  },
+  "Graves": {
+   "label": "Thief he punished",
+   "desc": "When Graves took part in stealing from him, Gangplank captured him and tried to execute him."
+  }
+ },
+ "Garen": {
+  "Lux": {
+   "label": "Younger sister",
+   "desc": "Lux is Garen's younger sister. He cherishes her, yet also fears her, because she is a mage in a Demacia that forbids magic."
+  },
+  "JarvanIV": {
+   "label": "Prince he serves",
+   "desc": "Jarvan is Garen's childhood friend and the prince of Demacia he serves. He also saved Garen's life, and Garen respects him deeply."
+  },
+  "Quinn": {
+   "label": "Uneasy comrade",
+   "desc": "Quinn values freedom and dislikes the rigidity of the Demacian military, and sees Garen, its prime example, as hopelessly inflexible."
+  },
+  "XinZhao": {
+   "label": "Fellow servant of the crown",
+   "desc": "Xin Zhao is a comrade who has served the Lightshield royal family since the days of Jarvan III, longer than Garen has."
+  },
+  "Katarina": {
+   "label": "Enemy he has feelings for",
+   "desc": "Katarina is an assassin from the enemy nation of Noxus, but the two are portrayed as having fallen for each other at first sight."
+  },
+  "Swain": {
+   "label": "Leader of the enemy nation",
+   "desc": "Swain leads Noxus, Demacia's archenemy, which makes him the head of the enemy nation in Garen's eyes."
+  },
+  "Fiora": {
+   "label": "Friendly rival",
+   "desc": "A broken arranged marriage left their families on bad terms, but personally they are friendly rivals who respect each other."
+  },
+  "Taric": {
+   "label": "Old friend he exiled",
+   "desc": "After a mistake that cost Taric his men, Garen sentenced his old friend to climb Mount Targon. Taric still holds Garen dear."
+  },
+  "Sylas": {
+   "label": "Sworn enemy",
+   "desc": "Sylas is a rebel Garen once arrested. He used Lux to break out of prison, then led a rebel army against Demacia."
+  }
+ },
+ "Gnar": {
+  "Nunu": {
+   "label": "Linked to a race of giants",
+   "desc": "The giant creatures living apart from mortals in Gnar's backstory appear to be yetis, the same race as Willump."
+  },
+  "Rengar": {
+   "label": "Hunter he ran into",
+   "desc": "While tracking a mighty foe, Rengar chased off Gnar for getting underfoot, then realized Gnar was the very monster he was after and was attacked."
+  }
+ },
+ "Gragas": {
+  "Tryndamere": {
+   "label": "Drinking buddy",
+   "desc": "Gragas went looking for ice, got into a brawl with the Avarosan warriors, and ended up sharing a drinking feast with them."
+  },
+  "Braum": {
+   "label": "Drinking buddy",
+   "desc": "Braum is a drinking buddy from the Avarosan tribe who has feasted with Gragas, and the two get along heartily."
+  },
+  "Jax": {
+   "label": "Drinking buddy",
+   "desc": "Jax's identity is a mystery, but Gragas, who cares for nothing but drink, pays that no mind and enjoys his company over a glass."
+  },
+  "Ashe": {
+   "label": "Friendly warmother",
+   "desc": "Thanks to Gragas, Ashe made peace with a tribe she was at odds with. He got his ice essence and stays on friendly terms with the Avarosans."
+  }
+ },
+ "Graves": {
+  "TwistedFate": {
+   "label": "Old friend and partner",
+   "desc": "They ran cons together until Graves, wrongly believing he had been betrayed, came to resent him. They cleared things up in Bilgewater and teamed up again."
+  },
+  "Gangplank": {
+   "label": "Pirate who tried to kill him",
+   "desc": "Graves and Twisted Fate were caught trying to steal from Gangplank and nearly executed, leaving them enemies."
+  },
+  "MissFortune": {
+   "label": "Client who used him",
+   "desc": "Miss Fortune used Graves as bait to bring down Gangplank, but later secretly helped him escape."
+  }
+ },
+ "Gwen": {
+  "Viego": {
+   "label": "Her maker's husband",
+   "desc": "Viego is the husband of Isolde, who made Gwen. Knowing his atrocities, Gwen stands against him with the Sentinels of Light."
+  },
+  "Senna": {
+   "label": "Trace of Isolde",
+   "desc": "Senna carries the soul of Isolde, Gwen's maker, and Gwen works with the Sentinels of Light, to which Senna belongs."
+  },
+  "Yorick": {
+   "label": "Trace of Isolde",
+   "desc": "Yorick is also linked to the soul of Isolde, Gwen's maker, and he fights the curse of the Shadow Isles."
+  }
+ },
+ "Hecarim": {
+  "Kalista": {
+   "label": "Superior he betrayed",
+   "desc": "Hecarim is the one who betrayed and murdered Kalista in life, and she became a specter who punishes betrayers."
+  },
+  "Thresh": {
+   "label": "Fellow undead",
+   "desc": "Thresh is an undead of the Shadow Isles like Hecarim, a specter who roams the Black Mist."
+  },
+  "Yorick": {
+   "label": "Would-be liberator",
+   "desc": "Yorick seeks to free the cursed souls of the Shadow Isles, and Hecarim is among those he must save."
+  },
+  "MissFortune": {
+   "label": "Captain who fought him",
+   "desc": "Miss Fortune fought Hecarim face to face while defending Bilgewater during the Harrowing."
+  },
+  "Lucian": {
+   "label": "Hunter of the undead",
+   "desc": "To Lucian, who hunts the undead, Hecarim is a target to be destroyed. The two came face to face during the Harrowing."
+  },
+  "Illaoi": {
+   "label": "Priestess who repelled him",
+   "desc": "Illaoi offered Hecarim a chance at rest, and when he refused, she drove him away with the light of Nagakabouros."
+  }
+ },
+ "Heimerdinger": {
+  "Corki": {
+   "label": "Yordle aviator",
+   "desc": "Corki is a yordle pilot who soars through the skies in the aircraft Heimerdinger built for him."
+  },
+  "Gnar": {
+   "label": "Research subject",
+   "desc": "Gnar is an ancient yordle, and Heimerdinger regards him with a scholar's curiosity as a subject for study."
+  },
+  "Ziggs": {
+   "label": "Fellow yordle engineer",
+   "desc": "Ziggs is a fellow yordle inventor. They once lived in Piltover together, but their personalities clashed and Ziggs left for Zaun."
+  },
+  "Rumble": {
+   "label": "Yordle engineer",
+   "desc": "Rumble is a fellow yordle engineer. In older lore, he saw Heimerdinger as a traitor for winning fame in human society."
+  },
+  "Veigar": {
+   "label": "Public enemy of yordles",
+   "desc": "Veigar is a wicked yordle sorcerer whom all of yordle society is wary of, and a headache for Heimerdinger too."
+  }
+ },
+ "Hwei": {
+  "Jhin": {
+   "label": "Artist he traveled with",
+   "desc": "Hwei recognized Jhin's talent, showed him around the island of Koyehn, and treasured their time together. But the artist was really a brutal killer."
+  }
+ },
+ "Illaoi": {
+  "Gangplank": {
+   "label": "Former lover",
+   "desc": "They were once lovers, but she left him, disappointed by his complacency. After his downfall he passed her test of the soul, and she is helping him rise again."
+  },
+  "MissFortune": {
+   "label": "Ruler she approves of",
+   "desc": "Miss Fortune is the new ruler of Bilgewater. Illaoi likes the way she lives in constant struggle, and has offered her advice and help."
+  },
+  "Hecarim": {
+   "label": "Spectral knight she repelled",
+   "desc": "Illaoi fought this spectral knight in the Black Mist. When he refused a chance at rest, she drove him off with the power of Nagakabouros."
+  },
+  "Graves": {
+   "label": "Fellow Bilgewater local",
+   "desc": "Graves is an outlaw gunslinger who operates in the port city of Bilgewater, the same city as Illaoi."
+  },
+  "TwistedFate": {
+   "label": "Fellow Bilgewater local",
+   "desc": "Twisted Fate is a gambler and swindler who operates in the port city of Bilgewater, the same city as Illaoi."
+  },
+  "Mordekaiser": {
+   "label": "Threat to be destroyed",
+   "desc": "Illaoi abhors Mordekaiser for defying the cycle of death. She sees him as an especially great threat to Nagakabouros and means to destroy him someday."
+  },
+  "Yorick": {
+   "label": "Wielder of power she loathes",
+   "desc": "Yorick wields the power of the dead, which defies the cycle of life and death, so Illaoi, the Truth Bearer, utterly loathes him."
+  },
+  "Thresh": {
+   "label": "Undead she loathes",
+   "desc": "Thresh is a specter who has fallen outside the cycle, utterly loathed by Illaoi, the exorcist who protects the islands from the Harrowing."
+  },
+  "Karthus": {
+   "label": "Undead she loathes",
+   "desc": "Karthus is a lich who glorifies death. To Illaoi, who reveres the motion and cycle of life, he is something to be loathed and banished."
+  }
+ },
+ "Irelia": {
+  "Karma": {
+   "label": "Ally on a different path",
+   "desc": "Both defend Ionia against Noxus, but the radical Irelia and the moderate Karma differ in their beliefs."
+  },
+  "Swain": {
+   "label": "Enemy general of Noxus",
+   "desc": "Swain is the Noxian general who invaded Ionia. At the Placidium, he lost an arm to the newly awakened Irelia and was defeated."
+  },
+  "Singed": {
+   "label": "Chemist of the invaders",
+   "desc": "Singed supplied chemical weapons for the Noxian invasion of Ionia, but he and Irelia have never clashed directly."
+  },
+  "Syndra": {
+   "label": "Threat to Ionia",
+   "desc": "Syndra is a mighty mage bent on revenge against those who hold power in Ionia. These days it is mostly Syndra who sees Irelia as an enemy."
+  }
+ },
+ "Ivern": {
+  "Lillia": {
+   "label": "Child of a tree he nurtured",
+   "desc": "Lillia is a spirit born of the Dreaming Tree, which grew up under Ivern's care in Omikayalan."
+  }
+ },
+ "Janna": {
+  "Ekko": {
+   "label": "Boy of Zaun",
+   "desc": "Ekko is a boy inventor raised in Zaun, the city Janna protects. The people of Zaun worship her as a wind spirit."
+  },
+  "Jinx": {
+   "label": "Troublemaker of Zaun",
+   "desc": "Jinx is a criminal on a rampage who comes from Zaun, the city Janna protects, and that shared home is what links them."
+  },
+  "Vi": {
+   "label": "Warden from Zaun",
+   "desc": "Vi grew up in the back alleys of Zaun and now works as a Warden in Piltover. She has deep ties to the Zaun that Janna protects."
+  },
+  "Urgot": {
+   "label": "Monstrosity of Zaun",
+   "desc": "Urgot is a monstrous former executioner who built up his power beneath Zaun, and his roots lie in the city Janna protects."
+  }
+ },
+ "JarvanIV": {
+  "Garen": {
+   "label": "Loyal friend",
+   "desc": "Garen is a childhood friend and a knight of the Crownguards, who have served the Lightshield royal family for generations. He sincerely admires Jarvan."
+  },
+  "Shyvana": {
+   "label": "Savior and guard",
+   "desc": "Shyvana is a half-dragon warrior who saved Jarvan's life. She was being hunted when he brought her to Demacia, and she has fought at his side since."
+  },
+  "XinZhao": {
+   "label": "Loyal bodyguard",
+   "desc": "Xin Zhao is a Demacian warrior who swore loyalty to the Lightshield royal family in the previous generation and has protected it ever since."
+  },
+  "Lux": {
+   "label": "Daughter of a loyal house",
+   "desc": "Lux is a daughter of the Crownguards, who have served the royal family for generations. A marriage between her and Jarvan was once planned."
+  },
+  "Quinn": {
+   "label": "Scout under his command",
+   "desc": "Quinn is a Demacian scout who has carried out many secret missions on Jarvan's orders."
+  },
+  "Fiora": {
+   "label": "Demacian noble",
+   "desc": "Fiora is a noble duelist of Jarvan's homeland, Demacia, who has felt the injustices of its rigid society firsthand."
+  },
+  "Urgot": {
+   "label": "Enemy from the past",
+   "desc": "In older lore, Urgot was an enemy who nearly killed Jarvan, but since his rework their relationship has become unclear."
+  },
+  "Swain": {
+   "label": "Ruler of the enemy nation",
+   "desc": "Swain rules the enemy nation of Noxus, and he and Jarvan, prince of Demacia, deeply despise each other."
+  }
+ },
+ "Jax": {
+  "Fiora": {
+   "label": "Rival duelist",
+   "desc": "Fiora, master of the duel, and Jax, master of weapons, share a competitive streak and have even fought each other."
+  },
+  "Kassadin": {
+   "label": "Fellow foe of the Void",
+   "desc": "Kassadin is a warrior who fights the threat of the Void just as Jax does, and they share the goal of holding it back."
+  }
+ },
+ "Jayce": {
+  "Ezreal": {
+   "label": "Fellow Piltovan",
+   "desc": "Ezreal is also from Piltover, but as an adventurer who mostly roams elsewhere he rarely crosses paths with Jayce, and their clashing personalities keep them uneasy."
+  },
+  "Camille": {
+   "label": "Exacting colleague",
+   "desc": "Camille is an agent of Clan Ferros who also protects Piltover, but she disapproves of the arrogant Jayce, and the two do not get along."
+  },
+  "Caitlyn": {
+   "label": "Sheriff of Piltover",
+   "desc": "Caitlyn is the sheriff responsible for keeping the peace in Piltover, and an ally who shares Jayce's goal of protecting the city."
+  },
+  "Vi": {
+   "label": "Fellow defender of the city",
+   "desc": "Vi is a Warden who protects Piltover alongside Caitlyn, and she and Jayce cooperate on friendly terms."
+  },
+  "Viktor": {
+   "label": "Estranged former partner",
+   "desc": "They were inseparable partners who developed hextech together, until their beliefs drove them apart. Jayce now seeks to stop Viktor's dangerous vision of evolution."
+  },
+  "Skarner": {
+   "label": "Guardian of the crystals",
+   "desc": "Skarner is one of the brackern, the original owners of the crystal Jayce used in his research, and he wants the stolen crystals back."
+  }
+ },
+ "Jhin": {
+  "Shen": {
+   "label": "Nemesis marked for revenge",
+   "desc": "Shen is the Kinkou ninja who, with Kusho and Zed, once captured and imprisoned Jhin. He is a nemesis on whom Jhin wants revenge."
+  },
+  "Zed": {
+   "label": "Nemesis marked for revenge",
+   "desc": "Zed is the ninja who captured Jhin together with Kusho and Shen. He argued for executing Jhin at the time, and is now a target of his revenge."
+  },
+  "Akali": {
+   "label": "Ninja on his trail",
+   "desc": "Akali is a ninja hunting Jhin to put an end to him. She tracked him to Piltover alone, fell into his trap, and nearly lost her life."
+  },
+  "Hwei": {
+   "label": "Painter he traveled with",
+   "desc": "Hwei is the painter who accompanied Jhin and showed him around the island of Koyehn. He recognized Jhin's talent and treasured their time together."
+  }
+ },
+ "Jinx": {
+  "Caitlyn": {
+   "label": "Foe at her sister's side",
+   "desc": "Caitlyn is a Warden of Piltover and Vi's partner. She and Jinx are enemies locked in an endless chase."
+  },
+  "Vi": {
+   "label": "Older sister",
+   "desc": "Vi is the older sister Jinx grew up with in Zaun. After they were separated, their paths diverged, and now love and hate are tangled between them."
+  },
+  "Ekko": {
+   "label": "Childhood friend",
+   "desc": "Ekko is a childhood friend who grew up with Jinx in Zaun, though they now walk different paths."
+  }
+ },
+ "KSante": {
+  "Azir": {
+   "label": "Emperor he is wary of",
+   "desc": "Azir is the Ascended emperor waging war to rule Shurima. If he ever marches south, K'Sante will certainly not stand idly by."
+  },
+  "Xerath": {
+   "label": "Ascended he is wary of",
+   "desc": "Xerath is an Ascended mage fighting for supremacy over Shurima. Suspected of fusing animals and plants into monsters, he is a foe K'Sante must face."
+  }
+ },
+ "Kaisa": {
+  "Malzahar": {
+   "label": "Foe who took her home",
+   "desc": "Malzahar is the one who offered Kai'Sa's mother and fellow villagers as sacrifices to the Void, causing Kai'Sa to be swallowed by it."
+  },
+  "Kassadin": {
+   "label": "Long-lost father",
+   "desc": "Kassadin is Kai'Sa's father, but they were separated so long ago that neither knows who the other really is."
+  }
+ },
+ "Kalista": {
+  "Hecarim": {
+   "label": "The one who betrayed her",
+   "desc": "Hecarim is the one who betrayed Kalista in life and brought about her death, but in becoming undead she forgot that fact."
+  },
+  "Thresh": {
+   "label": "Specter of the Isles",
+   "desc": "Thresh is a fellow specter bound to the Shadow Isles, a cruel jailer who imprisons and torments souls."
+  },
+  "Yorick": {
+   "label": "One with a similar goal",
+   "desc": "Both want to free the Shadow Isles from their curse, but their methods differ too much for Yorick and Kalista to act together."
+  }
+ },
+ "Karma": {
+  "Irelia": {
+   "label": "Ally on a different path",
+   "desc": "Both defend Ionia against Noxus, but the moderate Karma and the radical Irelia differ in their beliefs."
+  },
+  "LeeSin": {
+   "label": "Spiritual monk",
+   "desc": "Lee Sin is an Ionian monk who channels a dragon's spirit, much as Karma carries an ancient soul, and they share the will to protect their homeland."
+  },
+  "Syndra": {
+   "label": "Threat to Ionia",
+   "desc": "Syndra is a mighty mage out to topple the powers that rule Ionia. These days it is mostly Syndra who is hostile toward Karma."
+  }
+ },
+ "Karthus": {
+  "Mordekaiser": {
+   "label": "Fellow undead",
+   "desc": "Both are undead with ties to Noxus, but while Karthus holds death sacred, Mordekaiser sees souls as tools."
+  },
+  "Thresh": {
+   "label": "Undead of the Isles",
+   "desc": "Thresh is a fellow undead of the Shadow Isles, and both are beings who linger beyond death."
+  },
+  "Yorick": {
+   "label": "Hostile priest of the dead",
+   "desc": "Yorick wants to give the dead rest and lift the curse on the Isles, which sets him against Karthus, who seeks to swell the ranks of the undead."
+  },
+  "Soraka": {
+   "label": "Polar opposite",
+   "desc": "They have no direct connection, but Soraka, a protector of life, holds values completely opposite to those of Karthus, who glorifies death."
+  },
+  "Kindred": {
+   "label": "The death he glorifies",
+   "desc": "Kindred are the embodiment of the death Karthus glorifies, but they find the undead, who have left the cycle, unnatural and shun them."
+  }
+ },
+ "Kassadin": {
+  "Malzahar": {
+   "label": "Bitter enemy",
+   "desc": "Both came into contact with the Void but took opposite paths. Malzahar is the enemy who cast Kassadin's daughter Kai'Sa into the Void."
+  },
+  "Ezreal": {
+   "label": "Explorer of Shurima",
+   "desc": "Ezreal is an explorer who roams Shurima, where Kassadin worked as a guide, and he once fought Voidborn alongside Kassadin's daughter Kai'Sa."
+  }
+ },
+ "Katarina": {
+  "Cassiopeia": {
+   "label": "Younger sister",
+   "desc": "Cassiopeia is Katarina's younger sister in House Du Couteau. They are not on bad terms, but they disagree on how to restore Noxus and their family."
+  },
+  "Sion": {
+   "label": "Undead warrior of Noxus",
+   "desc": "Sion is a resurrected Noxian war hero. Older lore had Katarina helping to bring him back, but their current relationship is unclear."
+  },
+  "Talon": {
+   "label": "Assassin of her house",
+   "desc": "Talon is an assassin sworn to General Du Couteau, and he and Katarina are tracking down what became of the missing general."
+  },
+  "Garen": {
+   "label": "Enemy she has feelings for",
+   "desc": "Garen is a knight of the enemy nation of Demacia. They fell for each other at first sight, but the wall between Noxus and Demacia keeps them from showing it."
+  },
+  "Swain": {
+   "label": "Rival under suspicion",
+   "desc": "Swain is the leader who now holds power in Noxus, and Katarina suspects him of killing her father, General Du Couteau."
+  },
+  "Darius": {
+   "label": "Rival within the regime",
+   "desc": "Darius is the Noxian general who props up Swain's regime, making him a political opponent of Katarina, who resents it."
+  }
+ },
+ "Kayle": {
+  "Galio": {
+   "label": "Guardian from the founding",
+   "desc": "Like Kayle, Galio is a nonhuman guardian deeply connected to the early days of Demacia's founding, and their stories meet in its history."
+  },
+  "Morgana": {
+   "label": "Younger twin sister",
+   "desc": "Morgana is Kayle's younger twin. They are at odds because they see justice differently, but they have never severed their bond as sisters."
+  },
+  "Taric": {
+   "label": "Guardian tied to Targon",
+   "desc": "Taric is the avatar of an Aspect, linked to Kayle because both have ties to Mount Targon and Demacia alike."
+  }
+ },
+ "Kayn": {
+  "Aatrox": {
+   "label": "Rhaast's kin",
+   "desc": "Aatrox is a darkin like Rhaast, the scythe in Kayn's hands, and Rhaast regards him as one of its own."
+  },
+  "Varus": {
+   "label": "Rhaast's kin",
+   "desc": "Varus is a darkin warrior like Rhaast, who dwells in Kayn's scythe. Sealed in a bow, he is entangled with human hosts."
+  },
+  "Zed": {
+   "label": "Mentor",
+   "desc": "Zed leads the Order of Shadow and is the mentor who took Kayn in and raised him. How he views Kayn defying orders to claim Rhaast is unknown."
+  },
+  "Darius": {
+   "label": "General of Noxus",
+   "desc": "Darius is a general of Noxus, Kayn's homeland, and is presumed to be the one who sent him to the Ionian front as a child soldier."
+  }
+ },
+ "Kennen": {
+  "Akali": {
+   "label": "Student who left",
+   "desc": "Akali was a student who learned to fight from Kennen, but she rejected the ways of the Kinkou and left the order."
+  },
+  "Shen": {
+   "label": "Kinkou comrade",
+   "desc": "Shen is the Eye of Twilight who leads the Kinkou Order. Together with Kennen, the Heart of the Tempest, he keeps the world in balance."
+  },
+  "Zed": {
+   "label": "Foe he hopes to redeem",
+   "desc": "Zed turned his back on the Kinkou and leads the Order of Shadow. Kennen believes he can still repent, but Zed despises Kennen."
+  }
+ },
+ "Khazix": {
+  "Chogath": {
+   "label": "Fellow Voidborn",
+   "desc": "Cho'Gath is a creature of the Void like Kha'Zix. There is some sense of kinship, but neither takes much interest in the other."
+  },
+  "KogMaw": {
+   "label": "Fellow Voidborn",
+   "desc": "Kog'Maw is a monster from the Void like Kha'Zix. They are close to being kin, but pay each other no mind."
+  },
+  "Rengar": {
+   "label": "Rival hunter",
+   "desc": "They are nemeses who each see the other as the ultimate prey. Rengar lost his left eye in their first fight."
+  },
+  "Velkoz": {
+   "label": "Fellow Voidborn",
+   "desc": "Vel'Koz also comes from the Void, but it secretly looks down on Voidborn like Kha'Zix who follow only their instincts."
+  }
+ },
+ "Kindred": {
+  "Karthus": {
+   "label": "Undead they cannot fathom",
+   "desc": "Karthus glorifies death, yet left the cycle himself by becoming undead. Kindred see him as a strange being they cannot touch."
+  },
+  "Mordekaiser": {
+   "label": "One outside the cycle",
+   "desc": "Mordekaiser rejected death and became undead. Kindred neither understand nor forgive his defiance of the natural cycle, and they abhor him."
+  },
+  "Yorick": {
+   "label": "One who postpones death",
+   "desc": "Yorick is a monk who puts off death with the Tears of Life until he can save the Shadow Isles. Ever aware of Kindred, he awaits the death that will one day come."
+  },
+  "Thresh": {
+   "label": "Specter outside the cycle",
+   "desc": "Thresh is a specter who has left the cycle of life and death, an unnatural being Kindred cannot touch."
+  },
+  "Hecarim": {
+   "label": "Specter outside the cycle",
+   "desc": "Hecarim is a spectral knight made undead by the curse of the Shadow Isles, an unnatural being Kindred cannot touch."
+  }
+ },
+ "Kled": {
+  "Swain": {
+   "label": "Leader of Noxus",
+   "desc": "Swain is the leader who rules the Noxian empire that Kled serves."
+  },
+  "Darius": {
+   "label": "General of Noxus",
+   "desc": "Darius is a general who leads the Noxian army Kled serves in, so they are both on the side of Noxus."
+  },
+  "Tristana": {
+   "label": "Fellow yordle",
+   "desc": "Tristana is a yordle warrior like Kled, but while she hails from Bandle City, Kled makes his life in the Noxian army."
+  }
+ },
+ "KogMaw": {
+  "Malzahar": {
+   "label": "Prophet he is seeking",
+   "desc": "Malzahar is the prophet of the Void whom Kog'Maw is searching for, for reasons unknown, though the two have yet to meet."
+  },
+  "Khazix": {
+   "label": "Fellow Voidborn",
+   "desc": "Kha'Zix is a hunter from the Void like Kog'Maw. They are close to being kin, but pay each other no mind."
+  },
+  "Chogath": {
+   "label": "Fellow Voidborn",
+   "desc": "Cho'Gath is a monster of the Void like Kog'Maw. There is some sense of kinship, but little interest on either side."
+  },
+  "Velkoz": {
+   "label": "Fellow Voidborn",
+   "desc": "Vel'Koz also comes from the Void, but it secretly looks down on Voidborn like Kog'Maw who follow only their instincts."
+  }
+ },
+ "Leblanc": {
+  "Vladimir": {
+   "label": "Black Rose comrade",
+   "desc": "Vladimir founded the Black Rose with LeBlanc to drive out Mordekaiser, though lately he seems to be following a path of his own."
+  },
+  "Mel": {
+   "label": "Mage she has her eye on",
+   "desc": "LeBlanc, leader of the Black Rose, has taken an interest in Mel's gift for magic and wants to bring her under her control."
+  },
+  "Mordekaiser": {
+   "label": "Old master she betrayed",
+   "desc": "Mordekaiser is the former master LeBlanc served as the \"pale sorceress\" before betraying him and bringing him down. Yet even that betrayal was part of his plan."
+  },
+  "Swain": {
+   "label": "Political adversary",
+   "desc": "Swain is the Noxian leader LeBlanc tried to use. Since his coup shattered her schemes, they have been locked in a quiet but bitter standoff."
+  },
+  "Elise": {
+   "label": "Associate she trades with",
+   "desc": "Elise first visited the Shadow Isles at LeBlanc's urging. She hands over relics from the Isles and receives followers to offer to the spider god."
+  }
+ },
+ "LeeSin": {
+  "Karma": {
+   "label": "Guardian of Ionia",
+   "desc": "Karma is a guardian of Ionia who carries an ancient soul, and like Lee Sin she devotes herself to protecting their homeland."
+  },
+  "Udyr": {
+   "label": "Friend he enlightened",
+   "desc": "Lee Sin led Udyr, who was adrift and overcome by rage, to Ionia. He taught him to master his power, and they lived together for a time."
+  }
+ },
+ "Leona": {
+  "Diana": {
+   "label": "Childhood friend, now foe",
+   "desc": "Diana is a childhood friend Leona once loved, now a heretic who follows the Lunari. Though opposed, Leona is realizing as an Aspect that sun and moon must unite."
+  },
+  "Taric": {
+   "label": "Fellow Aspect",
+   "desc": "Taric is a fellow Aspect of Targon, but he has little respect for Leona, saying the sun is just one star among many."
+  },
+  "AurelionSol": {
+   "label": "Vengeful cosmic dragon",
+   "desc": "Aurelion Sol is a cosmic dragon bound and exploited by the Aspects of Targon, and he hates every one of them, Leona included."
+  },
+  "Pantheon": {
+   "label": "Kinsman on bad terms",
+   "desc": "Both come from the Rakkor tribe, but relations turned ugly when Leona refused Atreus's request for help with his revenge."
+  }
+ },
+ "Lillia": {
+  "Ivern": {
+   "label": "Green Father",
+   "desc": "Ivern is the Green Father who tends the trees of Omikayalan. The Dreaming Tree from which Lillia came also grew up in his care."
+  },
+  "Ahri": {
+   "label": "Visitor to the Garden",
+   "desc": "The Garden of Forgetting in southern Ionia, which Ahri visited to cast off her memories, appears to be connected to Lillia."
+  }
+ },
+ "Lissandra": {
+  "Ashe": {
+   "label": "Heir of Avarosa",
+   "desc": "Ashe is a descendant of Avarosa, an Iceborn who leads another tribe. Whether she knows Lissandra's true identity is unclear."
+  },
+  "Sejuani": {
+   "label": "Heir of Serylda",
+   "desc": "Sejuani is a descendant of Serylda, an Iceborn who leads the Winter's Claw, one of the powers vying for supremacy over the Freljord."
+  },
+  "Nunu": {
+   "label": "Boy she helped",
+   "desc": "Lissandra rescued Nunu after a raid separated him from his mother, then told him about the yeti, which led him to meet Willump."
+  },
+  "Trundle": {
+   "label": "Ally by bargain",
+   "desc": "Trundle is the troll king who agreed to lend Lissandra his troll army in exchange for Boneshiver. Each is using the other."
+  },
+  "Brand": {
+   "label": "Polar opposite",
+   "desc": "Brand is fire incarnate, bent on burning the world. He is the polar opposite of Lissandra, who serves the Watchers that seek to freeze it."
+  },
+  "Anivia": {
+   "label": "Wary guardian",
+   "desc": "Anivia is the cryophoenix who protects the Freljord. She is wary of Lissandra as a dangerous figure who serves the Watchers and plots calamity."
+  },
+  "Udyr": {
+   "label": "Hostile warrior",
+   "desc": "Udyr is a warrior who communes with the spirits of the Freljord. He condemns the scheming Lissandra as a plague eating away at the land."
+  }
+ },
+ "Locke": {
+  "Vayne": {
+   "label": "Demon hunter",
+   "desc": "Vayne is a Demacian hunter who preys on creatures of darkness, and she is entwined with Locke's story."
+  },
+  "Evelynn": {
+   "label": "Demon he bound",
+   "desc": "Evelynn is a demon bound by Locke's seal. She struggles against her bonds and hungers for people as her prey."
+  }
+ },
+ "Lucian": {
+  "Thresh": {
+   "label": "His wife's killer",
+   "desc": "Thresh killed Lucian's wife Senna and trapped her soul in his lantern. Even after freeing her, Lucian hunts Thresh with Senna at his side."
+  },
+  "MissFortune": {
+   "label": "Ally in the Harrowing",
+   "desc": "They fought the specters together during the Harrowing, but Lucian declined when she asked him to help rebuild Bilgewater."
+  },
+  "Olaf": {
+   "label": "Ally in the Harrowing",
+   "desc": "Olaf is a Freljordian warrior who fought the spectral legion alongside Lucian in Bilgewater during the Harrowing."
+  },
+  "Hecarim": {
+   "label": "Specter to hunt down",
+   "desc": "Hecarim is a spectral knight whom Lucian, hunter of the undead, must destroy. They clashed directly during the Harrowing."
+  }
+ },
+ "Lulu": {
+  "Veigar": {
+   "label": "Fellow yordle mage",
+   "desc": "Veigar is a yordle mage like Lulu. Both are known for playing tricks on people or causing trouble, but they rarely cross paths directly."
+  },
+  "Gnar": {
+   "label": "Fellow yordle",
+   "desc": "Like Lulu, Gnar is a yordle who was cut off from the material world for a very long time, but they have no direct relationship."
+  }
+ },
+ "Lux": {
+  "Garen": {
+   "label": "Older brother",
+   "desc": "Garen cherishes Lux, but in a Demacia that forbids magic he was torn by fear of his mage sister. In the end, he accepted her for who she is."
+  },
+  "JarvanIV": {
+   "label": "Prince she serves",
+   "desc": "Jarvan is the prince of the Lightshield royal family, to whom the Crownguards have been loyal for generations. A marriage between him and Lux was once planned."
+  },
+  "Galio": {
+   "label": "Kindly guardian statue",
+   "desc": "Galio is a Demacian statue who awakened in response to Lux's magic. He encouraged her when she was troubled, and the two are close."
+  },
+  "Fiora": {
+   "label": "Noble rival",
+   "desc": "Fiora is a fellow Demacian noblewoman. They seem to be personally acquainted, but their families fell out when House Laurent broke off an arranged marriage."
+  },
+  "XinZhao": {
+   "label": "Warrior of the crown",
+   "desc": "Xin Zhao is a Demacian warrior who serves the Lightshield royal family, and he is on friendly terms with the Crownguards, who are loyal to the same crown."
+  }
+ },
+ "Malphite": {
+  "Ezreal": {
+   "label": "Bearer of a relic gauntlet",
+   "desc": "Ezreal is an explorer who found and now uses the gauntlet that was once a weapon of Ne'Zuk, Malphite's creator."
+  },
+  "Qiyana": {
+   "label": "Princess of Ixtal",
+   "desc": "Like Malphite, Qiyana is deeply connected to Ixtal. She is an Ixtali princess who wields elemental magic."
+  },
+  "Taliyah": {
+   "label": "Mage of the earth",
+   "desc": "Taliyah is a girl from Shurima who weaves stone. She is linked to Malphite by their shared power over earth and the closeness of their homelands."
+  }
+ },
+ "Malzahar": {
+  "Kassadin": {
+   "label": "Bitter enemy",
+   "desc": "Both came into contact with the Void but took opposite paths. They became enemies when Malzahar sent Kassadin's daughter Kai'Sa into the Void."
+  },
+  "Kaisa": {
+   "label": "Girl he sacrificed",
+   "desc": "Kai'Sa is Kassadin's daughter, whom Malzahar offered to the Void along with her fellow villagers. She survived inside it and returned."
+  },
+  "KogMaw": {
+   "label": "Voidborn seeking him",
+   "desc": "Kog'Maw is a monster of the Void who wanders in search of Malzahar for reasons unknown. Malzahar is unaware of him, and they have never met."
+  }
+ },
+ "Maokai": {
+  "Malphite": {
+   "label": "Giant of nature",
+   "desc": "Like Maokai, Malphite is a giant being of nature who has lived for ages, and the two have long been portrayed as friendly."
+  },
+  "Zyra": {
+   "label": "Fellow plant being",
+   "desc": "Zyra holds the power of plants like Maokai, but she is a hybrid born of the ancient Rune Wars, and their current relationship is unclear."
+  },
+  "Yorick": {
+   "label": "Ally in salvation",
+   "desc": "Both want to save the Shadow Isles, but Maokai aims to restore nature while Yorick aims to free the dead."
+  }
+ },
+ "MasterYi": {
+  "MonkeyKing": {
+   "label": "Student",
+   "desc": "A student learning the martial art of Wuju from Master Yi. Yi, in turn, recognizes his own shortcomings in the way Wukong acts."
+  },
+  "Singed": {
+   "label": "Destroyer of his home",
+   "desc": "The enemy whose chemical bombardment took Master Yi's home and comrades from him during the Noxian invasion of Ionia."
+  }
+ },
+ "Mel": {
+  "Ambessa": {
+   "label": "Mother",
+   "desc": "Mel's mother, a Noxian general who strode across battlefields while carrying her, and later sent her away to the distant city of Piltover."
+  },
+  "Jayce": {
+   "label": "Former lover",
+   "desc": "An inventor who served alongside her on the Piltover Council. Arcane portrays him as Mel's lover and political partner."
+  },
+  "Leblanc": {
+   "label": "The one who covets her",
+   "desc": "The head of the Black Rose, who has her eye on the magical talent hidden within Mel and is trying to draw her in."
+  }
+ },
+ "Milio": {
+  "Neeko": {
+   "label": "Fellow Ixtal champion",
+   "desc": "A vastaya tied to Ixtal, the same region as Milio, and grouped under the same faction."
+  },
+  "Nidalee": {
+   "label": "Fellow Ixtal champion",
+   "desc": "A huntress who lives in the jungles of Ixtal, the same region Milio belongs to."
+  },
+  "Qiyana": {
+   "label": "Princess of Ixtal",
+   "desc": "A royal elementalist from the family that rules Ixtal, Milio's homeland. Both belong to the same world of Ixtali elemental magic."
+  }
+ },
+ "MissFortune": {
+  "Gangplank": {
+   "label": "Her mother's killer",
+   "desc": "The man who murdered Miss Fortune's mother. She spent 15 years preparing her revenge, then brought him down and ended his rule over Bilgewater."
+  },
+  "Illaoi": {
+   "label": "Priestess who respects her",
+   "desc": "A priestess of Nagakabouros who offered Miss Fortune advice and a warning after she seized Bilgewater. She is fond of Miss Fortune's fighting spirit."
+  },
+  "TwistedFate": {
+   "label": "Swindler she used",
+   "desc": "A gambler she used as bait to bring down Gangplank. She later handed him over, yet secretly helped him escape."
+  },
+  "Graves": {
+   "label": "Gunman she used",
+   "desc": "An outlaw she used as bait to lure out Gangplank. She held no personal grudge against him, and later even helped him escape in secret."
+  },
+  "Lucian": {
+   "label": "Ally in the Harrowing",
+   "desc": "A holy gunslinger who fought the wraiths beside her during the Harrowing. He turned down Miss Fortune's offer to help rebuild Bilgewater."
+  },
+  "Olaf": {
+   "label": "Ally in the Harrowing",
+   "desc": "A Freljordian warrior who stood with Miss Fortune in Bilgewater against the legion of wraiths during the Harrowing."
+  },
+  "Hecarim": {
+   "label": "Wraith she fought",
+   "desc": "A spectral knight she fought face to face during the Harrowing. Through the power of Nagakabouros, Miss Fortune glimpsed who he was in life."
+  },
+  "Ryze": {
+   "label": "Mage she fought beside",
+   "desc": "A rune guardian who was caught up in Miss Fortune's gunfight and fought alongside her in the cinematic \"The Call\"."
+  }
+ },
+ "MonkeyKing": {
+  "MasterYi": {
+   "label": "Master",
+   "desc": "The master who teaches Wukong the martial art of Wuju, and who finds things to learn from his student as well."
+  },
+  "Ahri": {
+   "label": "Fellow vastaya",
+   "desc": "A vastaya of Ionia who, like Wukong, is friendly toward humans."
+  }
+ },
+ "Mordekaiser": {
+  "Leblanc": {
+   "label": "Servant who betrayed him",
+   "desc": "The \"pale sorceress\" who served Mordekaiser, then betrayed him and brought about his fall. Yet even that betrayal was part of his plan."
+  },
+  "Veigar": {
+   "label": "Captive he exploited",
+   "desc": "A yordle Mordekaiser captured, locked in the Immortal Bastion, and exploited for his magic. The ordeal turned Veigar to evil."
+  },
+  "Vladimir": {
+   "label": "Rebel who toppled him",
+   "desc": "He founded the Black Rose with LeBlanc and played a part in Mordekaiser's downfall. He now uses a headless statue of Mordekaiser as a garden fountain."
+  },
+  "Karthus": {
+   "label": "Fellow undead",
+   "desc": "A fellow undead with ties to Noxus. Mordekaiser sees souls as tools, while Karthus holds death sacred."
+  },
+  "Kindred": {
+   "label": "The death he never met",
+   "desc": "The embodiment of the death Mordekaiser sought to overcome. He never believed in Kindred, and though he has died several times, he has never encountered them."
+  }
+ },
+ "Morgana": {
+  "Kayle": {
+   "label": "Twin sister",
+   "desc": "Her elder twin. Their differing ideas of justice have set them against each other, but the bond between the sisters endures."
+  },
+  "Galio": {
+   "label": "Guardian from the founding",
+   "desc": "A colossal stone guardian who, like Morgana, is deeply tied to the earliest days of Demacia."
+  },
+  "Taric": {
+   "label": "Guardian tied to Targon",
+   "desc": "The bearer of an Aspect who, like Morgana, has ties to both Mount Targon and Demacia."
+  }
+ },
+ "Naafiri": {
+  "Aatrox": {
+   "label": "Fellow Darkin",
+   "desc": "A Darkin like Naafiri. Both are corrupted warriors of ancient Shurima who were once trapped inside weapons."
+  },
+  "Kayn": {
+   "label": "Wielder of a Darkin",
+   "desc": "Kayn wields the scythe Rhaast, a Darkin like Naafiri, which links the two of them."
+  },
+  "Varus": {
+   "label": "Fellow Darkin",
+   "desc": "Varus is also a Darkin. Like Naafiri, he is an ancient being who was once sealed inside a weapon."
+  }
+ },
+ "Nami": {
+  "Fizz": {
+   "label": "Companion of the sea",
+   "desc": "Fizz is a sea-dwelling yordle and Nami is a vastaya. They are linked as members of peoples deeply bound to magic."
+  },
+  "Nautilus": {
+   "label": "Hostile monster",
+   "desc": "A giant of the deep who sinks ships without reason. That puts him at odds with Nami, who is gentle toward both the sea and humans."
+  }
+ },
+ "Nasus": {
+  "Renekton": {
+   "label": "Younger brother",
+   "desc": "His brother, who was sealed away along with Xerath to imprison him and was brainwashed there. He now hunts Nasus out of hatred."
+  },
+  "Azir": {
+   "label": "Emperor he served",
+   "desc": "The emperor of Shurima whom Nasus served long ago. Now reborn, he dreams of rebuilding the empire, a goal that overlaps with Nasus's own."
+  },
+  "Xerath": {
+   "label": "Archenemy",
+   "desc": "The mage who betrayed the emperor and brought Shurima to ruin. Now that he is free of his prison, Nasus means to stop him again."
+  },
+  "Sivir": {
+   "label": "Descendant he must protect",
+   "desc": "The last descendant of Azir's imperial line. Nasus protects her from Xerath, and also told her the history of her weapon, which once belonged to Setaka."
+  },
+  "Cassiopeia": {
+   "label": "The one who broke the seal",
+   "desc": "A Noxian noble who released Xerath and Renekton from their prison while exploring Shuriman ruins."
+  },
+  "Taliyah": {
+   "label": "Ally against Xerath",
+   "desc": "A Shuriman girl he met in the short story \"Bloodline\". Once she learned the truth, she joined him in standing against Xerath."
+  },
+  "Brand": {
+   "label": "Fire spirit",
+   "desc": "The fire spirit that Nasus and his brother subdued just before the fall of Shurima appears to be connected to Brand."
+  },
+  "Ryze": {
+   "label": "Mage he fought beside",
+   "desc": "In the cinematic \"The Call\", Nasus and Ryze sought out a ruined vault together and fought its guardian."
+  }
+ },
+ "Nautilus": {
+  "Fizz": {
+   "label": "Pesky little trickster",
+   "desc": "A yordle who roams the deep and plays pranks on Nautilus, who finds him a nuisance."
+  },
+  "Illaoi": {
+   "label": "Priestess of Bilgewater",
+   "desc": "A priestess who serves Nagakabouros in Bilgewater. She shares the same setting as Nautilus, who is bound up with the power of the sea."
+  },
+  "Nami": {
+   "label": "Hostile vastaya",
+   "desc": "Nautilus drags ships to the bottom, while this Marai is gentle toward both the sea and humans. The two are enemies."
+  }
+ },
+ "Neeko": {
+  "Nidalee": {
+   "label": "Cherished companion",
+   "desc": "A companion who took in the wandering Neeko and taught her how to survive in the jungle. The two have since parted ways."
+  },
+  "Rengar": {
+   "label": "Vastaya who intrigues her",
+   "desc": "Neeko shows an interest in Rengar as a fellow vastaya, but he has given no particular response."
+  }
+ },
+ "Nidalee": {
+  "Neeko": {
+   "label": "Beloved companion",
+   "desc": "A chameleon-like vastaya Nidalee met while searching for others of her kind. For a time they explored the jungle together, with Nidalee as her mentor."
+  },
+  "Rengar": {
+   "label": "Hunter of an enemy tribe",
+   "desc": "A member of the Kiilash, the tribe that caused the death of the mother cougar who raised Nidalee. Whether Rengar himself was involved is unknown."
+  }
+ },
+ "Nilah": {
+  "Viego": {
+   "label": "Ruined King of the records",
+   "desc": "In the histories of Kathkan, Nilah read the story of Viego, a king who fell into madness, and of his tragic downfall."
+  }
+ },
+ "Nocturne": {
+  "Evelynn": {
+   "label": "Fellow demon",
+   "desc": "Evelynn is also a demon who feeds on human emotion, the same kind of being as Nocturne, the demon of nightmares."
+  },
+  "TahmKench": {
+   "label": "Fellow demon",
+   "desc": "Tahm Kench is a river demon who feeds on desire. He and Nocturne, who feeds on fear, are both demons."
+  }
+ },
+ "Nunu": {
+  "Lissandra": {
+   "label": "Ice witch who saved him",
+   "desc": "The Iceborn of the Frostguard who rescued Nunu after he was separated from his mother. Her tale of a yeti led him to find Willump."
+  },
+  "Anivia": {
+   "label": "Hero of legend",
+   "desc": "A legendary being from the songs of ancient heroes that Nunu's mother sang to him, and a star of the stories he adores."
+  }
+ },
+ "Olaf": {
+  "Sejuani": {
+   "label": "Warmother he has a pact with",
+   "desc": "The leader of the Winter's Claw, the tribe Olaf belongs to. He has struck a pact of sorts with her and fights at her side."
+  },
+  "Volibear": {
+   "label": "Demigod of an allied tribe",
+   "desc": "The demigod of the Ursine, who have joined hands with the Winter's Claw. He shares battlefields with the warlike Olaf, but things are not always smooth between them."
+  },
+  "MissFortune": {
+   "label": "Comrade in arms",
+   "desc": "In a short story, she fought alongside Olaf against the Black Mist that swept over Bilgewater."
+  },
+  "Lucian": {
+   "label": "Comrade in arms",
+   "desc": "A Sentinel of Light who, in a short story, fought alongside Olaf against the Black Mist that swept over Bilgewater."
+  }
+ },
+ "Orianna": {
+  "Blitzcrank": {
+   "label": "Contrasting machine",
+   "desc": "A golem who grows ever more human, while Orianna is turning from human to machine. Both help the people of Zaun."
+  },
+  "Camille": {
+   "label": "The one who belittles her",
+   "desc": "A human who, like Orianna, replaced her body with hextech. Even so, she looks down on Orianna and calls her a doll."
+  }
+ },
+ "Ornn": {
+  "Volibear": {
+   "label": "Demigod brother he despises",
+   "desc": "A demigod brother who drags mortals into war. Ornn loathes him for leading Ornn's followers to their annihilation."
+  },
+  "Anivia": {
+   "label": "Demigod sister",
+   "desc": "A demigod sibling from the Freljord. She involves herself in mortal affairs, but does so for the sake of harmony, so Ornn does not hold much against her."
+  },
+  "Braum": {
+   "label": "Bearer of his shield",
+   "desc": "Legend has it that Braum's shield was made by Ornn, which is why it has stayed sturdy for thousands of years."
+  }
+ },
+ "Pantheon": {
+  "Aatrox": {
+   "label": "Enemy from an old war",
+   "desc": "The Aspect of War once led mortals into battle against the Darkin. Aatrox bears a deep hatred for the Aspects of Targon."
+  },
+  "AurelionSol": {
+   "label": "Star dragon forced to serve",
+   "desc": "The creator of stars, shackled by Targon. He holds a special hatred for Pantheon, who has used him as a weapon of war more than anyone."
+  },
+  "Leona": {
+   "label": "Aspect who turned him away",
+   "desc": "The Aspect of the Sun, who refused when Atreus asked her to avenge his comrades. That refusal set him on the path to becoming Pantheon."
+  },
+  "Taric": {
+   "label": "Another Aspect",
+   "desc": "A fellow Aspect of Targon, though he and Pantheon, the Aspect of War, are portrayed as being on unfriendly terms."
+  },
+  "Diana": {
+   "label": "Another Aspect",
+   "desc": "The new Aspect of the Moon. She is a fellow Aspect of Targon, but she and Pantheon are not close."
+  },
+  "Zoe": {
+   "label": "Another Aspect",
+   "desc": "The Aspect of Twilight. She is a fellow Aspect of Targon, but Pantheon is hostile toward the other Aspects."
+  }
+ },
+ "Poppy": {
+  "Galio": {
+   "label": "Guardian of Demacia",
+   "desc": "A statue that has protected Demacia since ancient times. Poppy feels a curious kinship with him, saying they have a lot in common."
+  },
+  "Shyvana": {
+   "label": "Fellow Demacian champion",
+   "desc": "A comrade who, like Poppy, is a nonhuman champion fighting for Demacia."
+  }
+ },
+ "Pyke": {
+  "Gangplank": {
+   "label": "Captain he wants dead",
+   "desc": "He had nothing to do with Pyke's death, but simply being a Bilgewater captain is enough to put him on Pyke's kill list."
+  },
+  "MissFortune": {
+   "label": "Captain he wants dead",
+   "desc": "She had nothing to do with Pyke's death, but he targets her because she is a captain. Even so, the two have also worked together."
+  }
+ },
+ "Qiyana": {
+  "Malphite": {
+   "label": "Fellow Ixtal champion",
+   "desc": "A rock elemental who, like Qiyana, belongs to Ixtal, the land of the elements."
+  },
+  "Rengar": {
+   "label": "Fellow Ixtal champion",
+   "desc": "A vastayan hunter who, like Qiyana, is at home in the jungles of Ixtal."
+  },
+  "Zyra": {
+   "label": "Fellow Ixtal champion",
+   "desc": "A living plant who, like Qiyana, belongs to the jungles of Ixtal, the land of the elements."
+  }
+ },
+ "Quinn": {
+  "JarvanIV": {
+   "label": "Prince she answers to",
+   "desc": "The prince of Demacia. Quinn has long carried out scouting missions and operations on his orders."
+  },
+  "Garen": {
+   "label": "Stuffy comrade",
+   "desc": "Garen is a typical Demacian soldier, and the free-spirited Quinn finds him too rigid for the two to be close."
+  }
+ },
+ "Rakan": {
+  "Xayah": {
+   "label": "Lover",
+   "desc": "His official partner in love, who fights beside him for the freedom of the vastaya."
+  },
+  "Zed": {
+   "label": "Hostile ninja",
+   "desc": "Rakan opposes him because the Order of Shadow is ruining nature's magic. The two have even fought directly in a video."
+  }
+ },
+ "Rell": {
+  "Leblanc": {
+   "label": "Head of a hated order",
+   "desc": "A member of the Black Rose, the cabal that filled Rell's life with pain. Rell hates her."
+  }
+ },
+ "Renata": {
+  "Ekko": {
+   "label": "Boy who stands against her",
+   "desc": "A boy fighting to protect Zaun from the rule of the chem-barons, which sets him against powerful figures like Renata."
+  }
+ },
+ "Renekton": {
+  "Nasus": {
+   "label": "Brother he hates",
+   "desc": "The two brothers once cared for each other deeply. Brainwashed by Xerath while they were sealed away together, Renekton now hates his elder brother Nasus."
+  },
+  "Azir": {
+   "label": "Emperor he served",
+   "desc": "The emperor of Shurima whom Renekton served long ago. He pities his old follower, who was corrupted because of their enemy Xerath."
+  },
+  "Xerath": {
+   "label": "Enemy who brainwashed him",
+   "desc": "Renekton risked his life to seal himself away with Xerath, who then brainwashed him inside the sarcophagus. Now that both are free, Renekton goes along with his will."
+  },
+  "Sivir": {
+   "label": "Emperor's descendant",
+   "desc": "A descendant of Azir, whom Renekton once served. She is protected by Nasus, the brother Renekton wants to kill."
+  },
+  "Cassiopeia": {
+   "label": "The one who broke the seal",
+   "desc": "A Noxian noble who released Renekton and Xerath from their prison while exploring Shuriman ruins."
+  },
+  "Brand": {
+   "label": "Fire spirit",
+   "desc": "The fire spirit that Renekton and his brother subdued just before the fall of Shurima appears to be connected to Brand."
+  }
+ },
+ "Rengar": {
+  "Khazix": {
+   "label": "Archenemy",
+   "desc": "The Void creature who took one of Rengar's eyes. Each sees the other as the ultimate prey, one that must be hunted down."
+  },
+  "Nidalee": {
+   "label": "Foe with a grudge",
+   "desc": "Rengar's tribe, the Kiilash, caused the death of the mother cougar who raised Nidalee. Whether Rengar himself was involved is unclear."
+  },
+  "Gnar": {
+   "label": "Monster he was tracking",
+   "desc": "Rengar shooed him away as a pesky little runt, but the monster he had been tracking was none other than Gnar in his transformed state."
+  }
+ },
+ "Riven": {
+  "Leblanc": {
+   "label": "Enchanter of her sword",
+   "desc": "The magic within Riven's runic blade is said to have been placed there by LeBlanc."
+  },
+  "Yasuo": {
+   "label": "Swordsman who forgave her",
+   "desc": "A swordsman who was falsely accused after Riven accidentally killed an elder. He forgave her when he learned the truth, but he still wanders."
+  }
+ },
+ "Rumble": {
+  "Tristana": {
+   "label": "His unrequited crush",
+   "desc": "The yordle Rumble has a crush on. He even named his mech Tristy, but she has shown little reaction."
+  },
+  "Ziggs": {
+   "label": "Fellow yordle engineer",
+   "desc": "A yordle inventor who works with bombs. Like the machine-building Rumble, he is a yordle engineer."
+  },
+  "Heimerdinger": {
+   "label": "Rival inventor",
+   "desc": "A yordle inventor who made his name in human society. Rumble has never looked on him kindly."
+  },
+  "Teemo": {
+   "label": "Fellow yordle",
+   "desc": "A yordle from Bandle City who is close to Tristana, which entangles him with Rumble, who has a crush on her."
+  },
+  "Veigar": {
+   "label": "Yordle of evil",
+   "desc": "A wicked yordle sorcerer regarded by other yordles as something of a public enemy."
+  }
+ },
+ "Ryze": {
+  "Brand": {
+   "label": "Corrupted former apprentice",
+   "desc": "Kegan Rodhe, once Ryze's apprentice. Enthralled by the power of a World Rune, he became Brand and turned against Ryze."
+  },
+  "MissFortune": {
+   "label": "Captain he fought beside",
+   "desc": "In the cinematic \"The Call\", Ryze was caught up in her gunfight and fought alongside her."
+  },
+  "Trundle": {
+   "label": "Troll he clashed with",
+   "desc": "When Ryze visited the Freljord, he clashed with Trundle and got a rough Freljordian welcome."
+  },
+  "Sona": {
+   "label": "Companion who helped him",
+   "desc": "During the Noxian invasion of Ionia, she traveled with Ryze to the Hirana monastery and helped him."
+  },
+  "Nasus": {
+   "label": "Ascended he fought beside",
+   "desc": "In the cinematic \"The Call\", the two sought out a ruined vault together and fought its guardian."
+  },
+  "Malzahar": {
+   "label": "Prophet to beware of",
+   "desc": "A prophet in league with the Void that threatens Runeterra, and someone Ryze must be wary of as he tries to protect the world."
+  }
+ },
+ "Sejuani": {
+  "Ashe": {
+   "label": "Estranged oath-sister",
+   "desc": "They swore an oath of sisterhood as children, but went their separate ways. Now they are rivals for supremacy over the Freljord."
+  },
+  "Lissandra": {
+   "label": "Leader of a rival tribe",
+   "desc": "The ice witch who leads the Frostguard. Both are Iceborn, but they are rivals at the head of different tribes."
+  },
+  "Olaf": {
+   "label": "Warrior bound by a pact",
+   "desc": "A berserker who has struck a pact of sorts with Sejuani and fights for the Winter's Claw."
+  },
+  "Udyr": {
+   "label": "Uncle-like companion",
+   "desc": "A fellow member of the Winter's Claw who was once helped by Sejuani's mother. Sejuani treats him with relative leniency."
+  },
+  "Volibear": {
+   "label": "Precarious ally",
+   "desc": "The demigod of the Ursine, who became an ally through Udyr's mediation. He loathes humans, so the alliance is unstable."
+  },
+  "Tryndamere": {
+   "label": "Warrior of an enemy tribe",
+   "desc": "A warrior who leads the Avarosans with Ashe and contends with Sejuani for supremacy over the Freljord."
+  },
+  "Anivia": {
+   "label": "Demigod on the other side",
+   "desc": "A demigod of the Freljord who sides with the Avarosans, placing her in the camp opposite Sejuani."
+  },
+  "Trundle": {
+   "label": "Troll on the enemy side",
+   "desc": "The troll king who has joined hands with Lissandra to attack humans. He belongs to the Frostguard's camp."
+  }
+ },
+ "Senna": {
+  "Lucian": {
+   "label": "Beloved husband",
+   "desc": "The son of her mentor Urias. They grew close while serving together as Sentinels of Light, and she still loves him after her release from the lantern."
+  },
+  "Thresh": {
+   "label": "Captor of her soul",
+   "desc": "The wraith who kept Senna's soul trapped in his lantern, and the enemy she stands against."
+  },
+  "Hecarim": {
+   "label": "Wraith she pursues",
+   "desc": "A spectral knight of the Ruined King, who is tied to Senna's curse. She confronts him as she pursues the secrets of the Black Mist."
+  }
+ },
+ "Seraphine": {
+  "Skarner": {
+   "label": "Kin of the voices she hears",
+   "desc": "Seraphine can hear and commune with the voices of the brackern, Skarner's kin, that dwell within hextech crystals."
+  }
+ },
+ "Sett": {
+  "Alistar": {
+   "label": "Gladiator of the pits",
+   "desc": "A champion who began as a gladiator, fighting in Noxian-style arenas like the one Sett came to rule."
+  },
+  "Draven": {
+   "label": "Star of the arena",
+   "desc": "An executioner who rose to fame in the arenas of Noxus. He and Sett share the world of the fighting pits."
+  }
+ },
+ "Shen": {
+  "Kennen": {
+   "label": "Kinkou comrade",
+   "desc": "The Heart of the Tempest, one of the three leaders of the Kinkou, who preserves the balance alongside Shen."
+  },
+  "Akali": {
+   "label": "Student who left",
+   "desc": "Once Shen's student, she left the Kinkou because they did not see eye to eye. They remain in contact, but Shen worries about her impatience."
+  },
+  "Zed": {
+   "label": "Brother turned enemy",
+   "desc": "They grew up like brothers, until he became Shen's enemy by killing Shen's father. They joined forces only briefly, to catch Jhin."
+  },
+  "Jhin": {
+   "label": "Killer he captured",
+   "desc": "A murderer Shen captured together with his father Kusho and Zed. After Jhin escaped, Shen sought to catch him again and see him punished."
+  }
+ },
+ "Shyvana": {
+  "JarvanIV": {
+   "label": "Prince she is indebted to",
+   "desc": "The prince of Demacia who took Shyvana in when she was being hunted. She went on to save his life, and now fights for him."
+  },
+  "Quinn": {
+   "label": "Comrade she respects",
+   "desc": "A scout who faced a formidable foe with courage and honor and prevailed, earning Shyvana's respect."
+  },
+  "Galio": {
+   "label": "Fellow Demacian champion",
+   "desc": "A winged statue that protects Demacia. Like Shyvana, he is a nonhuman champion of the kingdom."
+  },
+  "XinZhao": {
+   "label": "Fellow Demacian champion",
+   "desc": "The commander of the guard that protects Demacia's royal family, and a champion of Demacia like Shyvana."
+  },
+  "Poppy": {
+   "label": "Fellow Demacian champion",
+   "desc": "A yordle who fights for Demacia. Like Shyvana, she is a nonhuman champion of the kingdom."
+  }
+ },
+ "Singed": {
+  "Warwick": {
+   "label": "Monster he created",
+   "desc": "A monster Singed made by altering him through experiments. Warwick hates Singed for what he did to him."
+  },
+  "Riven": {
+   "label": "Chemical attack victim",
+   "desc": "She lost her comrades to the chemical attack that Singed unleashed on friend and foe alike during the Noxian invasion of Ionia."
+  },
+  "MasterYi": {
+   "label": "Chemical attack victim",
+   "desc": "He lost his home, Wuju, and his comrades to Singed's chemical bombardment during the Noxian invasion of Ionia."
+  },
+  "Viktor": {
+   "label": "Former assistant",
+   "desc": "An inventor from Zaun. Arcane portrays him as having worked under Singed in his youth and been influenced by him."
+  }
+ },
+ "Sion": {
+  "Swain": {
+   "label": "Master who revived him",
+   "desc": "The leader of Noxus who revived Sion through necromancy and manipulated his memories to make him obey."
+  },
+  "JarvanIV": {
+   "label": "Royal of an enemy nation",
+   "desc": "The heir to Demacia's throne, and so a natural enemy to Sion, who has fought for Noxus since he was alive."
+  },
+  "Galio": {
+   "label": "Worthy rival",
+   "desc": "The colossus of Demacia, who has clashed with Sion countless times. The two are much alike, both lying dormant until battle awakens them."
+  },
+  "Urgot": {
+   "label": "Fellow Noxian",
+   "desc": "He also comes from Noxus, but since their reworks no specific relationship between the two has been revealed."
+  },
+  "Katarina": {
+   "label": "Fellow Noxian",
+   "desc": "A Noxian assassin. In older lore she recovered Sion's corpse, but their current relationship is unclear."
+  }
+ },
+ "Sivir": {
+  "Azir": {
+   "label": "Ancestor",
+   "desc": "The reborn emperor of Shurima and Sivir's distant ancestor. She turned down his offer to join his cause."
+  },
+  "Nasus": {
+   "label": "Ascended protector",
+   "desc": "An Ascended who protects Sivir, the last of the imperial line, from Xerath. He also told her the history of her weapon."
+  },
+  "Taliyah": {
+   "label": "Girl who helped her",
+   "desc": "A Shuriman stoneweaver who rescued Sivir when she lay collapsed in the desert, in the short story \"Bloodline\"."
+  },
+  "Cassiopeia": {
+   "label": "Treacherous employer",
+   "desc": "A Noxian noble who hired Sivir to explore ruins, then stabbed her in the back and left her on the brink of death."
+  },
+  "Xerath": {
+   "label": "The one who wants her dead",
+   "desc": "An Ascended mage who seeks to eliminate Sivir, the last descendant of Azir, and so end his bloodline."
+  },
+  "Renekton": {
+   "label": "Her protector's brother",
+   "desc": "The younger brother of Nasus, who protects Sivir. He is an enemy, brainwashed into trying to kill his own brother."
+  }
+ },
+ "Skarner": {
+  "Malphite": {
+   "label": "Fellow Ixtal champion",
+   "desc": "A rock elemental who, like Skarner, belongs to Ixtal, the land of the elements."
+  },
+  "Qiyana": {
+   "label": "Fellow Ixtal champion",
+   "desc": "A princess of the Ixtali city of Yun Tal, and a champion of Ixtal like Skarner."
+  },
+  "Milio": {
+   "label": "Fellow Ixtal champion",
+   "desc": "A young fire mage from Ixtal, and a champion of Ixtal like Skarner."
+  }
+ },
+ "Smolder": {
+  "Viego": {
+   "label": "King tied to his kin",
+   "desc": "When the young king Viego set out for the Blessed Isles, he asked Smolder's kin, the imperial dragons, to accompany him."
+  }
+ },
+ "Sona": {
+  "Taric": {
+   "label": "Fellow artist",
+   "desc": "Sona provided music for a performance Taric created back when he was in Demacia."
+  },
+  "XinZhao": {
+   "label": "Fellow outsider",
+   "desc": "Both of them came to Demacia from another land."
+  },
+  "Ryze": {
+   "label": "Mage she helped",
+   "desc": "During the Noxian invasion of Ionia, Sona traveled with Ryze to the Hirana monastery and helped him."
+  }
+ },
+ "Soraka": {
+  "AurelionSol": {
+   "label": "Creator of the stars",
+   "desc": "The celestial being who forged the stars. He and Soraka, a child of the stars, are both tied to the celestial realm and Mount Targon."
+  },
+  "Syndra": {
+   "label": "Recipient of her prophecy",
+   "desc": "In the short story \"The Dreaming Pool\", Soraka gave Syndra a prophecy, telling her to watch over the sealed pool."
+  },
+  "Warwick": {
+   "label": "The one who betrayed her",
+   "desc": "Soraka tried to help him, but he stabbed her in the back instead. In the past, he was after her blood."
+  }
+ },
+ "Swain": {
+  "Leblanc": {
+   "label": "Old enemy",
+   "desc": "The head of the Black Rose, who tried to use Swain in his youth. Since he took power, the two have been locked in quiet opposition."
+  },
+  "Darius": {
+   "label": "Trifarix ally",
+   "desc": "A member of the council of three that leads Noxus. He accepts Swain and works with him for the sake of a strong Noxus."
+  },
+  "Katarina": {
+   "label": "Wary rival",
+   "desc": "A daughter of the old noble house of Du Couteau. She suspects that Swain was behind her father's death."
+  },
+  "Draven": {
+   "label": "Loyal friend",
+   "desc": "He stayed with the fallen Swain to the very end and joined his coup. Swain is friendly toward him in return."
+  },
+  "Vladimir": {
+   "label": "Wary dissenter",
+   "desc": "A hemomancer of the Black Rose who criticizes the current regime. Swain has begun to see through to his true identity."
+  },
+  "JarvanIV": {
+   "label": "Enemy prince",
+   "desc": "The prince of Demacia, Noxus's archenemy. He and Swain utterly despise each other."
+  },
+  "Garen": {
+   "label": "Enemy leader",
+   "desc": "A commander who represents Demacia, Noxus's archenemy, and so a foe of Swain."
+  },
+  "Gangplank": {
+   "label": "Ship thief",
+   "desc": "The pirate who stole Swain's flagship, the Leviathan, and left it to rot. Swain wants to catch him and kill him."
+  }
+ },
+ "Sylas": {
+  "Lux": {
+   "label": "Girl he used to escape",
+   "desc": "They bonded in prison as he taught her to control her magic, but in the end Sylas used her power to break out."
+  },
+  "Galio": {
+   "label": "Petricite colossus",
+   "desc": "A Demacian statue carved from petricite, the same magic-suppressing material as the shackles that bound Sylas."
+  }
+ },
+ "Syndra": {
+  "Irelia": {
+   "label": "Opposing blade dancer",
+   "desc": "A blade dancer who rose as a defender of Ionia. She stands opposed to Syndra, who hates Ionia's established order."
+  },
+  "Karma": {
+   "label": "Leader she opposes",
+   "desc": "A spiritual leader of Ionia, and an enemy to Syndra, who wants to bring down the Ionian powers that held her back."
+  }
+ },
+ "TahmKench": {
+  "Evelynn": {
+   "label": "Fellow demon",
+   "desc": "Another demon who preys on human desire and pain, the same kind of being as Tahm Kench."
+  }
+ },
+ "Taliyah": {
+  "Yasuo": {
+   "label": "Teacher",
+   "desc": "The teacher who showed Taliyah how to master her power. When they parted, they exchanged keepsakes and promised to meet again."
+  },
+  "Azir": {
+   "label": "Emperor she misjudges",
+   "desc": "The reborn emperor of Shurima. Taliyah believes he will enslave his people again, and even mistakes Xerath's massacre for his doing."
+  },
+  "Nasus": {
+   "label": "Ally at her side",
+   "desc": "A guardian of Shurima she met in the short story \"Bloodline\". Once she learned the truth, they became allies against Xerath."
+  },
+  "Sivir": {
+   "label": "Mercenary she rescued",
+   "desc": "A mercenary Taliyah rescued after finding her collapsed in the desert. Their meeting also led Taliyah to Nasus."
+  },
+  "Xerath": {
+   "label": "True enemy revealed",
+   "desc": "An Ascended who threatens Shurima. Taliyah has never fought him directly, but she comes to oppose him by protecting people from the danger he poses."
+  }
+ },
+ "Talon": {
+  "Katarina": {
+   "label": "Daughter of his house",
+   "desc": "The eldest daughter of General Du Couteau, to whom Talon is loyal. He thinks of her as family, yet disapproves of her flashy methods."
+  },
+  "Quinn": {
+   "label": "Scout much like himself",
+   "desc": "A Demacian scout who works alone, gathering intelligence and eliminating enemies. She fills a role much like Talon's, but for an enemy nation."
+  },
+  "Cassiopeia": {
+   "label": "Daughter of his house",
+   "desc": "General Du Couteau's second daughter. She and Talon belong to the same house, but they are not very close."
+  }
+ },
+ "Taric": {
+  "Garen": {
+   "label": "Old friend",
+   "desc": "A trusted comrade from his Demacian days. Garen sentenced him to climb Mount Targon, a death sentence in all but name, yet Taric still cares for him."
+  },
+  "Leona": {
+   "label": "Aspect he has doubts about",
+   "desc": "The embodiment of the sun and a fellow Aspect of Targon. Taric is not especially friendly to her, belittling the sun as just one of the stars."
+  },
+  "Diana": {
+   "label": "Aspect he is fond of",
+   "desc": "The Aspect of the Moon, who rejects Solari doctrine and pursues the truth of the Lunari. Taric treats her warmly, offering advice and praise."
+  },
+  "Zoe": {
+   "label": "Fellow Aspect of Targon",
+   "desc": "A mischievous girl known as the Aspect of Twilight, linked to Taric as a fellow Aspect of Mount Targon."
+  },
+  "Sona": {
+   "label": "Demacian connection",
+   "desc": "A musician who lives in Demacia. She and the Demacian-born Taric are said to have once created a performance together."
+  },
+  "Pantheon": {
+   "label": "Aspect he dislikes",
+   "desc": "The embodiment of war and a fellow Aspect of Targon. Taric does not think well of him because of the war he represents."
+  },
+  "AurelionSol": {
+   "label": "Star being he pities",
+   "desc": "The creator of stars, shackled by the Aspects of Targon. Taric feels sorry for him, seeing how Pantheon exploits him."
+  }
+ },
+ "Teemo": {
+  "Tristana": {
+   "label": "Trusted best friend",
+   "desc": "A fellow yordle of Bandle City who has been with him for ages, and a close friend Teemo trusts deeply."
+  },
+  "Lulu": {
+   "label": "Bandle City yordle",
+   "desc": "A yordle sorceress who travels with the faerie Pix. Like Teemo, she comes from Bandle City."
+  },
+  "Corki": {
+   "label": "Yordle pilot",
+   "desc": "A veteran yordle bombardier who is full of admiration for the exploits of the Bandle Scouts. Like Teemo, he comes from Bandle City."
+  },
+  "Rumble": {
+   "label": "Awkward yordle mechanic",
+   "desc": "A yordle mechanic with a crush on Tristana, which puts him in an awkward spot with Teemo, her best friend."
+  },
+  "Veigar": {
+   "label": "Yordle villain he thwarted",
+   "desc": "An evil yordle sorcerer who tried to steal the mothership, the symbol of Bandle City. Teemo once foiled his plan."
+  }
+ },
+ "Thresh": {
+  "Hecarim": {
+   "label": "Wraith of the Shadow Isles",
+   "desc": "A spectral knight bound to the Shadow Isles, and one of the undead there like Thresh."
+  },
+  "Karthus": {
+   "label": "Undead of the Shadow Isles",
+   "desc": "A lich who sings the praises of death, and one of the undead of the Shadow Isles like Thresh."
+  },
+  "Lucian": {
+   "label": "Enemy who hunts him",
+   "desc": "A Sentinel whose wife, Senna, was killed by Thresh and had her soul trapped in his lantern. Even with Senna back, he still hunts Thresh for revenge."
+  },
+  "Kalista": {
+   "label": "Wraith of the Shadow Isles",
+   "desc": "A wraith who exacts vengeance on behalf of the betrayed. Like Thresh, she belongs to the Shadow Isles."
+  },
+  "Yorick": {
+   "label": "Liberator of the dead",
+   "desc": "A man who puts off his own death to free the dead of the Shadow Isles from their curse, setting him against undead like Thresh."
+  }
+ },
+ "Tristana": {
+  "Teemo": {
+   "label": "Trusted best friend",
+   "desc": "A fellow yordle of Bandle City who has been with her for ages, and a close friend Tristana trusts deeply."
+  },
+  "Rumble": {
+   "label": "Yordle with a crush on her",
+   "desc": "A yordle so smitten with Tristana that he named his mech \"Tristy\". She shows no particular reaction."
+  }
+ },
+ "Trundle": {
+  "Lissandra": {
+   "label": "Ally of convenience",
+   "desc": "The ice witch who gave Trundle Boneshiver and gained the strength of his troll army in return. It is a calculated alliance, with each out to use the other."
+  },
+  "Ashe": {
+   "label": "Hostile human ruler",
+   "desc": "The queen who leads the Avarosan tribe, and an enemy to Trundle, who has joined hands with Lissandra to attack humans."
+  },
+  "Sejuani": {
+   "label": "Hostile Warmother",
+   "desc": "The warrior who leads the Winter's Claw, and an enemy of Trundle, the troll king who attacks humans."
+  },
+  "Ryze": {
+   "label": "Mage he clashed with",
+   "desc": "A wandering rune mage who came to the Freljord and once got into a scuffle with Trundle."
+  }
+ },
+ "Tryndamere": {
+  "Ashe": {
+   "label": "Wife",
+   "desc": "The queen of the Avarosan tribe. She married Tryndamere to bring the tribes together, and they share the dream of a united Freljord."
+  },
+  "Braum": {
+   "label": "Avarosan comrade",
+   "desc": "A gentle hero who has joined Ashe's Avarosan tribe and is on friendly terms with Tryndamere."
+  },
+  "Aatrox": {
+   "label": "Slaughterer of his tribe",
+   "desc": "The Darkin who massacred Tryndamere's tribe and awakened his undying rage. He has marked Tryndamere as his next host."
+  },
+  "Gragas": {
+   "label": "Friendly drinker",
+   "desc": "A brewer who roams the Freljord in search of ice and has made friends among the Avarosans."
+  },
+  "Sejuani": {
+   "label": "Rival for supremacy",
+   "desc": "The leader of the Winter's Claw, who vies with Tryndamere's Avarosans for supremacy over the Freljord."
+  }
+ },
+ "TwistedFate": {
+  "Graves": {
+   "label": "Reconciled old partner",
+   "desc": "His former partner in crime, who once sought revenge in the mistaken belief that he had been betrayed. They cleared things up after the events in Bilgewater and work together again."
+  },
+  "Gangplank": {
+   "label": "Hostile pirate",
+   "desc": "The pirate king of Bilgewater, who captured Twisted Fate and Graves and tried to drown them at sea. They are enemies."
+  },
+  "MissFortune": {
+   "label": "Captain who used him",
+   "desc": "A bounty hunter who used Twisted Fate and Graves to bring down Gangplank, though she later helped them escape in secret."
+  }
+ },
+ "Twitch": {
+  "Zac": {
+   "label": "Similar creature of Zaun",
+   "desc": "An artificial life form born of Zaun's pollution and experiments, with origins similar to Twitch's."
+  }
+ },
+ "Udyr": {
+  "LeeSin": {
+   "label": "Benefactor and teacher",
+   "desc": "The benefactor who led Udyr to Ionia and enlightenment when he could not control his power. They spent some time together before parting ways."
+  },
+  "Sejuani": {
+   "label": "Warmother he protects",
+   "desc": "The leader of the Winter's Claw and daughter of Kalkia, who understood Udyr. He stays by her side like an uncle and seeks to protect her."
+  },
+  "Volibear": {
+   "label": "Demigod he keeps in check",
+   "desc": "The demigod of storms, who tried to make Sejuani his puppet. Udyr openly keeps him in check, so things could sour between them at any moment."
+  },
+  "Lissandra": {
+   "label": "Ice witch he distrusts",
+   "desc": "The ice witch who schemes behind the scenes in the Freljord. Udyr condemns her as a plague eating away at the land."
+  }
+ },
+ "Urgot": {
+  "Swain": {
+   "label": "The one who discarded him",
+   "desc": "The leader of Noxus who lured Urgot into a trap and had him thrown into an underground prison in Zaun. He stands for the opposite of what Urgot believes."
+  },
+  "Ekko": {
+   "label": "Zaunite boy he likes",
+   "desc": "A boy who lives on undaunted in the hell that is Zaun. Urgot has taken a liking to him and speaks to him like someone older and wiser."
+  },
+  "Camille": {
+   "label": "Fellow augmented human",
+   "desc": "An enforcer from Piltover who augmented her body with hextech. She resembles the mechanical-legged Urgot, but the two are by no means friendly."
+  },
+  "Darius": {
+   "label": "The one who discarded him",
+   "desc": "A Noxian general who had a hand in trapping Urgot and sending him to an underground prison in Zaun. Urgot bears him a grudge."
+  }
+ },
+ "Varus": {
+  "Aatrox": {
+   "label": "Fellow Darkin",
+   "desc": "A warrior of the Darkin, like Varus. The two do not think very highly of each other."
+  },
+  "Kayn": {
+   "label": "Host of a Darkin",
+   "desc": "A shadow warrior who wields the scythe that houses the Darkin Rhaast. That tie to a fellow Darkin connects him to Varus."
+  }
+ },
+ "Vayne": {
+  "Evelynn": {
+   "label": "Her parents' killer",
+   "desc": "The demon who murdered Vayne's parents, and the root cause of her hunt for creatures of darkness."
+  },
+  "Fiddlesticks": {
+   "label": "Dark creature to hunt",
+   "desc": "A being of terror that has also appeared in Demacia. It is the very opposite of Vayne, who hunts monsters of the dark."
+  }
+ },
+ "Veigar": {
+  "Mordekaiser": {
+   "label": "His captor",
+   "desc": "The iron revenant who captured Veigar, locked him in a fortress, and exploited his magic. He is the reason Veigar turned to evil."
+  },
+  "Leblanc": {
+   "label": "Mage tied to his corruption",
+   "desc": "A mysterious mage who was once close to Mordekaiser. She is thought to have had a hand in twisting Veigar."
+  },
+  "Teemo": {
+   "label": "Yordle who foiled his plan",
+   "desc": "The yordle scout who ruined Veigar's plan to steal Bandle City's mothership."
+  },
+  "Corki": {
+   "label": "Yordle wary of him",
+   "desc": "A yordle pilot from Bandle City who is wary of the evil-minded Veigar, seeing him as a menace to yordle society."
+  },
+  "Rumble": {
+   "label": "Yordle wary of him",
+   "desc": "A yordle mechanic from Bandle City who is wary of the evil-minded Veigar, seeing him as a menace to yordle society."
+  },
+  "Ziggs": {
+   "label": "Yordle wary of him",
+   "desc": "A yordle engineer who works with bombs. He is wary of the evil-minded Veigar, seeing him as a menace to yordle society."
+  },
+  "Heimerdinger": {
+   "label": "Yordle wary of him",
+   "desc": "A yordle inventor in Piltover who is wary of the evil-minded Veigar, seeing him as a menace to yordle society."
+  }
+ },
+ "Velkoz": {
+  "Khazix": {
+   "label": "Voidborn he looks down on",
+   "desc": "A hunter from the same Void who follows only instinct. Vel'Koz privately considers him a lesser being."
+  },
+  "Chogath": {
+   "label": "Voidborn he looks down on",
+   "desc": "A monster from the same Void that follows only its appetite. Vel'Koz privately considers it a lesser being."
+  },
+  "KogMaw": {
+   "label": "Voidborn he looks down on",
+   "desc": "A monster from the same Void who is true only to his instincts. Vel'Koz privately despises him."
+  },
+  "RekSai": {
+   "label": "Fellow Voidborn",
+   "desc": "A Void predator who prowls beneath Shurima, and a being from the same Void as Vel'Koz."
+  },
+  "Zilean": {
+   "label": "Knowledge he seeks",
+   "desc": "A mage who manipulates time. Vel'Koz pursues him to obtain his knowledge of time."
+  }
+ },
+ "Vex": {
+  "Lucian": {
+   "label": "Hostile Sentinel",
+   "desc": "A hunter of the Sentinels of Light who battles the wraiths of the Shadow Isles, making him an enemy of Vex, who sided with the Ruined King."
+  },
+  "Senna": {
+   "label": "Hostile Sentinel",
+   "desc": "A warrior of the Sentinels of Light who stands against the Black Mist, making her an enemy of Vex, who sided with Viego, the Ruined King."
+  },
+  "Thresh": {
+   "label": "Wraith of the Shadow Isles",
+   "desc": "A wicked wraith who dwells in the Shadow Isles, the same islands Vex calls home."
+  },
+  "Viego": {
+   "label": "Ruined King she follows",
+   "desc": "The Ruined King, who recognized Vex's ability to spread despair. She, in turn, was inspired by his ambition to cover the world in Black Mist."
+  }
+ },
+ "Vi": {
+  "Caitlyn": {
+   "label": "Partner",
+   "desc": "The sheriff of Piltover, who teams up with Vi to investigate cases. Vi's habit of doing as she pleases often gives her a headache."
+  },
+  "Jinx": {
+   "label": "Younger sister",
+   "desc": "Vi's own sister, who grew up with her in Zaun. She now wreaks havoc in Piltover and seems especially eager for Vi's attention."
+  },
+  "Ekko": {
+   "label": "Old friend from Zaun",
+   "desc": "A close friend from her days in Zaun, who feels betrayed that Vi has taken Piltover's side."
+  },
+  "Jayce": {
+   "label": "Piltover ally",
+   "desc": "An inventor hailed as the hero of Piltover. He is on friendly terms with Vi, and they protect the city together."
+  },
+  "Camille": {
+   "label": "Condescending enforcer",
+   "desc": "An enforcer who maintains order in Piltover, but who looks down on Vi for being from Zaun and finds fault with her."
+  }
+ },
+ "Viego": {
+  "Hecarim": {
+   "label": "Knight commander",
+   "desc": "The knight commander of Camavor, the kingdom Viego ruled. He became a spectral knight after the Ruination."
+  },
+  "Kalista": {
+   "label": "Niece and general",
+   "desc": "The daughter of Viego's elder brother. She was a general who protected his kingdom, but in the end he betrayed her."
+  },
+  "Senna": {
+   "label": "Vessel of his wife's soul",
+   "desc": "A Sentinel of Light who carried a piece of the soul of Isolde, Viego's wife. She belongs to the forces that oppose him."
+  },
+  "Thresh": {
+   "label": "The one who tempted him",
+   "desc": "The one who enticed Viego with the promise of bringing Isolde back, leading him to cause the Ruination."
+  },
+  "Vladimir": {
+   "label": "Distant relative",
+   "desc": "A hemomancer of Camavoran blood, and a distant relation of Viego's."
+  },
+  "Yorick": {
+   "label": "Monk with his wife's trace",
+   "desc": "A monk of the Shadow Isles. As with Senna, a piece of the soul of Isolde, Viego's wife, dwells with him, in his cloak."
+  }
+ },
+ "Viktor": {
+  "Jayce": {
+   "label": "Estranged old colleague",
+   "desc": "A brilliant colleague and rival who researched hextech with him. They split over how progress should be achieved, but never entirely abandoned their friendship."
+  },
+  "Heimerdinger": {
+   "label": "Former mentor",
+   "desc": "The yordle professor who recognized Viktor's talent, brought him to the Piltover Academy, and gave him an education and a post as his assistant."
+  },
+  "Blitzcrank": {
+   "label": "Golem he created",
+   "desc": "A golem Viktor built to improve conditions in Zaun. Since they gained a mind of their own, relations between the two have been distant."
+  },
+  "Orianna": {
+   "label": "Mechanized Zaunite",
+   "desc": "A girl from Zaun whose body has been replaced with machinery. She and Viktor are both mechanized beings."
+  },
+  "Camille": {
+   "label": "Enforcer who mocks him",
+   "desc": "An enforcer of Piltover who has also replaced parts of her body with machinery, yet scoffs at Viktor's ideas about mechanization."
+  },
+  "Ekko": {
+   "label": "Boy who scorns him",
+   "desc": "A boy from Zaun who sees Viktor as one of the main culprits ruining the city, and scorns him with the words \"I won't end up like you.\""
+  }
+ },
+ "Vladimir": {
+  "Swain": {
+   "label": "Political enemy",
+   "desc": "The Grand General who leads Noxus. Vladimir criticizes the Trifarix he heads and opposes him politically."
+  },
+  "Leblanc": {
+   "label": "Black Rose ally",
+   "desc": "The sorceress who founded the Black Rose with Vladimir to overthrow Mordekaiser. She is concerned that he has lately been going his own way."
+  },
+  "Elise": {
+   "label": "Black Rose member",
+   "desc": "The Spider Queen, who belongs to the Black Rose like Vladimir. The two appear to have known each other for a long time."
+  },
+  "Kayn": {
+   "label": "Tied to a Darkin",
+   "desc": "A warrior who wields the scythe that houses the Darkin Rhaast. Vladimir uses the blood magic of the Darkin, which links the two."
+  },
+  "Darius": {
+   "label": "Watchful political foe",
+   "desc": "A Noxian general who detests dark magic. He keeps Vladimir of the Black Rose in check as a political enemy."
+  }
+ },
+ "Volibear": {
+  "Ornn": {
+   "label": "Hostile demigod brother",
+   "desc": "A fellow demigod of the Freljord and his brother. He loathes Volibear for stirring mortals to war, and the two are enemies."
+  },
+  "Anivia": {
+   "label": "Demigod sister",
+   "desc": "A demigod sibling from the Freljord who seems to be on fairly decent terms with Volibear."
+  },
+  "Lissandra": {
+   "label": "Enemy he blinded",
+   "desc": "The ice witch who defied the demigods long ago. Volibear took her sight."
+  },
+  "Ashe": {
+   "label": "Warmblood he despises",
+   "desc": "The human queen of the Avarosans. Volibear loathes humans, whom he calls warmbloods, so he could never look on her favorably."
+  },
+  "Tryndamere": {
+   "label": "Warmblood he despises",
+   "desc": "A human warrior of the Avarosans. Volibear loathes humans, whom he calls warmbloods, so he could never look on him favorably."
+  },
+  "Braum": {
+   "label": "Warmblood he despises",
+   "desc": "A human hero of the Freljord. Volibear loathes humans, whom he calls warmbloods, so he could never look on him favorably."
+  },
+  "Sejuani": {
+   "label": "Uneasy ally",
+   "desc": "The leader of the Winter's Claw, who has allied with Volibear's Ursine. He loathes humans, so relations between them are precarious."
+  },
+  "Udyr": {
+   "label": "Spirit walker in his way",
+   "desc": "He has sworn to protect Sejuani and openly keeps Volibear in check. The two could clash at any moment."
+  }
+ },
+ "Warwick": {
+  "Camille": {
+   "label": "Fellow hunter",
+   "desc": "Another hunter who deals with the wicked of Piltover and Zaun. Both know the pasts of people from the two cities."
+  },
+  "Singed": {
+   "label": "The one who altered him",
+   "desc": "The alchemist who took the dying Warwick as a test subject and turned him into a monster. Warwick hates him."
+  },
+  "Vayne": {
+   "label": "Monster hunter",
+   "desc": "A Demacian hunter of dark monsters, who stands as the opposite of Warwick, a man turned beast."
+  }
+ },
+ "Xayah": {
+  "Rakan": {
+   "label": "Lover",
+   "desc": "A vastaya who is Xayah's official partner in love. They always fight side by side against humans."
+  },
+  "Zed": {
+   "label": "Hostile leader of shadows",
+   "desc": "The leader of the Order of Shadow, which is ruining nature's magic. Xayah opposes him and has even clashed with him directly."
+  }
+ },
+ "Xerath": {
+  "Renekton": {
+   "label": "The one who sealed him",
+   "desc": "An Ascended of Shurima who sacrificed himself to seal Xerath away, only to be brainwashed by him over the ages. They are still on bad terms."
+  },
+  "Cassiopeia": {
+   "label": "The one who broke the seal",
+   "desc": "The daughter of a Noxian noble house, who entered a Shuriman tomb and freed the imprisoned Xerath and Renekton."
+  },
+  "Nasus": {
+   "label": "Archenemy",
+   "desc": "An Ascended of Shurima who fought against Xerath's treason. He now faces Xerath once more to protect Sivir."
+  },
+  "Azir": {
+   "label": "Former lord he betrayed",
+   "desc": "The emperor who once cherished Xerath, until Xerath hijacked the Ascension ritual and killed him. Now reborn, he contends with Xerath for supremacy over Shurima."
+  },
+  "Sivir": {
+   "label": "Descendant he wants gone",
+   "desc": "A mercenary and the last descendant of Azir. Xerath tried to kill her to end Azir's bloodline."
+  },
+  "Taliyah": {
+   "label": "Stoneweaver against him",
+   "desc": "A Shuriman stoneweaver who unintentionally saved people from Xerath. Once she realizes the truth, she comes to stand against him."
+  },
+  "Brand": {
+   "label": "Entangled fire spirit",
+   "desc": "A fire spirit hinted to have been bound in the sarcophagus meant to imprison Xerath, with a suggested link to Brand."
+  }
+ },
+ "XinZhao": {
+  "JarvanIV": {
+   "label": "Prince he serves",
+   "desc": "The prince of House Lightshield, to which Xin Zhao has been loyal since the previous generation. Xin Zhao assists and guards him at his side."
+  },
+  "Sona": {
+   "label": "Fellow outsider",
+   "desc": "A musician who came to Demacia from another land and settled there. Like Xin Zhao, she began as an outsider."
+  },
+  "Alistar": {
+   "label": "Fellow former gladiator",
+   "desc": "A minotaur who was oppressed as a slave gladiator in the arenas of Noxus, a past he shares with Xin Zhao."
+  },
+  "Garen": {
+   "label": "Fellow royal servant",
+   "desc": "A warrior of the Crownguard family who, like Xin Zhao, serves House Lightshield."
+  },
+  "Lux": {
+   "label": "Crownguard daughter",
+   "desc": "A daughter of the Crownguard family, which has been loyal to House Lightshield for generations. She is on friendly terms with Xin Zhao."
+  },
+  "Shyvana": {
+   "label": "Demacian comrade",
+   "desc": "A half-dragon who serves Jarvan IV, and a champion of Demacia like Xin Zhao."
+  }
+ },
+ "Yasuo": {
+  "Yone": {
+   "label": "Elder half-brother",
+   "desc": "His older brother by a different father. Yone fell to Yasuo's blade, but after coming back he chose a bittersweet blessing over revenge and let him go."
+  },
+  "Taliyah": {
+   "label": "Student",
+   "desc": "The student Yasuo taught to master her power. When they parted, they exchanged keepsakes and promised to meet again someday."
+  },
+  "Riven": {
+   "label": "Swordswoman he forgave",
+   "desc": "A swordswoman tied to the elder's death that Yasuo was falsely accused of. He forgave her once he learned it had been an accident."
+  }
+ },
+ "Yone": {
+  "Yasuo": {
+   "label": "Younger half-brother",
+   "desc": "His younger brother by a different father. Yone fell fighting him while he was on the run, falsely accused, but after returning to life let him go without resentment."
+  }
+ },
+ "Yorick": {
+  "Hecarim": {
+   "label": "Wraith to set free",
+   "desc": "A spectral knight of the Shadow Isles. The two were once grouped together as fellow undead, but now he is someone Yorick must free from the curse."
+  },
+  "Kalista": {
+   "label": "Ally on a different path",
+   "desc": "A wraith of vengeance who shares Yorick's goal of driving out the dead of the Shadow Isles. Their methods differ too much for them to work together."
+  },
+  "Thresh": {
+   "label": "Wraith to set free",
+   "desc": "A wicked wraith bound to the Shadow Isles, and one of the undead Yorick must release from the curse."
+  },
+  "Karthus": {
+   "label": "Hostile lich",
+   "desc": "A lich who swells the ranks of the undead, neither dead nor alive. He stands opposed to Yorick, who wants to bring the dead to rest."
+  },
+  "Maokai": {
+   "label": "Ally with a similar goal",
+   "desc": "A tree spirit who longs for nature to recover in the Shadow Isles. His aim differs a little from Yorick's, but both want to save the Isles."
+  },
+  "Kindred": {
+   "label": "The death he puts off",
+   "desc": "The embodiment of the death Yorick faces constantly. He eludes them with the Tears of Life until he can save the Isles, and waits for them to take him someday."
+  }
+ },
+ "Yunara": {
+  "Kennen": {
+   "label": "Kinkou leader of old",
+   "desc": "One of the leaders of the Kinkou in Yunara's time, who appears in her story."
+  }
+ },
+ "Yuumi": {
+  "Lulu": {
+   "label": "Also from Bandle City",
+   "desc": "A yordle sorceress of Bandle City, where the magical cat Yuumi also comes from."
+  },
+  "Tristana": {
+   "label": "Also from Bandle City",
+   "desc": "A yordle gunner of Bandle City, where the magical cat Yuumi also comes from."
+  },
+  "Teemo": {
+   "label": "Also from Bandle City",
+   "desc": "A yordle scout of Bandle City, where the magical cat Yuumi also comes from."
+  }
+ },
+ "Zaahen": {
+  "Kayn": {
+   "label": "Host of his former kin",
+   "desc": "A shadow warrior who wields the scythe that houses Rhaast, a Darkin like Zaahen. The Darkin link the two together."
+  },
+  "Varus": {
+   "label": "Old Darkin comrade",
+   "desc": "An old Darkin comrade whom Zaahen remembers as the voice of reason who guided everyone back to duty."
+  }
+ },
+ "Zac": {
+  "Twitch": {
+   "label": "Similar creature of Zaun",
+   "desc": "A creature born of Zaun's polluted environment, with origins similar to Zac's."
+  }
+ },
+ "Zed": {
+  "Shen": {
+   "label": "Brother turned enemy",
+   "desc": "They grew up like brothers under the same master, but became enemies when Zed killed Shen's father, Kusho. They joined forces only briefly, to catch Jhin."
+  },
+  "Akali": {
+   "label": "Hostile ninja",
+   "desc": "A ninja who lost her father when Zed attacked the Kinkou, and who opposes him because of it."
+  },
+  "Kennen": {
+   "label": "Kinkou he detests",
+   "desc": "A yordle of the Kinkou who believes Zed can still repent. Zed detests him."
+  },
+  "Gangplank": {
+   "label": "Hostile pirate",
+   "desc": "The pirate king who enraged Zed by attacking the Temple of the Jagged Knife, a training ground of the Order of Shadow."
+  },
+  "Jhin": {
+   "label": "Killer he wanted executed",
+   "desc": "A psychopath given to brutal murders. Zed once argued that he should be put to death, but the Kinkou refused."
+  },
+  "Kayn": {
+   "label": "Student",
+   "desc": "A student in the Order of Shadow, which Zed leads. He disobeyed orders and claimed the Darkin scythe Rhaast for himself."
+  }
+ },
+ "Ziggs": {
+  "Heimerdinger": {
+   "label": "Former yordle colleague",
+   "desc": "A fellow yordle engineer who spent time with him in Piltover. They parted ways when Ziggs left for Zaun over their clashing personalities."
+  },
+  "Rumble": {
+   "label": "Fellow yordle engineer",
+   "desc": "A yordle engineer who works with machines, and a yordle inventor like Ziggs."
+  },
+  "Veigar": {
+   "label": "Menace to yordles",
+   "desc": "A yordle sorcerer who dreams of evil. Ziggs and other yordles are wary of him as something of a public enemy."
+  },
+  "Jinx": {
+   "label": "Friend",
+   "desc": "A Zaunite troublemaker who delights in explosions and chaos. She and Ziggs are known to be friends."
+  }
+ },
+ "Zilean": {
+  "Velkoz": {
+   "label": "Voidborn pursuing him",
+   "desc": "A Voidborn who pursues Zilean for his knowledge of time and wants to disintegrate him with a beam."
+  }
+ },
+ "Zoe": {
+  "AurelionSol": {
+   "label": "Star being she protects",
+   "desc": "The creator of stars, whom Zoe met while traveling the cosmos. She protects him, and in return he has promised not to harm her."
+  },
+  "Pantheon": {
+   "label": "Hostile Aspect",
+   "desc": "The Aspect of War, who is hostile to all other Aspects. Zoe tries to mediate, as he is the one who forces Aurelion Sol to serve."
+  }
+ },
+ "Zyra": {
+  "Ivern": {
+   "label": "Fellow being of plants",
+   "desc": "A druid who befriends forests and plants. He and Zyra are both champions rooted in plant life."
+  },
+  "Nidalee": {
+   "label": "Also from the jungle",
+   "desc": "A huntress who lives in the Kumungu jungle, the same jungle Zyra calls home."
+  }
+ }
+}

@@ -2,6 +2,8 @@
 
 리그 오브 레전드의 세계관을 챔피언을 중심으로 이어서 읽는 사이트 (React + Vite). 스토리를 좋아하는 사람을 위해 만들었다. 챔피언의 이야기에서 관계 인물, 겪은 사건, 단편 소설, 소속 지역으로 넘어가며 읽을 수 있다. 지역 페이지에서는 지역 소개·영상·풍경과 단편 소설을 읽을 수 있다.
 
+한국어가 기본이고, 오른쪽 위 버튼으로 영어로 바꿀 수 있다. 단편 소설은 읽기 창 안에서 따로 언어를 고를 수도 있다.
+
 ## 실행
 
 ```bash
@@ -21,9 +23,12 @@ src/
   styles.css             전체 스타일
   lol/api.js             Data Dragon·유니버스 요청, 공통 도구
   lol/route.js           주소(#/champions/Ahri 등)로 화면 나누기
+  lol/i18n.js            언어 설정. 화면 글자는 t('한국어', 'English') 로 적는다
   lol/regionColor.js     지역별 강조색
-  lol/relations.json     챔피언 사이의 관계 설명
+  lol/relations.json     챔피언 사이의 관계 설명 (relations.js 가 언어에 맞는 파일을 고른다)
   lol/stories.json       단편 소설 목록 (npm run stories 로 생성)
+  lol/storyTranslations.json  라이엇 한국어판이 영어 그대로인 소설을 직접 옮긴 글
+  lol/en/                영어판 (events, eventDetails, relations 는 직접 번역, stories 는 npm run stories 로 생성)
   lol/relationGraph.js   관계도 계산 (이웃, 두 인물을 잇는 길, 얼굴 배치)
   lol/timeline.js        연대기 (시대 목록, 데이터 설명)
   lol/events.json        연대기 사건 100개 (제목·요약·인물마다 한 일·이어진 사건)
@@ -53,11 +58,15 @@ lol.jsx                  수업용 원본 (한 파일 버전, 앱에서는 쓰�
 - `#/regions/ionia` 지역
 - `#/timeline` 연대기, `#/timeline/icathia` 연대기의 한 사건
 
+영어 화면은 주소에 `?lang=en` 이 붙는다. (예: `/?lang=en#/champions/Ahri`)
+
+연대기 사건이나 관계 설명을 고치면 `src/lol/en/` 의 같은 항목도 고쳐야 영어 화면에 반영된다.
+
 ## 데이터
 
 - Data Dragon (라이엇 공식 정적 데이터, 키 필요 없음). 버전은 시작할 때 `versions.json` 에서 최신으로 받아 온다.
 - 리그 오브 레전드 유니버스 사이트 데이터 (소속 지역, 스토리). 공식 문서가 없는 주소라 실패해도 도감은 동작한다.
-- CommunityDragon 의 한국어 챔피언 선택 대사 (ogg). ogg 를 못 트는 브라우저에서는 버튼이 꺼진다.
+- CommunityDragon 의 챔피언 선택 대사 (ogg, 보고 있는 언어의 음성). ogg 를 못 트는 브라우저에서는 버튼이 꺼진다.
 
 ## 배포
 

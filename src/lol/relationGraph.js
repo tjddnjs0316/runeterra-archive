@@ -1,4 +1,4 @@
-import RELATIONS from './relations.json';
+import { RELATIONS } from './relations.js';
 
 /*
     관계도 계산

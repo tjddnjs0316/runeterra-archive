@@ -1,0 +1,1002 @@
+{
+ "qiyana-color-story": {
+  "title": "Fit to Rule",
+  "description": "“I’m starting to sweat, Bayal. Please, do not let me sweat.”",
+  "minutes": 5
+ },
+ "axiomata": {
+  "title": "The Axiomata",
+  "description": "The river brings memories from a dead world. I wonder if I’m the only one able to find them.",
+  "minutes": 19
+ },
+ "jhin-color-story": {
+  "title": "The Man with the Steel Cane",
+  "description": "One.",
+  "minutes": 7
+ },
+ "sett-color-story": {
+  "title": "Big Head, Bad News",
+  "description": "“Who’s watchin’ the till?” I ask.",
+  "minutes": 5
+ },
+ "garen-color-story": {
+  "title": "The Soldier and the Hag",
+  "description": "The Lady of the Stones took a fellow soldier. Now, she’ll take on Garen and his broadsword.",
+  "minutes": 7
+ },
+ "for-demacia": {
+  "title": "For Demacia",
+  "description": "How long had it been since Lux had come north to Fossbarrow?She wasn’t sure. Years, certainly.",
+  "minutes": 28
+ },
+ "viego-color-story": {
+  "title": "She",
+  "description": "Each time Viego thought of her face, it looked a little different.",
+  "minutes": 5
+ },
+ "in-sight-of-land": {
+  "title": "In Sight of Land",
+  "description": "The waters were eerily still at night. Their surface was so undisturbed, one might mistake it for dark glass mirroring the starlit skies above. Moonlight bathed everything in cold, silver light, though its radiance was slowly dying.",
+  "minutes": 12
+ },
+ "redeemed": {
+  "title": "Redeemed",
+  "description": "Senna woke with a gasp, her breath pluming in the frigid night. Slicked with sweat, her arms, legs, neck, and back were covered in a mantle of sand. A single thought tumbled through her mind.",
+  "minutes": 18
+ },
+ "homebound": {
+  "title": "Homebound",
+  "description": "Lucian sat on a hilltop beneath the shadow of a large banyan tree and scanned the valley below. His hands rested on his relic pistols. Fingers brushed the bronzed metalwork. The Black Mist rolled across the verdant lowlands, consuming everything in its path. The Harrowing had made landfall on the island several hours earlier.",
+  "minutes": 26
+ },
+ "shadow-and-fortune-story": {
+  "title": "Shadow and Fortune",
+  "description": "The Butcher Blades had hung the Jackdaw from a rusted marlinspike through his jawbone and left him for the quayside scavengers. This was the seventeenth murdered ganger the hooded man had seen tonight.",
+  "minutes": 51
+ },
+ "lucian-color-story": {
+  "title": "Hunter of Shadows",
+  "description": "They came at Lucian in a blur of shadow, lunging at him with insubstantial talons and ancient, rusted blades. They moved fast… but he was faster.",
+  "minutes": 4
+ },
+ "pyke-color-story": {
+  "title": "THEN, TEETH",
+  "description": "Mazier is sprawled on the rotten planks, waves lapping at stone underneath. Her slowing heartbeat pumps blood into the seawater. She stares, unblinking, at the shanty-dwellings above, and the stars beyond.",
+  "minutes": 4
+ },
+ "destiny-and-fate": {
+  "title": "Destiny and Fate",
+  "description": "Ah, Bilgewater.",
+  "minutes": 27
+ },
+ "graves-color-story": {
+  "title": "One Last Shot",
+  "description": "Holed up in an empty bar, bleeding from a dozen wounds and surrounded by armed men who wanted him dead, Malcolm Graves had seen better days. He’d seen worse ones, too, so he wasn’t worried yet. Graves leaned over the smashed bar and helped himself to a bottle, sighing as he read the label.",
+  "minutes": 2
+ },
+ "bilgewater-story": {
+  "title": "Burning Tides",
+  "description": "The Rat Town slaughter docks; they smell as bad as their name suggests.",
+  "minutes": 34
+ },
+ "the-boys-and-bombolini": {
+  "title": "The Boys and Bombolini",
+  "description": "There existed, among the multitude of disgusting Bilgewater shipping warehouses filled with rusted knives and arms-length carnivorous rats, one Bilgewater shipping warehouse devoid of such things...",
+  "minutes": 18
+ },
+ "camille-color-story": {
+  "title": "Tea with the Gray Lady",
+  "description": "The first sound I heard was the scrape of sharp metal against rock. My sight was blurred, my vision still swimming in murky darkness, but something in the back of my mind registered it, that knife-edge slide on wet stone. The rasp was the same as my mason when he marks out which rock to cut away from the cliff. It set my teeth on edge. The fog in my brain receded, but it left me with only one panicked thought as I strained at the ropes binding my hands:",
+  "minutes": 3
+ },
+ "camille-weakest-heart": {
+  "title": "The Weakest Heart",
+  "description": "“You should have killed her.”",
+  "minutes": 26
+ },
+ "vastaya-field-journal": {
+  "title": "Eduard Santangelo's Vastaya Field Journal",
+  "description": "Chimeras with human blood? Spiritual magic from an ancient race? In my humble inquiries I have stumbled upon far greater questions...this shall make for quite the chronicle. A best-seller, in fact.“Eduard Santangelo, gentleman of Piltover, explorer of Ionia, who discovered the wondrous vastaya in the wilds of Ionia.” I can already hear them clamoring for the first edition.",
+  "minutes": 8
+ },
+ "ahri-color": {
+  "title": "A Fair Trade",
+  "description": "Ahri walks in disguise, but this fortune-teller has her own secret. What are they both hiding?",
+  "minutes": 6
+ },
+ "ahri-garden-forgetting": {
+  "title": "The Garden of Forgetting",
+  "description": "More than memories are lost in this garden - what will become of Ahri if she surrenders hers?",
+  "minutes": 8
+ },
+ "zoe-color-story": {
+  "title": "Meet Zoe",
+  "description": "The moment she thought of the cake store, Zoe dove into the air, surrendering herself to gravity. While falling, she reached out with her consciousness to form a gateway. Instantly, a portal opened beneath her and connected to the other place. She fell into the gate. Her mass collided and imploded as she traveled.",
+  "minutes": 5
+ },
+ "bard-color-story": {
+  "title": "Testimony of the Balladeer",
+  "description": "You, there! Yes, you! You look like a fine Demacian with working ears—one who might stay a stretch and heed the warnings of an old man who has seen the impossible. I’m on a quest, you see, at the bidding of the Wandering Caretaker, and you can help!",
+  "minutes": 5
+ },
+ "name-of-the-blade": {
+  "title": "The Name of the Blade",
+  "description": "There is copper in the air.",
+  "minutes": 5
+ },
+ "fiddlesticks-color-story": {
+  "title": "Voices",
+  "description": "Ten great kings took ten great thrones,",
+  "minutes": 5
+ },
+ "gangplank-color-story": {
+  "title": "Blood in the Water",
+  "description": "The massive Noxian war captain shuddered and dropped his axe as Gangplank rammed his cutlass deep into the man’s gut. Blood bubbled from the warrior’s tattooed lips as he mouthed an unheard curse.",
+  "minutes": 1
+ },
+ "renekton-color-story": {
+  "title": "Darkness Renews",
+  "description": "Am I a god?",
+  "minutes": 4
+ },
+ "teeth": {
+  "title": "With Teeth",
+  "description": "Firewood was precious in the desert, but the blackened ruins of Vekaura offered a plentiful supply of charred timbers to hurl on bonfires. The city had been a blasted ruin when the Sandthrashers rode through the ruins of its walls, its streets empty, its people vanished.",
+  "minutes": 20
+ },
+ "rg-shurima-story": {
+  "title": "Bloodline",
+  "description": "Taliyah had almost forgotten how much she’d missed the furnace heat of Shurima – the sweat and crush of hundreds of people pushing, cursing, haggling and speaking with such passion and speed that outsiders often thought they were fighting.",
+  "minutes": 36
+ },
+ "fizz-color-story": {
+  "title": "The Lucky Kraken",
+  "description": "Eh! Well, ‘allo there, young ‘uns. Shouldn’t you cheeky little sprats already be a-bed? What’s that? You want a suppertime story from old One-Legged Lars, eh?",
+  "minutes": 3
+ },
+ "tristana-color-story": {
+  "title": "A Quiet Night",
+  "description": "The fire was crackling away nicely, spreading a warm glow throughout the forest clearing. Tristana lay on her back with her head pillowed on her pack, watching a comet streak across the starlit sky. The winking lights glittered prettily through a swaying canopy of birch and oak leaves. The humans liked to name the patterns in the stars – she’d seen some in an old book in Heimerdinger’s laboratory – but she decided it would be more fun to give them names of her own invention.",
+  "minutes": 5
+ },
+ "the-whispering-doodad": {
+  "title": "The Whispering Doodad",
+  "description": "Let me tell you about my glade.",
+  "minutes": 17
+ },
+ "blitzcrank-color-story": {
+  "title": "Ensemble",
+  "description": "The plump belly of the Rising Howl looms before me, churning with its endless gears and elaborate ironwork. Some say the Howl is named for the wrought iron wolf that cries atop the apex of the hexdraulic descender; others swear the ghost of a black-veiled gentle-servant haunts the cabin, and when the Howl lifts him away from his lost love in Zaun, the sounds of his moans reverberate and shake its metal core. Many Piltovans, convinced as they are in their own sound judgment, are sure the name refers to nothing more than the cold wind whistling between the crevasses below their city.",
+  "minutes": 6
+ },
+ "kalista-color-story": {
+  "title": "Invocation",
+  "description": "The sword-wife stood amid the burnt out ruin of her home. Everything and everyone that mattered to her was gone, and she was filled with fathomless grief... and hate. Hate was now all that compelled her.",
+  "minutes": 4
+ },
+ "the-echoes-left-behind": {
+  "title": "The Echoes Left Behind",
+  "description": "Blood pooled beneath him, bright crimson against pristine white stone. His sword lay nearby, its blade broken. His killers stood around him, shadows on the periphery, but he saw nothing except her.",
+  "minutes": 17
+ },
+ "shadow-isles-story": {
+  "title": "The Princeling’s Lament",
+  "description": "Scrape the bench of sunless moss,",
+  "minutes": 3
+ },
+ "vi-color-story": {
+  "title": "Interrogation 101",
+  "description": "Vi stifled a yawn as she moved through the gilded chamber at the heart of Piltover’s Hall of Law. Dawn was less than an hour old, and the place was quiet. A few drunks were sleeping it off in the shaming cells, and she’d heard there were a couple of chem-augmented thugs in the deeper, more secure lock-ups. She’d ask around later, see if she could provide any insight as to what they were doing up in Piltover.",
+  "minutes": 5
+ },
+ "piltover-progress-day": {
+  "title": "Progress Day",
+  "description": "Tamara forces herself to rise early - an easy habit to get into when the earth is your bed and fallen leaves the only blanket. Less so when the mattress is stuffed with goose down and the sheets woven from soft cotton. The curtains are pulled back, and warm light pools on the floor of her third floor boarding room. She’d closed the curtains on her first night in Piltover and had slept two hours past dawn, which worried her so much, she has never closed them since.",
+  "minutes": 27
+ },
+ "velkoz-color-story": {
+  "title": "A Different Hunger",
+  "description": "With a kiss to my wife and resting my spear against my shoulder, I joined my fellows as we left the village. The morning was new, dawn stretching through the thick forests of Tokogol as the six of us made our way to the watch point by a worn dirt path. We were travelling light, as our vigil would only last until the next moon before another band of spearmen took our place. Tokogol shared borders with Noxus, and its increasing belligerence of late had stirred the house lords to ensure that all of their spears were honed.",
+  "minutes": 5
+ },
+ "the-eye-in-the-abyss": {
+  "title": "The Eye in the Abyss",
+  "description": "Sigvar Half-Quiver knelt on one knee, head bowed, while the wind beyond the gates howled like the ice-wraiths of legend.",
+  "minutes": 35
+ },
+ "legend-of-the-frozen-watchers": {
+  "title": "The Legend of the Frozen Watchers",
+  "description": "Of all the tales of the old Freljord that have somehow endured into the modern age, there is one—and one alone—that can chill the blood of even the hardiest Iceborn.",
+  "minutes": 3
+ },
+ "frozen-hearts": {
+  "title": "Frozen Hearts",
+  "description": "“Mom… can I ask you a question?”",
+  "minutes": 4
+ },
+ "nunu-color-story": {
+  "title": "Stone Cold",
+  "description": "I wake up suddenly, like a story that starts in the middle of the action.",
+  "minutes": 5
+ },
+ "heimerdinger-color-story": {
+  "title": "From the Journal of Professor Cecil B. Heimerdinger",
+  "description": "10.14",
+  "minutes": 3
+ },
+ "taric-color-story": {
+  "title": "The Uninvited Guest",
+  "description": "I look out across the once-verdant field, now scarred and ruined by the toil of battle.",
+  "minutes": 2
+ },
+ "the-face-in-her-stars": {
+  "title": "The Face in Her Stars",
+  "description": "Under the heat of the midday sun, my opponent and I circled one another.",
+  "minutes": 29
+ },
+ "elise-color-story": {
+  "title": "Strand by Silken Strand",
+  "description": "The weeks spent on the ocean had made Markus feel dizzy and weak, so he was glad to be back on dry land. The path leading from the basalt shore had a slick, oily quality, making it treacherous underfoot. The crooked trees to either side were wretched, blackened husks that wept yellowed sap from where it looked like some panicked animal had clawed them ragged. Soft light shimmered between the trees, dancing like the corpse candles that flickered over marshland and drew unwary souls to their doom. The branches were hung with what looked like canopies of ragged muslin, and it took Markus a moment to realize they were swathes of cobwebs.",
+  "minutes": 5
+ },
+ "flesh-and-stone": {
+  "title": "Flesh and Stone",
+  "description": "A young girl ashamed of her power. A monolith that can’t help his curiosity. An unlikely pair - or the perfect match?",
+  "minutes": 17
+ },
+ "lux-color-story": {
+  "title": "Last Light",
+  "description": "In the wake of disaster, Lux risks all for the sake of a wounded soldier.",
+  "minutes": 4
+ },
+ "karthus-color-story": {
+  "title": "Burial At Sea",
+  "description": "The sea was mirror-smooth and dark. A pirate’s moon hung low on the horizon as it had for the last six nights. Not so much as a whisper of wind stirred the air, only that damned dirge carried from who knew where. Vionax had sailed the oceans around Noxus long enough to know that seas like this only ever presaged ill-fortune. She stood on the Darkwill’s foredeck, training her spyglass on the far ocean, searching for anything she could use to plot their position.",
+  "minutes": 4
+ },
+ "gwen-color-story": {
+  "title": "The Stranger Who Sews",
+  "description": "Under the setting sun, hidden behind a dense thicket, a young lady stands with large black bows in her silvery blue hair, complimented by golden ornaments and an elegantly tailored dress. Her hands grip a pair of giant spectral scissors. It has been weeks—months, maybe—since she first arrived on the western continent. The land here paints a vast horizon, the biggest she has ever seen, but Gwen has one thing on her mind:",
+  "minutes": 5
+ },
+ "diana-color-story": {
+  "title": "Night’s Work",
+  "description": "Night had always been Diana’s favorite time, even as a child. It had been that way since she was old enough to scramble over the walls of the Solari temple and watch the moon traverse the vault of stars. She looked up through the dense forest canopy, her violet eyes scanning for the silver moon, but seeing only its diffuse glow through the thick clouds and dark branches.",
+  "minutes": 4
+ },
+ "samira-color-story": {
+  "title": "Daredevil Impulse",
+  "description": "The weapons shop looked grimy—just the way Samira liked it. A sign hung askew on the door: Lani & Miel Munitions. Samira heard about this Noxian hole-in-the-wall from Captain Indari, who’d received a tip from one of her old saboteur connections. That and the fact the apprentices here moonlighted as tattoo artists was enough to intrigue Samira. She stepped in, and Indari followed.",
+  "minutes": 5
+ },
+ "udyr-color-story": {
+  "title": "A Walk with the Voices",
+  "description": "Far above, Udyr heard the cries of an eagle riding the gale. Its voice was strong, confident, but not close enough to get in the way of his own thoughts. It was a relief to feel this human.",
+  "minutes": 5
+ },
+ "silence-for-the-damned": {
+  "title": "Silence for the Damned",
+  "description": "Across the frozen river, the distant, glowing lights promised warmth and food. Udyr imagined a hearth fire crackling inside one of the city’s homes. Around the fire, bedding furs rested, prickling with warmth.",
+  "minutes": 17
+ },
+ "leona-color-story": {
+  "title": "The Light Bringer",
+  "description": "The raiders attacked before dawn; fifty wolf-lean men in iron hauberks mantled with strange furs and bearing ash-dulled axes. Their steps were swift as they entered the settlement at the foot of the mountain. These were men who had fought as brothers for years, who lived in the heartbeat between life and death. A warrior in battered scale armor and bearing a heavy-bladed greatsword over his shoulder led them. Beneath his dragon-helm, his face was bearded and raw, burned by a lifetime of war-making under a harsher sun than this.",
+  "minutes": 4
+ },
+ "where-icathia-once-stood": {
+  "title": "Where Icathia Once Stood",
+  "description": "My name is Axamuk Var-Choi Kohari Icath’or.",
+  "minutes": 22
+ },
+ "cassiopeia-color-story": {
+  "title": "The Shedding of Skin",
+  "description": "Cassiopeia reclined against the crenelated rooftop, and gazed over the winding alleys and crowded streets of Urzeris. A Noxian possession for years, the coastal city still refused to completely embrace its new identity—it felt ancient, and quietly resistant to the future.",
+  "minutes": 5
+ },
+ "twistedfate-color-story": {
+  "title": "Double Down",
+  "description": "All eyes in Fortune's Glory were on Twisted Fate. He felt the gambling hall's many patrons regarding him with a mixture of envy, vicarious excitement, and spiteful longing for him to lose everything on the turn of the last card.",
+  "minutes": 3
+ },
+ "kindred-color-story": {
+  "title": "Forest for the Trees",
+  "description": "The battle spilled over like a feast before them. Such delicious life—so many to end, so many to hunt! Wolf paced in the snow while Lamb danced lithely from sword edge to spear tip, the red-blooded butchery never staining her pale coat.",
+  "minutes": 2
+ },
+ "finishing-soates": {
+  "title": "Finishing Soates",
+  "description": "Tarnold knew the performance was doomed when all his playwright’s tricks were exhausted. His players were lost to performance jitters. Perhaps the text was to blame, or the superstitions surrounding the performance of a dead scribe’s unfinished work, but each mummer had succumbed to one form of unprofessionalism or another.",
+  "minutes": 12
+ },
+ "kindred-good-death-story": {
+  "title": "A Good Death",
+  "description": "Magga was about to die for the fourteenth time. She had bitten into a rotten apple–yet again. Its putrid flesh had, as always, infected her with carrionshade. The actress went through the motions of stumbling to her death while shouting her final words for all to hear.",
+  "minutes": 8
+ },
+ "rumble-color-story": {
+  "title": "Shuriman Trash",
+  "description": "So I was walking through this little plaza off the library district in Nashramae—super dusty, flagstones older than empires, and usually pretty quiet. Having just out-negotiated those dumb human merchants in the Grand Marketplace, I was feeling good. I’d been all “You want how much for that teapot?!” and “There’s no way that’s an authentic Ascended-age mace with that iconography!”",
+  "minutes": 5
+ },
+ "shen-color-story": {
+  "title": "True Neutral",
+  "description": "“It was no tempest. It was a spirit,” said the fisherman, still rattled by the shipwreck he’d barely survived two nights ago. The man told of his fishing vessel being sunk by a creature, large as a house and quick as the wind.",
+  "minutes": 4
+ },
+ "bow-and-kunai": {
+  "title": "The Bow, and the Kunai",
+  "description": "The air of southern Shon-Xan was rife with raw magic. Mystic power flowed over the land, surging through iridescent trees, which spread skyward their leaves of magenta and indigo, azure and amber, opening up like fans in the palms of dancers.",
+  "minutes": 36
+ },
+ "maokai-color-story": {
+  "title": "Nightbloom",
+  "description": "The chill wind whips through cracks in my bark with a hollow whistling sound. I shiver. My limbs have long forgotten the warmth of summer.",
+  "minutes": 5
+ },
+ "yone-color-story": {
+  "title": "Severed",
+  "description": "The boy ran at a dead sprint, driven by terror.",
+  "minutes": 5
+ },
+ "a-sword-without-a-sheath-story": {
+  "title": "A Sword Without a Sheath",
+  "description": "What is a sword without the man behind it? Teaching a swordsman to kill is simple. The true challenge lies in teaching him not to kill.",
+  "minutes": 1
+ },
+ "swain-color-story": {
+  "title": "The Black Powder Plot",
+  "description": "He arrived at the camp only moments before the strategy council was to begin, flanked by a small honor guard, each handpicked from the Trifarian Legion. They remained at the entrance as I watched him approach.",
+  "minutes": 5
+ },
+ "trifarian-legion": {
+  "title": "The Principles of Strength",
+  "description": "My name is Alyssa Roshka Gloriana val-Lokan. For almost two millennia, my ancestors ruled the Delverhold as kings.",
+  "minutes": 17
+ },
+ "proclamation-of-the-trifarix": {
+  "title": "Proclamation of the Trifarix",
+  "description": "Citizens of Noxus, I bring word from the capital!",
+  "minutes": 4
+ },
+ "zeri-color-story": {
+  "title": "The Unexpected Spark",
+  "description": "“I can’t accept this,” the shopkeeper said, pushing Zeri’s change back at her...",
+  "minutes": 7
+ },
+ "gragas-color-story": {
+  "title": "A Well-Earned Tip",
+  "description": "Up in the mountains that separate Demacia from the Freljord, there aren’t a lot of jobs that pay coin. Some pay in furs, or in loaves of frost-hard bread... But Aegil’s baby sister was born sickly. The family needed coin to keep her well-fed, and to buy her medicine.",
+  "minutes": 6
+ },
+ "dead-in-the-water": {
+  "title": "Dead in the Water",
+  "description": "Red tide out, red tide in.",
+  "minutes": 36
+ },
+ "nautilus-color-story": {
+  "title": "The Ophidian",
+  "description": "No, no, that seat’s not taken. Pull up a chair, and sink a few, friend... Though that might be a poor turn o’ phrase, given my history. Heh.",
+  "minutes": 3
+ },
+ "ksante-color-story": {
+  "title": "Everything We Should Have Said",
+  "description": "K’Sante wipes his forehead, his bloodied fingers catching sweat and dirt...",
+  "minutes": 11
+ },
+ "thresh-color-story": {
+  "title": "The Collection",
+  "description": "A horrible scraping of metal chains drifted over the fields. Outside, an unnatural fog rendered the moon and stars all but invisible, and the regular hum of insects fell silent.",
+  "minutes": 3
+ },
+ "whatoncesailedfree": {
+  "title": "What Once Sailed Free",
+  "description": "The prisoner stands tall, his ankles chained to a wooden post, his wrists bound together with coarse rope. Blood trickles down his cheeks onto his black Noxian tunic, leaving small red puddles by his bare toes. Above him, the sky paints patches of gray against blue, unsure of its true colors.",
+  "minutes": 16
+ },
+ "lillia-color-story": {
+  "title": "The Garden of Dreaming",
+  "description": "The child slowly makes her way into the forest. And sometimes beneath the forest as the canopy of leaves weaves a green blanket against the clouds. Oh! And sometimes over the forest when there are roots! Don’t trip, little girl, don’t trip. And now… she’s going through it.",
+  "minutes": 5
+ },
+ "aurelionsol-color-story": {
+  "title": "Twin Dawns",
+  "description": "This world’s familiar sun still hides below the horizon. Crude and unpolished earth unfurls below. Mountains contort into barriers that stretch like fingers across empty scrub lands. Palaces, or rather, what pass for palaces, fail to loom over anything but the squattest of hills. The curvature of the planet meets the stars with a serenity and grace few of the dwellers below will ever witness. They are so scattered across the globe and grasp so blindly for any sort of understanding that it’s no surprise they’ve been conquered and don’t even comprehend their predicament.",
+  "minutes": 10
+ },
+ "zac-color-story": {
+  "title": "Protection",
+  "description": "The golden hour between fifth and sixth bell. That’s my favorite time of day. It’s when most people in the Factorywood finish their work shifts. They’re bone tired, but they’re done for the day. Work is behind them. A hot meal and home are ahead. The people here are nice, and I always feel good squeezing my gelatinous body through the cliff-cracks seaming the rocks around the Factorywood. I feel love emanating from a man going home to his newborn son. I relish the anticipation of a married couple looking forward to a romantic dinner in the Boundary Markets.",
+  "minutes": 6
+ },
+ "sion-color-story": {
+  "title": "In the Mind of Madness",
+  "description": "BLOOD.",
+  "minutes": 3
+ },
+ "piece-of-shadow-cake": {
+  "title": "A Piece of Shadow Cake",
+  "description": "Xayah jumped upward into the trees’ foliage, dodging the gunfire that exploded from the temple’s walls. The humans called their weapons “Kashuri rifles”. They were deadly, and the town’s guards were obviously trained warriors. But they were too late. Too late to hit her. Too late to stop the tribesmen she commanded, who had already climbed the ancient temple and reached what it guarded: a quinlon.",
+  "minutes": 27
+ },
+ "rakan-color-story": {
+  "title": "Nothing Rhymes with Tubebow",
+  "description": "“Two paths lead to the monastery fortress from the villages below it,” Xayah begins.",
+  "minutes": 8
+ },
+ "mordekaiser-color-story": {
+  "title": "The Final Reign",
+  "description": "A raised fist. A surge of necromantic power. Before him, the final spire of the final tower takes form, inky smoke coalescing into black iron. Mordekaiser gazes upon his domain with dark pride.",
+  "minutes": 5
+ },
+ "jayce-color-story": {
+  "title": "A Quick Fix",
+  "description": "Any fool could have predicted that Viktor would strike back at some point. If one weren’t a fool, one might predict the exact date and time of an attempted counterattack.",
+  "minutes": 5
+ },
+ "the-host": {
+  "title": "The Host",
+  "description": "I’m going to die.",
+  "minutes": 19
+ },
+ "singed-thenightmare-story": {
+  "title": "Engineering the Nightmare",
+  "description": "Procured a cutthroat hiding among the populace and feigning civility. Only a disciplined eye could recognize the beast within, yearning for release. How could I refuse? For what is my work if not an attempt to reveal life’s hidden truths through science? It required two doses to subdue him. Impressively resilient. A necessary quality to survive the grand catalyst of pain and provoke the transmutation. The metamorphosis will reshape the man into a chimeric predator, and all of Zaun will be its hunting grounds.",
+  "minutes": 4
+ },
+ "soraka-color-story": {
+  "title": "Halfway Between the Stars and Earth",
+  "description": "It was a perfectly good night for a cup of tea. Chilly, certainly, but clear—as crisp a night as frigid Mount Targon ever got, really. Soraka was expecting a visitor. The snow in the stone kettle had already begun to melt over the hearth at the center of her little yurt; as it grew warmer, the room was suffused with the smell of dried tea leaves and sparse mountain herbs.",
+  "minutes": 5
+ },
+ "rengar-prey": {
+  "title": "Prey",
+  "description": "A predator feasting on fear. A hunter without any. Only one will make it out of this alive.",
+  "minutes": 4
+ },
+ "yorick-color-story": {
+  "title": "Last Rites",
+  "description": "“Help… me,” begged the shipwrecked man.",
+  "minutes": 4
+ },
+ "warwick-color-story": {
+  "title": "If They Run",
+  "description": "I find her near the Black Lanes, where merchants and thieves do business. Anything is for sale. Everything is stolen. I could kill them all.",
+  "minutes": 4
+ },
+ "shyvana-color-story": {
+  "title": "The Winged Beast",
+  "description": "The duty of a Demacian. The savagery of a dragon. Her enemies don’t stand a chance.",
+  "minutes": 4
+ },
+ "fiora-color-story": {
+  "title": "A Matter of Honor",
+  "description": "The man Fiora was going to kill was named Umberto. He had the look of a man very sure of himself. She watched him talking to four men, so alike they must surely be his brothers. The five of them were cocksure and preening, as though it was beneath their dignity to even present themselves in the Hall of Blades in answer to her challenge.",
+  "minutes": 4
+ },
+ "tales-of-ornn": {
+  "title": "The Lost Tales of Ornn",
+  "description": "“I have never seen the forgotten god. My grandmother told me these tales, but she never saw the forgotten god either—nor did her grandmother before her, or hers before her, a thousand times over. His legends endure only around crackling fires and meals of roasted fish. The further back we trace our ancestors, the truer the tales become.”",
+  "minutes": 15
+ },
+ "poppy-color-story": {
+  "title": "The Slayer",
+  "description": "Poppy had nothing against the briar wolf, aside from the fact that it was about to maul her. Its muzzle was stained crimson from a previous kill, and the yordle wouldn’t chance being its next. She was hot on the trail of a renowned monster slayer, and she didn’t intend to die before she found the man and judged his worth.",
+  "minutes": 4
+ },
+ "katarina-color-story": {
+  "title": "Message on a Blade's Edge",
+  "description": "Echoing footfalls. Cold stone floors.",
+  "minutes": 5
+ },
+ "the-dreaming-pool": {
+  "title": "The Dreaming Pool",
+  "description": "The darkening forest was full of beauty, but the girl saw none of it as she stomped along the winding path.",
+  "minutes": 27
+ },
+ "taliyah-color-story": {
+  "title": "Echoes in the Stone",
+  "description": "Taliyah was outrunning the sandstorm when she first noticed the water. In the beginning, it was faint, just a cool dampness she felt as she lifted the stones from deep beneath the sand. As she drew closer to old Shurima, wet streaks dripped from each new stone as if they were weeping. Taliyah knew the rock had stories to tell as she sped across the desert, but she didn’t have time to listen, to hear if they were tears of joy or sadness.",
+  "minutes": 4
+ },
+ "bird-and-branch-story": {
+  "title": "The Bird and the Branch",
+  "description": "“That power of yours was meant to destroy. You don’t want to use it? Fine. Let it sink you like a stone.”",
+  "minutes": 19
+ },
+ "hollowspun": {
+  "title": "Hollowspun",
+  "description": "Kai’Sa peers out from the mouth of the tunnel and feels like she’s standing at the edge of the world.",
+  "minutes": 22
+ },
+ "snow-day": {
+  "title": "Snow Day",
+  "description": "Snow falls all morning, blanketing the earth in fresh coats of white. One by one, feathery flakes trickle from the sky, gently at first, and then rapidly in unison. Soon, the howling blizzard muffles all sounds save for a peculiar racket coming from a nearby cave, where a shock of orange and blue bounces up and down, left to right.",
+  "minutes": 4
+ },
+ "gnar-color-story": {
+  "title": "The Hunter Hunted",
+  "description": "The jungle does not forgive blindness. Every broken branch tells a story.",
+  "minutes": 2
+ },
+ "leesin-color-story": {
+  "title": "All That Glitters...",
+  "description": "Ancient roots, sinuous trees and thickly-leafed vines clinging to the rocks all but obscured the path through the lush jungle. Three men sweated as they hacked their way onward, driven by hearts filled with greed and dreams of untold wealth. For six days the jungle had defied them, but now the temple reared from the undergrowth. Its facade was carved into a colossal stone outcropping, with blossoms of red and blue spreading around its base. Serene statuary filled golden alcoves and garlands of golden orchids were entwined around its eaves.",
+  "minutes": 5
+ },
+ "caitlyn-color-story": {
+  "title": "The Thrill of the Chase",
+  "description": "Even three bells after the Sun Gate had closed, Piltover was still full of life - life that was currently getting in her way. Caitlyn sprinted down Mainspring Crescent, weaving a path between midnight revelers strolling down the fashionable promenade of cafes and bistros. The supper clubs were emptying, as were the nearby theaters inside the Drawsmith Arcade, so this street was going to get a whole lot busier. If they didn’t catch up to Devaki soon, they were going to lose him.",
+  "minutes": 5
+ },
+ "milios-reports": {
+  "title": "Milio's Super-Special Adventure Reports",
+  "description": "Greetings, family! It is I, Milio, with my first official Adventure Report!",
+  "minutes": 7
+ },
+ "yuumi-color-story": {
+  "title": "The Biggest Catch",
+  "description": "My yordle Norra snores into the pages of my friend, Book. My tail twitches as dozens of moon-moths sail in through the open window like floating lanterns, and I leap joyfully into the air, not caring if I catch one. I bounce higher and higher, batting at the moon-moths as they drift all around me.",
+  "minutes": 6
+ },
+ "masteryi-color-story": {
+  "title": "Homecoming",
+  "description": "Wilted leaves fall from shivering branches, as a gust of wind blows across the mountain slopes. Yi levitates a few inches above the ground, his eyes closed and hands folded, listening to the morning songs of Bahrl jays. The cool breeze touches his bare face, and tickles his brow.",
+  "minutes": 5
+ },
+ "from-the-ashes": {
+  "title": "From The Ashes",
+  "description": "“I can’t do it.”",
+  "minutes": 32
+ },
+ "tahmkench-color-story": {
+  "title": "The Gambler’s Woe",
+  "description": "My, that’s quite the haul ye have, there! Won at the tables, was it? Well, here’s to your very good health. Cheers.",
+  "minutes": 4
+ },
+ "aphelios-color-story": {
+  "title": "You Are the Weapon",
+  "description": "He started his training with a single breath. In, and out.",
+  "minutes": 5
+ },
+ "xerath-color-story": {
+  "title": "Unbound",
+  "description": "This was the moment.",
+  "minutes": 3
+ },
+ "zyra-color-story": {
+  "title": "With the Flowers",
+  "description": "The humidity of Tonnika market and the crowd’s fragrant odor usually rushed buyers into hasty decisions, but Hatilly stood transfixed. Her eyes had fallen upon the strange, tangled bud encased with red withered leaves, a specimen she had never seen before.",
+  "minutes": 5
+ },
+ "janna-color-story": {
+  "title": "Deep Breath",
+  "description": "They think Zaun is where the losers live.",
+  "minutes": 6
+ },
+ "zaun-cityironglass": {
+  "title": "City of Iron and Glass",
+  "description": "“Hurry up, Wyn!” shouted Janke. “The Rising Howl’s on its way!”",
+  "minutes": 23
+ },
+ "jax-color-story": {
+  "title": "None Shall Pass",
+  "description": "Jax sat cross-legged at the center of the bridge with his long-hafted polearm resting on his knees. Demacia had not changed much since he had last traveled this way, but that didn’t surprise him. Its people zealously protected their borders, which had turned them into pretty decent fighters. Well, some of them anyway, he thought, wiping a spot of blood from the softly glowing head of the lamppost. He flicked the droplet over the parapet to the river below and reached into his robe to pull out his third hard-boiled egg of the day. Tapping it on the cobbles, he slowly peeled the shell as he heard the warriors at the end of the bridge try to decide which one of them would face him next.",
+  "minutes": 5
+ },
+ "ashe-color-story": {
+  "title": "The Harder Path",
+  "description": "The colossal brazier flared to life, its flames reaching high into the air. In times past, the gathered tribes would use this as the mark of the festival’s beginning.",
+  "minutes": 5
+ },
+ "tryndamere-color-story": {
+  "title": "A Smoldering Coal",
+  "description": "This far north, the nights are dark. The shadows grow long in the hall of Ashe and her bloodsworn groom. The braziers burn down to smoldering coals. They may seem extinguished, dead—but even a fool knows not to grasp one with a naked hand. Even a fool.",
+  "minutes": 6
+ },
+ "yasuo-color-story": {
+  "title": "Brotherhood",
+  "description": "The source of the crying is a boy. Six, maybe seven summers.",
+  "minutes": 5
+ },
+ "confessions-of-a-broken-blade-act-1-story": {
+  "title": "Confessions of a Broken Blade: Part I",
+  "description": "In the wake of war between Noxus and Ionia, Riven is accused of a heinous crime.",
+  "minutes": 11
+ },
+ "confessions-of-a-broken-blade-act-2-story": {
+  "title": "Confessions of a Broken Blade: Part 2",
+  "description": "Riven stands trial for the murder of Yasuo’s master.  New evidence is revealed, a broken blade.",
+  "minutes": 14
+ },
+ "confessions-of-a-broken-blade-act-3-story": {
+  "title": "Confessions of a Broken Blade: Part 3",
+  "description": "As the trial concludes, Riven must finally face the horrors of her past.",
+  "minutes": 9
+ },
+ "the-road-to-ruin-story": {
+  "title": "The Road to Ruin",
+  "description": "When I was a child, my brother asked me: “Does the wind flee, or does it follow?”",
+  "minutes": 1
+ },
+ "annie-color-story": {
+  "title": "Trouble",
+  "description": "If there was one thing Marcin knew how to do, it was to keep his head down.",
+  "minutes": 5
+ },
+ "veigar-color-story": {
+  "title": "The True and Ghastly Tale of the Beast of Boleham Tower",
+  "description": "Thunderclouds rolled off the Argent Mountains, promising pyrotechnics, but delivering none.",
+  "minutes": 5
+ },
+ "kaisa-color-story": {
+  "title": "The Girl Who Came Back",
+  "description": "“Listen to me,” I tell the little girl who found me here, beside the pit. “I need you to hear me. There isn’t much time.”",
+  "minutes": 4
+ },
+ "ivern-color-story": {
+  "title": "Gift of Venom",
+  "description": "For most people, a hundred years is a very long time. In a century, one could explore the entire world, meet thousands of people, or complete countless works of art. Now, anyone could easily assume that standing in one spot for over a century would be a colossal waste. But during that time, Ivern Bramblefoot accomplished more than any could dream.",
+  "minutes": 9
+ },
+ "missfortune-color-story": {
+  "title": "Down Among The Dead Men",
+  "description": "Bilgewater’s White Wharf had earned its name thanks to the layer of bird waste covering it from end to end, which was only to be expected at a resting place for the dead. Folk here didn’t bury corpses; they returned them to the sea. A grave of the sunken dead hung suspended in the cold depths, marked by hundreds of bobbing grave-buoys. Some were merely name posts, while others were elaborate tomb markers carved to resemble rearing krakens or buxom sea wenches.",
+  "minutes": 4
+ },
+ "nilah-color-story": {
+  "title": "An Intimate Evening at Oyster Bill’s",
+  "description": "You will know joy...",
+  "minutes": 7
+ },
+ "azir-color-story": {
+  "title": "Arisen",
+  "description": "Azir walked the gold-paved Emperor’s Way. The immense statues of Shurima’s earliest rulers – his ancestors – watched his progress.",
+  "minutes": 4
+ },
+ "the-legend-of-the-darkin": {
+  "title": "The Legend of the Darkin",
+  "description": "The darkin are thrice-cursed—once by the ancient enemy they faced, again by the fall of their glorious empire, and finally by the betrayal that has damned them for all eternity.",
+  "minutes": 2
+ },
+ "twilight-of-the-gods": {
+  "title": "Twilight of the Gods",
+  "description": "They came to a dead city in the mountain’s shadow under cover of night. Battle-hosts of a thousand warriors, each bearing bloody totems that told of the ancient lineages of the Sunborn Ascended who led them.",
+  "minutes": 25
+ },
+ "nami-first-steps": {
+  "title": "First Steps",
+  "description": "She brings her curiosity and a dire message. They bring torches and a violent fear.",
+  "minutes": 5
+ },
+ "karma-color-story": {
+  "title": "Remember Me",
+  "description": "Watai twisted the jade ring on her finger anxiously as she stared up at the monastery carved into the mountainside. The Lasting Altar, home to Karma. She hadn’t expected to find herself back here after all this time. The trip had been painful in many ways, not least because her knees had been giving her trouble. Taking a deep breath, she walked up the path, toward a small shrine that marked the entrance to Karma’s private meditation room.",
+  "minutes": 5
+ },
+ "rammus-color-story": {
+  "title": "Caravan North",
+  "description": "Ojan’s knife whittled the edge of the ironwood into a soft curve. As an eight-year-old, he wasn’t the most practiced craftsman; his wood block was just starting to resemble something round and spiky.",
+  "minutes": 4
+ },
+ "akali-color-story": {
+  "title": "Leaving Weh'le",
+  "description": "“Ah— Hey! Bo’lii!” I cry out. “Cut me a little deep, don’t you think?”",
+  "minutes": 5
+ },
+ "orianna-color-story": {
+  "title": "Fieram",
+  "description": "Orianna walked through the fairground, empty and still in the evening gloom. Sir Feisterly’s Fantastical Fair opened its gates to delighted crowds of Zaunites but twice a year, and Orianna did not want to miss her chance to see its wonders. She had waited until everyone had left for the day, and the rowdy laughter and accordion tunes had fallen silent. Only the low hum of nearby pipelines pumping steam through the chem district disturbed the quiet. Detritus lay strewn along the ground; colorful streamers and bright balloons mingling with crumpled wax paper that once held sweet jam pastries.",
+  "minutes": 6
+ },
+ "darius-color-story": {
+  "title": "The Winterspike Road",
+  "description": "By evening, the snow had soaked all the way through Maja’s boots. With each step, she could feel icy water slosh from her heel to her toes, like a flaying knife drawn along her foot.",
+  "minutes": 5
+ },
+ "quinn-color-story": {
+  "title": "Rules of Survival",
+  "description": "The Demacian wilds are no place for thieving Noxians, but that’s who Quinn just found.",
+  "minutes": 4
+ },
+ "pantheon-color-story": {
+  "title": "For Those Who Have Fallen",
+  "description": "When I land in the ruins of Nerimazeth, it does not feel as if I have leapt, celestial magic burning my path across the sky, but as if I have fallen.",
+  "minutes": 6
+ },
+ "in-battle-broken": {
+  "title": "In Battle, Broken",
+  "description": "To assume the Aspects act in the interests of Targon or its people is folly of the highest order.",
+  "minutes": 18
+ },
+ "kayn-color-story": {
+  "title": "The Blade of Millennia",
+  "description": "Kayn stood confidently in the shadow of the noxtoraa, surrounded by dead soldiers, and smiled at the irony. These triumphal arches of dark stone were raised to honor the strength of Noxus—to instill fear and to demand fealty from all who passed beneath them. Now this one was a tombstone, a monument to false strength and arrogance, and a symbol of the fallen warriors’ own fear turned against them.",
+  "minutes": 5
+ },
+ "the-lure": {
+  "title": "The Lure",
+  "description": "Keelo always cried “Surprise!” when he attacked.",
+  "minutes": 36
+ },
+ "kled-color-story": {
+  "title": "Where the Drakalops Roam",
+  "description": "The Northern Steppes ain’t the place for fancy undies and golden piss pots. It’s tough land. Ain’t nothing go here but barbarian raiders, poison grass, and harsh winds. To survive, you gotta eat rocks and crap lava. And I’m the toughest, meanest, killingest bastard in these parts. So I figure that makes these plains mine.",
+  "minutes": 7
+ },
+ "hecarim-color-story": {
+  "title": "No One Lives",
+  "description": "Icy waves crashed on the bleak shore, red with the blood of the men Hecarim had already butchered. The mortals he had yet to kill were retreating over the beach in terror. Black rain doused them and stormclouds boiled in from the mourning heart of the island. He heard them shouting to one another. The words were a guttural battle-cant he did not recognize, but the meaning was clear; they actually thought they might live to reach their ship. True, they had some skill. They moved as one, wooden shields interlocked. But they were mortal and Hecarim savored the meat-stink of their fear.",
+  "minutes": 3
+ },
+ "despoiler-of-havenfall": {
+  "title": "The Despoiler of Havenfall",
+  "description": "The fog had come in swiftly, eclipsing the afternoon sun over the crossroads. Jonath had tried to find his way between the thick tendrils, the world around him darkened by an impenetrable shroud. Shapes pushed at the fabric of the mist, grasping for purchase. Reaching for him from beyond.",
+  "minutes": 14
+ },
+ "riven-color-story": {
+  "title": "Seams and Scars",
+  "description": "“How came you to Ionia, friend?”",
+  "minutes": 5
+ },
+ "xayah-color-story": {
+  "title": "Puboe Prison Break",
+  "description": "Rakan is the worst.",
+  "minutes": 7
+ },
+ "feast-fit-for-a-king": {
+  "title": "A Feast Fit for A King",
+  "description": "A hulking figure trudged through the waist-deep snow of the canyon, lumbering uphill with a purposeful gait that dared the blizzard to stop him. He left a deep trench in his wake, heavy clawed feet ripping up the loose shale beneath the snow with every step. Howling winds billowed his patchwork cloak of stitched-together hides, and the figure pulled it tighter around his body.",
+  "minutes": 18
+ },
+ "akshan-color-story": {
+  "title": "In Search of Things Lost",
+  "description": "Shadya had only been dead a few weeks, and already Akshan could feel all traces of her slipping away. That was the hardest facet of his grief—the hoarding of mementos, the scrambling to scrape together whatever remained of his beloved mentor.",
+  "minutes": 5
+ },
+ "malphite-color-story": {
+  "title": "Roots of a Poisoned Tree",
+  "description": "Dust hung in veils as Shoorai followed the mechanical-limbed form of Tunnel-Chief Hewlett deeper into the mine shaft. She breathed via a used esophilter, and tried not to imagine how many Zaunite miners had sucked air through it over the years. Sputtering chem-flares strung from timber roof beams dribbled glowing droplets onto their pitted iron helmets as they passed underneath.",
+  "minutes": 4
+ },
+ "urgot-color-story": {
+  "title": "Son of Ur",
+  "description": "We were running through the streets of Zaun. The pipes and stained glass were blurred, smeared colors against the Gray, and the fog that hung in every chem-soaked alley. Zori was to my left, all matted hair and rusty knives—her smile was the only sign that she was beautiful beneath the grime. Blenk was behind her, with a spray-philter full of glowing paint and a head dripping with ideas. Scuzz brought up the rear, every bit the kind of lug you’d expect to be called Scuzz. But he was our Scuzz, every scuzzy bit of him.",
+  "minutes": 5
+ },
+ "vex-color-story": {
+  "title": "The Meaning in Misery",
+  "description": "It was midday on the island, and Vex was just emerging from her previous night’s sleep. The Black Mist that blanketed the Shadow Isles was especially thick today, creating an atmosphere of despondency that suited her perfectly.",
+  "minutes": 5
+ },
+ "drmundo-color-story": {
+  "title": "Do No Harm",
+  "description": "It has been while, Mundo thought, stroking the massive purple tongue that hung from his mouth like an executed criminal swinging from gallows, since Mundo made a housecall.",
+  "minutes": 4
+ },
+ "medikul-jernel": {
+  "title": "Mundos Medikul Jernel",
+  "description": "Portions of this text have been transcribed for legibility and edited for grammar by John O'Bryan.",
+  "minutes": 3
+ },
+ "paintings-framed-in-half-light": {
+  "title": "Paintings Framed in Half-Light",
+  "description": "Visions pour in.",
+  "minutes": 4
+ },
+ "twitch-color-story": {
+  "title": "Do Not Engage",
+  "description": "H.I.V.E. Incident Report",
+  "minutes": 2
+ },
+ "neeko-color-story": {
+  "title": "The Monster of Kalduga Outpost",
+  "description": "Neeko was familiar with the shapes of humans, and while they had their quirks—socks for instance… why?—they never struck her as particularly strange. Not until the outpost at Kalduga.",
+  "minutes": 5
+ },
+ "vladimir-color-story": {
+  "title": "Alone",
+  "description": "Lyvia had nearly found sleep when the light appeared.",
+  "minutes": 6
+ },
+ "art-is-life": {
+  "title": "Art is Life",
+  "description": "Nights in Noxus were never silent.",
+  "minutes": 17
+ },
+ "kayle-color-story": {
+  "title": "In the Fires of Justice",
+  "description": "Abris’ stomach tightened into knots as he waited on the steps of a shining temple. Standing watch before the temple doors was a statue of the Protector. The setting sun silhouetted its face, casting a radiant aura around its bowed head. It was carved in white stone that sparkled with flecks of gold. Great wings framed its shoulders as it held two swords against its chest. The statue’s helmeted expression was blank, austere, more perfect than any human. Hundreds of candles covered the plinth at its feet.",
+  "minutes": 6
+ },
+ "canticleofthewingedsisters": {
+  "title": "Canticle of the Winged Sisters",
+  "description": "An epic poem long lost in the Crownguard Family library, High Silvermere",
+  "minutes": 3
+ },
+ "senna-color-story": {
+  "title": "The Voices of the Dead",
+  "description": "There’s a saying on my island. “Only through stealing our breath can the wind speak.” You want me to describe the Black Mist that greeted me when I first arrived in the Ionian village, hood raised, relic cannon on my back?",
+  "minutes": 5
+ },
+ "jarvaniv-color-story": {
+  "title": "Ivory, Ebony, Jasper",
+  "description": "The approaching swarm is a death sentence for a small village - unless Jarvan carries out his own.",
+  "minutes": 3
+ },
+ "nocturne-color-story": {
+  "title": "The Shadow Door",
+  "description": "“Tell me another story.”",
+  "minutes": 5
+ },
+ "belveth-color-story": {
+  "title": "Pinwheel",
+  "description": "“Okay,” Kai’Sa pants...",
+  "minutes": 9
+ },
+ "evelynn-color-story": {
+  "title": "The Tallest Daisy",
+  "description": "Evelynn slinked through the teeming streets, the shadows of her body blending seamlessly with the night. Her eyes glinted within the gloom, though only the keenest observer would have noticed. Drunks, sailors, and harlots chatted in a nearby thoroughfare, blissfully unaware they were being watched by a demon in the dark. The demon, on the other hand, saw them all with perfect clarity, and judged them with the most discerning eye.",
+  "minutes": 5
+ },
+ "sivir-color-story": {
+  "title": "Water",
+  "description": "Sivir's throat felt like it was coated in a layer of broken glass. The cracked flesh of her lips burned. Her eyes refused to focus. I've given them more than enough time to move on.",
+  "minutes": 5
+ },
+ "trial-of-the-masks": {
+  "title": "Trial of the Masks",
+  "description": "Imagine the world as a mirror.",
+  "minutes": 7
+ },
+ "khazix-color-story": {
+  "title": "Adaptation",
+  "description": "To be exiled is to be erased.",
+  "minutes": 5
+ },
+ "monkeyking-color": {
+  "title": "Fast and Dumb",
+  "description": "When a life hangs in the balance, there are two options: slow and smart, or fast and dumb.",
+  "minutes": 5
+ },
+ "ornn-color-story": {
+  "title": "The Voice from the Hearth",
+  "description": "No one knew who lit the fire, but we saw the plume of smoke from far away.",
+  "minutes": 6
+ },
+ "leblanc-everywhere-and-everyone": {
+  "title": "Everywhere, and Everyone",
+  "description": "\"Remarkably, the general has not cried out in pain even once.\"",
+  "minutes": 4
+ },
+ "leblanc-color-story": {
+  "title": "Thorns of the Black Rose",
+  "description": "“I don’t understand,” General Granth mutters, nervously trying to smother the light from his lamp. “There’s nothing here. It’s a dead end.”",
+  "minutes": 5
+ },
+ "amumu-color-story": {
+  "title": "Greed and Tears",
+  "description": "“The gods were angry, and shook the land. Cracks rent the earth,” said old Khaldun, his crag-featured face lit by firelight. “It was into one of these fissures that a young man ventured. He found an opening; the entrance to a tomb, hidden for the Jackal knows how long. The man had little ones to feed and a wife to please, and so he ventured in, lured by opportunity.”",
+  "minutes": 5
+ },
+ "morgana-color-story": {
+  "title": "Prayer to a Crumbling Shrine",
+  "description": "Rin stubbed his toe on a root and stumbled, catching himself before he lost his balance. A few paces in front of him, his great aunt looked back.",
+  "minutes": 6
+ },
+ "reksai-color-story": {
+  "title": "Sai Kahleek",
+  "description": "Six boys and a camel, and the boys were cheaper to replace. Some were orphans and escaped slaves, but most were off casts — teenagers abandoned by families too poor to keep them. When Shahib offered him the work, Jaheje hadn’t eaten in days.",
+  "minutes": 9
+ },
+ "shackles-of-belief": {
+  "title": "The Shackles of Belief",
+  "description": "Thorva, Sister of Frost, hauled on her reins, dragging her hulking drüvask to a halt alongside Scarmother Vrynna of the Winter’s Claw. The shaggy-furred beast snorted in protest, hot breath steaming the air.",
+  "minutes": 20
+ },
+ "sylas-color-story": {
+  "title": "The Recruit",
+  "description": "The sun was at its peak, just high enough to illuminate the exiles’ camp hidden deep in the canyon. From the shade of his lean-to, Sylas of Dregbourne waited patiently for his scout to return. At last, he saw her rounding the stone spire at the mouth of the crevasse, leading a wide-eyed young stranger into the camp.",
+  "minutes": 5
+ },
+ "turmoil": {
+  "title": "Turmoil",
+  "description": "“Why send us all the way out here?” said the soldier leaning against the wall of the gatehouse, arms folded across his chest. “There’s blood on the streets of the Great City, and we’re sent to the border?”",
+  "minutes": 18
+ },
+ "the-curators-gambit": {
+  "title": "The Curator's Gambit",
+  "description": "Look, I should be clear—I didn’t want anything to do with “the dread lord,” or whoever Januk was talking about. I was just trying to sell this stupid little vial to the guy who asked me to get it for him. Should have been easy.",
+  "minutes": 5
+ },
+ "an-explorers-journey": {
+  "title": "An Explorer's Journey",
+  "description": "A Handwritten Account of the Discovery of the Vault of Resplendent Holies",
+  "minutes": 5
+ },
+ "ezreal-color-story": {
+  "title": "The Elixir of Uloa",
+  "description": "After hours of trekking through the stiflingly humid jungle, the cool air of this underground crypt is sweet bliss. Sure, potential death awaits at every turn, but so does certain glory.",
+  "minutes": 4
+ },
+ "dream-thief": {
+  "title": "The Dream Thief",
+  "description": "The Ice Witch does not sleep in her citadel. She sleeps anywhere, and everywhere, and nowhere. Sometimes all at once.",
+  "minutes": 11
+ },
+ "nidalee-color-story": {
+  "title": "Human Blood",
+  "description": "A loud crack. The stench of grease, smoke, and powder.",
+  "minutes": 5
+ },
+ "renataglasc-color-story": {
+  "title": "Right On Time",
+  "description": "Renata Glasc’s heels click angrily against the marble floors on her way to the front door. It’s a long walk.",
+  "minutes": 5
+ },
+ "volibear-color-story": {
+  "title": "Stormbringer",
+  "description": "“Valhir!”",
+  "minutes": 5
+ },
+ "ryze-color-story": {
+  "title": "An Old Friend",
+  "description": "Ryze would have been cold if his body wasn’t simmering with nervous energy. With all that weighed on him that day, the harsh Freljordian elements scarcely seemed to have an effect. Neither was he daunted by the distant howl of a hungry ice troll. He had come to do a job. Not one he relished, but one that had to be done, and one he could no longer avoid.",
+  "minutes": 5
+ },
+ "braum-color-story": {
+  "title": "Tomb of the Troll Boy",
+  "description": "''Would you like to hear a bedtime story?''",
+  "minutes": 3
+ },
+ "nasus-color-story": {
+  "title": "Ouroboros",
+  "description": "Nasus walked at night, unwilling to face the sun. The boy followed in his wake.",
+  "minutes": 4
+ },
+ "kassadin-color-story": {
+  "title": "Whom Does the Desert Know?",
+  "description": "Shurima is dying. I do not think she will rise again.",
+  "minutes": 5
+ },
+ "aatrox-color-story": {
+  "title": "The Cage",
+  "description": "Darkness.",
+  "minutes": 3
+ },
+ "ekko-color-story": {
+  "title": "Lullaby",
+  "description": "It had been a weeklong sort of day.",
+  "minutes": 6
+ },
+ "irelia-color-story": {
+  "title": "Stains on a Name",
+  "description": "“I believed in you, Blade Dancer!” the man choked, his lips frothing red. “You showed us the path…”",
+  "minutes": 5
+ },
+ "seraphine-color-story": {
+  "title": "Standing Room Only",
+  "description": "Zaun and Piltover sing to one another. The refrains are full of old wounds, and injustice, and pain. I think it's just me that can hear it, but we all feel it, a hum at the back of everyday life, pushing both Zaunites and Piltovans into strident discord.",
+  "minutes": 6
+ },
+ "galio-color-story": {
+  "title": "A Hero Wakes",
+  "description": "A taste of magic is all it takes to wake the Colossus and send him smashing. And he just got one.",
+  "minutes": 6
+ },
+ "varus-color-story": {
+  "title": "Dark Kin",
+  "description": "Varus followed a river running through the desert. Its water was gritty, but drinkable. The new body he had wrought to bear his bow was beautiful, fast and strong, but it came with the weaknesses of flesh. It hungered. It thirsted.",
+  "minutes": 3
+ },
+ "illaoi-color-story": {
+  "title": "The Burden",
+  "description": "“Truth Bearer, this is why we must retreat to Buhru. We cannot save the paylangi,” the Hierophant said. The heavy-set woman grinned, obviously pleased by the prospect of leaving Bilgewater.",
+  "minutes": 8
+ },
+ "jinx-color-story": {
+  "title": "The Wedding Crasher",
+  "description": "Jinx hated petticoats.",
+  "minutes": 6
+ }
+}

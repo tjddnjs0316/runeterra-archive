@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { TIMELINE, loadEventDetails } from '../lol/timeline.js';
 import { centeredUrl, iconUrl, loadStories, splashUrl } from '../lol/api.js';
 import { regionColor } from '../lol/regionColor.js';
+import { t } from '../lol/i18n.js';
 import { go } from '../lol/route.js';
 import { StoryCard } from './Regions.jsx';
 
@@ -83,7 +84,7 @@ export default function EventPage({event, champions, factions, onOpenChampion, o
                     ))}
                 </div>
                 <div className="hero-shade"/>
-                <a className="btn back-btn" href="#/timeline"><ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true"/>연대기</a>
+                <a className="btn back-btn" href="#/timeline"><ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true"/>{t('연대기', 'Timeline')}</a>
                 <div className="hero-text">
                     <p className="hero-title">{event.era}</p>
                     <h2>{event.title}</h2>
@@ -102,7 +103,7 @@ export default function EventPage({event, champions, factions, onOpenChampion, o
                     {detail?.text.map((p, i) => <p key={i}>{p}</p>)}
                     {sources.length > 0 && (
                         <p className="credit">
-                            라이엇 공식 챔피언 이야기를 바탕으로 요약했습니다. 근거가 된 이야기:{' '}
+                            {t('라이엇 공식 챔피언 이야기를 바탕으로 요약했습니다. 근거가 된 이야기:', 'Summarized from official Riot champion biographies. Sources:')}{' '}
                             {sources.map((c, i) => (
                                 <span key={c.id}>{i > 0 && ', '}<a className="link" href={`#/champions/${c.id}`}>{c.name}</a></span>
                             ))}
@@ -111,7 +112,7 @@ export default function EventPage({event, champions, factions, onOpenChampion, o
                 </div>
 
                 <aside className="cast">
-                    <h3>인물</h3>
+                    <h3>{t('인물', 'Characters')}</h3>
                     {cast.map(c => (
                         <button key={c.id} onClick={() => onOpenChampion(c)}>
                             <img src={iconUrl(c)} alt=""/>
@@ -126,23 +127,23 @@ export default function EventPage({event, champions, factions, onOpenChampion, o
 
             {(causes.length > 0 || results.length > 0) && (
                 <section className="event-links">
-                    <LinkedEvents title="이 사건의 배경" events={causes}/>
-                    <LinkedEvents title="뒤이어 벌어진 일" events={results}/>
+                    <LinkedEvents title={t('이 사건의 배경', 'What led here')} events={causes}/>
+                    <LinkedEvents title={t('뒤이어 벌어진 일', 'What followed')} events={results}/>
                 </section>
             )}
 
             {related.length > 0 && (
                 <section className="event-stories">
-                    <h3>함께 읽을 단편 소설</h3>
+                    <h3>{t('함께 읽을 단편 소설', 'Related short stories')}</h3>
                     <div className="story-grid">
                         {related.map(s => <StoryCard key={s.slug} story={s} champions={champions} onOpen={onOpenStory}/>)}
                     </div>
                 </section>
             )}
 
-            <nav className="event-pager" aria-label="시대순으로 넘기기">
-                {prev ? <a href={`#/timeline/${prev.id}`}><ArrowLeft size={18} strokeWidth={1.5} aria-hidden="true"/><span><span className="muted small">이전 사건</span><strong>{prev.title}</strong></span></a> : <span/>}
-                {next && <a className="next" href={`#/timeline/${next.id}`}><span><span className="muted small">다음 사건</span><strong>{next.title}</strong></span><ArrowRight size={18} strokeWidth={1.5} aria-hidden="true"/></a>}
+            <nav className="event-pager" aria-label={t('시대순으로 넘기기', 'Browse in order')}>
+                {prev ? <a href={`#/timeline/${prev.id}`}><ArrowLeft size={18} strokeWidth={1.5} aria-hidden="true"/><span><span className="muted small">{t('이전 사건', 'Previous event')}</span><strong>{prev.title}</strong></span></a> : <span/>}
+                {next && <a className="next" href={`#/timeline/${next.id}`}><span><span className="muted small">{t('다음 사건', 'Next event')}</span><strong>{next.title}</strong></span><ArrowRight size={18} strokeWidth={1.5} aria-hidden="true"/></a>}
             </nav>
         </article>
     );

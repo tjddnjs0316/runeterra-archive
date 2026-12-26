@@ -1,0 +1,873 @@
+{
+ "blessed-isles-birth": {
+  "title": "Maokai brings the Blessed Isles to life",
+  "summary": "The nature spirit Maokai was born together with a chain of rocky islands that rose from the sea. He grew forests from a life-giving spring deep underground, and those forests drew in spirits, animals and, at last, humans.",
+  "roles": {
+   "Maokai": "Raised saplings on spring water and covered the isles in forest"
+  }
+ },
+ "star-forger-crown": {
+  "title": "A crown for the Star Forger",
+  "summary": "Aurelion Sol, the dragon who shaped the stars, came down to Targon at the invitation of the Aspects, only to be given a cursed crown that stole his power. The Aspects had that power channeled through a Sun Disc, and from the disc came the immortal god-warriors.",
+  "roles": {
+   "AurelionSol": "Was tricked by a crown that stole his power and knowledge of the sun",
+   "Zoe": "Found him ages later and promised to protect him"
+  }
+ },
+ "celestials-descend": {
+  "title": "Two wanderers from the heavens",
+  "summary": "The celestial beings Soraka and Bard came down to Runeterra for different reasons. Soraka cared for wounded mortals, while Bard began returning misplaced things to where they belonged.",
+  "roles": {
+   "Soraka": "Took on flesh and descended to heal mortals",
+   "Bard": "Followed a dissonance down to the lands of Ionia"
+  }
+ },
+ "demigods": {
+  "title": "The demi-gods of the Freljord",
+  "summary": "The frozen land of the Freljord was home to demi-gods such as Anivia, Ornn and Volibear. The tribes worshipped them, and the demi-gods' differing views on mortals remain a root of the Freljord's conflicts to this day.",
+  "roles": {
+   "Anivia": "Led the first settlers to sheltered valleys and watched over them",
+   "Ornn": "Forged legendary tools in his smithy beneath the mountain",
+   "Volibear": "Carved out the fjords and led the tribes in war"
+  }
+ },
+ "hearth-home-night": {
+  "title": "The night Hearth-Home was lost",
+  "summary": "The brothers Ornn, demi-god of the forge, and Volibear, demi-god of the storm, finally turned their backs on each other. On the night they fought at the mountain's peak, the Hearthblood who lived by Ornn's example vanished along with their home.",
+  "roles": {
+   "Ornn": "Fought his brother, lost his followers and went into seclusion",
+   "Volibear": "Was refused weapons and broke with his older brother"
+  }
+ },
+ "watchers": {
+  "title": "The Watchers and the Ice Witch",
+  "summary": "Lissandra gained power by striking a deal with the Watchers of the Void, but in the end she imprisoned them in ice. After the war she hid the truth and rewrote history, and to this day she secretly makes sure the Watchers do not wake.",
+  "roles": {
+   "Lissandra": "Bargained with the Watchers, then sealed them in ice",
+   "Anivia": "Was said to have sacrificed herself to trap monsters in ice",
+   "Volibear": "Stood against the Three Sisters and blinded one of them"
+  }
+ },
+ "yeti-fall": {
+  "title": "The fall of the yetis and the frozen yordle",
+  "summary": "Before the ice came, the northern lands were home to a noble yeti civilization and a young yordle named Gnar. When a monster climbed out of the abyss and an ice age struck, the yetis were stripped of their magic and Gnar was trapped in ice.",
+  "roles": {
+   "Gnar": "Charged at a monster and fell asleep in the ice",
+   "Nunu": "Guarded the last magic of the yetis, in the person of Willump",
+   "Lissandra": "Was remembered by the yetis as 'the blind one'"
+  }
+ },
+ "god-willow": {
+  "title": "The fall of the God-Willow",
+  "summary": "Ivern, a warrior who had sailed east in search of the power to defeat the Three Sisters, cut down the God-Willow in a sacred grove of Ionia. The tree's life force changed him into a wholly different being, and a seed it dropped became the Dreaming Tree that would one day give birth to Lillia.",
+  "roles": {
+   "Ivern": "Cut down the God-Willow and became a tree himself",
+   "Lillia": "Was born to the tree that grew from the God-Willow's seed"
+  }
+ },
+ "velkoz-dream-thief": {
+  "title": "Vel'Koz, thief of wise men's dreams",
+  "summary": "The Watchers who reached into the material realm corrupted its matter to create the first Voidborn. Vel'Koz, thought to be the oldest among them, was feared in ancient Shurima as a devil who stole the dreams of the wise.",
+  "roles": {
+   "Velkoz": "Gathered the world's knowledge and passed it to the Watchers"
+  }
+ },
+ "drowned-city": {
+  "title": "The gigalodons and the lost undersea city",
+  "summary": "A city beneath the sea, where civilization had flowered earlier than on land, was destroyed within hours by a shoal of giant sharks called gigalodons. The yordle Fizz, left all alone, slept for thousands of years before following human ships to Bilgewater.",
+  "roles": {
+   "Fizz": "Lost his city, fell asleep and later surfaced in Bilgewater"
+  }
+ },
+ "ascension": {
+  "title": "The Shuriman empire and the Ascended",
+  "summary": "The desert empire of Shurima used the ritual of the Sun Disc to create the godlike Ascended and ruled the continent through them. The brothers Nasus and Renekton also Ascended through this ritual and defended the empire.",
+  "roles": {
+   "Nasus": "Faced the ritual while gravely ill and Ascended",
+   "Renekton": "Carried his brother up and Ascended with him",
+   "Azir": "Was the later emperor who coveted this power for himself",
+   "Zaahen": "Led those found worthy to the dais",
+   "Aatrox": "Fought at the forefront as an Ascended with wings of dawn light"
+  }
+ },
+ "jannarem": {
+  "title": "Jan'ahrem, the forbidden wind guardian",
+  "summary": "The sailors of Oshra Va'Zaun, the port that would one day become Zaun, worshipped a wind spirit they called 'Jan'ahrem.' A Shuriman emperor banned her worship and smashed her statues, but the people hid their faith in bluebird amulets.",
+  "roles": {
+   "Janna": "Protected sailors even after her worship was banned"
+  }
+ },
+ "amumu-legend": {
+  "title": "The legend of Amumu, the lonely mummy",
+  "summary": "Ancient Shurima has a tale about a little mummy whose touch brings death to everyone it reaches. Three versions disagree about who he was, but they share the same ending: he is left alone.",
+  "roles": {
+   "Amumu": "Was cursed to be left alone forever"
+  }
+ },
+ "icathia": {
+  "title": "Icathia and the first Void invasion",
+  "summary": "Icathia, which had served the empire yet was never treated as an equal, rebelled against Shurima, believing that the power of the Void it had found by chance would bring victory. Once released, the Void devoured both sides alike, and even the Ascended who halted it never returned to what they had been.",
+  "roles": {
+   "Jax": "Fought as a Kohari and left carrying the last light",
+   "Zilean": "Removed his tower from time to save its people",
+   "Aatrox": "Sealed the largest rifts with his fellow god-warriors",
+   "Varus": "Defended his temple instead of his home and Ascended",
+   "Malphite": "Was the last shard of the Monolith that fought the Void",
+   "Nasus": "Studied alone to learn why the Ascended had changed",
+   "Renekton": "Defended the empire in the rebellion and the war that followed"
+  }
+ },
+ "fall-of-shurima": {
+  "title": "The fall of Shurima",
+  "summary": "On the day Emperor Azir underwent the Ascension ritual, Xerath, a mage who had been born a slave, betrayed and killed him and brought down the empire. Renekton chose to be sealed in a tomb with Xerath, and Nasus was left alone after leaving his brother there.",
+  "roles": {
+   "Azir": "Was betrayed moments after declaring the slaves free",
+   "Xerath": "Stole the power of Ascension and brought down the empire",
+   "Renekton": "Dragged Xerath into the Tomb of the Emperors",
+   "Nasus": "Sealed the tomb as his brother asked"
+  }
+ },
+ "darkin": {
+  "title": "The fall of the darkin",
+  "summary": "The Ascended, their minds broken by the war against the Void, turned on one another once Shurima was gone and drenched the world in war, and people called them the darkin. In the end they were sealed inside their weapons, and to this day they seek bodies through which to return.",
+  "roles": {
+   "Aatrox": "Led the fallen Ascended and was trapped in his sword",
+   "Varus": "Assassinated enemy commanders and was trapped in his bow",
+   "Kayn": "Later took up Rhaast, the darkin scythe",
+   "Naafiri": "Was trapped in a dagger and reborn as a pack of hounds",
+   "Zaahen": "Hunted his fallen kin until he was bound to his weapon",
+   "Vladimir": "Learned darkin blood magic and killed his master"
+  }
+ },
+ "vladimir-darkin-court": {
+  "title": "The prince given to the darkin",
+  "summary": "When the darkin war spread to Valoran, a young prince far from the throne was handed to the fallen god-warriors as a hostage. The prince learned his master's blood magic, struck that master down and even gained the means to put off death.",
+  "roles": {
+   "Vladimir": "Was the hostage prince who learned blood magic and slew his master"
+  }
+ },
+ "zaahen-rhaast": {
+  "title": "Zaahen, the darkin who hunted his brothers",
+  "summary": "Zaahen was once a god-warrior who led mortals to the dais of Ascension. When his kin fell and became darkin, he hunted his former brothers, and on a flattened mountaintop he fought Rhaast for days and nights.",
+  "roles": {
+   "Zaahen": "Dueled Rhaast to stop his fallen kin"
+  }
+ },
+ "kinkou-twilight": {
+  "title": "The Kinkou and the Temple of Twilight",
+  "summary": "The yordle Kennen met people striving to keep two realms in balance and became one of the three leaders of the Kinkou Order. Yunara, the Fist of Shadow of that era, fought through the war against the Fallen Ones and was then charged with guarding the Temple of Twilight in the spirit realm.",
+  "roles": {
+   "Kennen": "Became the first Heart of the Tempest of the Kinkou",
+   "Yunara": "Guarded the Temple of Twilight alone after the war"
+  }
+ },
+ "mordekaiser": {
+  "title": "The Iron Revenant and the origins of Noxus",
+  "summary": "Mordekaiser, the Iron Revenant who had returned from death, raised the Immortal Bastion and ruled through terror. His confidant LeBlanc and the Noxii tribes turned on him and brought him down, and in the fortress he left behind the tribes founded Noxus.",
+  "roles": {
+   "Mordekaiser": "Returned from death and built an empire of terror",
+   "Leblanc": "Betrayed him and cut him off from the Immortal Bastion",
+   "Vladimir": "Formed a secret alliance with the pale sorceress",
+   "Veigar": "Was held in the fortress and forced to give up his magic"
+  }
+ },
+ "veigar-captive": {
+  "title": "The yordle locked in the Immortal Bastion",
+  "summary": "Veigar, a yordle who taught the magic of the stars, was captured by Mordekaiser, locked in his fortress and turned into a tool for spreading terror. When the tyrant fell and he was free, he no longer remembered who he had been.",
+  "roles": {
+   "Veigar": "Was captured and forced to work dark magic",
+   "Mordekaiser": "Imprisoned Veigar and made use of his magic"
+  }
+ },
+ "ruination": {
+  "title": "The Ruination and the birth of the Shadow Isles",
+  "summary": "King Viego, who had lost his queen, sought out the Waters of Life in the Blessed Isles to bring her back. The Ruination that struck there turned the isles into the Shadow Isles, a land of death, and made wraiths of Kalista and Hecarim.",
+  "roles": {
+   "Viego": "Caused the Ruination while trying to revive his queen",
+   "Kalista": "Defied the king's order and was betrayed and killed",
+   "Hecarim": "Stabbed Kalista and ordered the city looted",
+   "Thresh": "Led the king to the Waters of Life",
+   "Maokai": "Drank in the spring water and escaped undeath",
+   "Yorick": "Was the lone monk who survived, thanks to his holy water"
+  }
+ },
+ "rune-wars": {
+  "title": "The Rune Wars",
+  "summary": "A clash between two nations that used World Runes as weapons spread into a war across all of Runeterra and brought civilizations down. Ryze stopped his Rune-corrupted master with his own hands, and he still hunts for the remaining World Runes to hide them.",
+  "roles": {
+   "Ryze": "Stopped his corrupted master and took on the burden of the Runes",
+   "Kayle": "Was born during the war to the Aspect of Justice",
+   "Morgana": "Left Mount Targon with her father to escape the war",
+   "Nocturne": "Came into being amid the battles of shadow mages",
+   "Evelynn": "Fed on the world's pain and awoke as a demon",
+   "Zyra": "Was born centuries later from gardens lost in an explosion",
+   "Skarner": "Saw the devastation and urged that Ixtal be hidden"
+  }
+ },
+ "ixtal-vanishes": {
+  "title": "Ixtal vanishes from the world",
+  "summary": "Skarner, the brackern who had long protected Ixtal, saw the devastation of the Rune Wars and persuaded the ruling Yun Tal to close the nation's doors. Afterward Skarner, too, withdrew beneath Ixaocan and became a living myth.",
+  "roles": {
+   "Skarner": "Persuaded the Yun Tal to hide Ixtal away"
+  }
+ },
+ "demacia-founding": {
+  "title": "The founding of Demacia",
+  "summary": "People fleeing the magic of the Rune Wars raised walls of petricite, a stone that resists magic, and founded Demacia. Their fear of magic hardened into law, which would one day lead to a rebellion of mages.",
+  "roles": {
+   "Galio": "Was carved from petricite and became the kingdom's symbol",
+   "Poppy": "Followed Orlon to the new settlement and inherited his hammer"
+  }
+ },
+ "winged-sisters": {
+  "title": "The winged sisters part ways",
+  "summary": "Kayle and Morgana, twins born on Mount Targon during the Rune Wars, became the guardians of newly founded Demacia. But their views of justice split apart, and the sisters clashed above the city in a battle that cost them their father.",
+  "roles": {
+   "Kayle": "Led the judicators and tried to cleanse the city with fire",
+   "Morgana": "Sheltered the guilty and stood against her sister's judgment"
+  }
+ },
+ "galio-awakens": {
+  "title": "The colossus of the Greenfangs",
+  "summary": "In the Greenfang Mountains, as warmages battered a Demacian army for thirteen days, the statue Galio moved on his own. He defeated the mages and turned to stone again, and the events of that day became a legend no one believed.",
+  "roles": {
+   "Galio": "Woke through absorbed magic and saved the Demacian army"
+  }
+ },
+ "piltover-zaun": {
+  "title": "Piltover and Zaun, cities above and below",
+  "summary": "The people of Zaun, an ancient port, undermined the ground beneath their city while cutting a canal between two seas, and the wind spirit Janna protected it as it sank. Afterward, prosperous Piltover and smog-choked Zaun lay side by side, one above and one below.",
+  "roles": {
+   "Heimerdinger": "Became an inventor who would later represent Piltover",
+   "Janna": "Held back the sea as the city sank"
+  }
+ },
+ "battle-of-drugne": {
+  "title": "The First Battle of Drugne",
+  "summary": "As a Noxian army lay trapped in the badlands with barbarians in pursuit, a ragged yordle cavalier named Kled appeared before it. He charged the enemy alone, the starving soldiers followed, and the crumbling line held.",
+  "roles": {
+   "Kled": "Charged alone and rallied a Noxian army in retreat"
+  }
+ },
+ "elise-spider-god": {
+  "title": "Elise's pact with the spider god",
+  "summary": "The Noxian noble Elise went to the Shadow Isles to find an ancient warlord's skull and win the favor of the Black Rose. Instead of the skull she met the spider god Vilemaw, and she returned as a being who could come and go from the Isles unharmed.",
+  "roles": {
+   "Elise": "Was bitten by the spider god and became its undying disciple"
+  }
+ },
+ "brand-rune": {
+  "title": "Brand, the apprentice who seized a Rune",
+  "summary": "Ryze saved Kegan Rodhe, a young Freljordian freezing to death, and took him on as an apprentice. But Kegan ignored his master's warnings and seized the power of a World Rune, and where his soul burned away, Brand was born.",
+  "roles": {
+   "Ryze": "Took Kegan as his apprentice, then lost him to a Rune",
+   "Brand": "Ignored the warnings and seized a World Rune's power"
+  }
+ },
+ "battle-of-hvardis": {
+  "title": "Hvardis and the general who held the crown",
+  "summary": "About a century ago, the Noxian general Sion marched out beyond the walls of Hvardis in pursuit of a withdrawing Demacian army. He fought until he stood alone, took the life of King Jarvan I, and died himself.",
+  "roles": {
+   "Sion": "Killed King Jarvan I and fell alongside him"
+  }
+ },
+ "golden-demon": {
+  "title": "The hunt for the Golden Demon",
+  "summary": "After four years of pursuit, Great Master Kusho, his son Shen, and his pupil Zed captured the Golden Demon who had terrorized southern Ionia. The killer turned out to be Khada Jhin, a stagehand in a traveling theater, and the decision to let him live left a crack in Zed's heart.",
+  "roles": {
+   "Jhin": "Killed again and again as the so-called Golden Demon",
+   "Shen": "Helped his father capture Jhin",
+   "Zed": "Came to resent the decision to spare Jhin"
+  }
+ },
+ "fall-of-basilich": {
+  "title": "The two orphans of Basilich",
+  "summary": "On the day the port city of Basilich fell to Noxus, the orphaned street brothers Darius and Draven caught the eye of the commander Cyrus. They wore the same uniform, but before long their paths split in entirely different directions.",
+  "roles": {
+   "Darius": "Rose from an orphan guarding his brother to the Hand of Noxus",
+   "Draven": "Tried to kill the occupying commander and became a soldier"
+  }
+ },
+ "sion-returns": {
+  "title": "Sion's tomb reopened",
+  "summary": "Half a century after Sion died at Hvardis, the Black Rose brought him back to life and presented him to Emperor Darkwill. No one could control him, so he was buried again, but Swain would later open the tomb once more.",
+  "roles": {
+   "Sion": "Rose through forbidden magic and slaughtered friend and foe",
+   "Swain": "Took power, then unleashed Sion on a rebel city"
+  }
+ },
+ "camille-hextech-heart": {
+  "title": "Camille's hextech heart",
+  "summary": "Raised as an intelligencer in Piltover's Clan Ferros, Camille turned down her lover's proposal and had her heart replaced with a hextech device. Only after many long years did it come to light that her choice had sprung from her younger brother's deception.",
+  "roles": {
+   "Camille": "Gave up love and traded her heart for a machine"
+  }
+ },
+ "battle-of-kalstead": {
+  "title": "The gladiator who knelt at Kalstead",
+  "summary": "Xin Zhao, a star of the Noxian arenas, was handed over to the imperial army and fought the Demacians at the fortress of Kalstead. When King Jarvan III spared him as he stood ready to die, Xin Zhao chose to serve that king.",
+  "roles": {
+   "XinZhao": "Went from Noxian gladiator to the Demacian king's bodyguard"
+  }
+ },
+ "rammus-noxus": {
+  "title": "Rammus turns back the Noxians",
+  "summary": "When Noxus invaded northern Shurima, scattered tribes joined forces beneath the Temple of the Ascended. As defeat loomed, the mysterious Rammus rolled right into the middle of the battlefield.",
+  "roles": {
+   "Rammus": "Brought down the temple's stone blocks and turned the battle"
+  }
+ },
+ "sister-tribes-break": {
+  "title": "Ashe, Sejuani, and the broken bond",
+  "summary": "Ashe of the Avarosans and Sejuani of the Winter's Claw were the closest of friends who spent every summer together. When a quarrel between their elders broke the alliance between the two tribes, the girls grew into very different leaders.",
+  "roles": {
+   "Ashe": "Lost her friend, then her mother and her tribe",
+   "Sejuani": "Drifted from her only friend and took over her tribe"
+  }
+ },
+ "ionia-invasion": {
+  "title": "The Noxian invasion of Ionia",
+  "summary": "Noxus invaded Ionia, the land of magic. Irelia severed Swain's arm at the Placidium and became a symbol of resistance, Riven's unit fell victim to a weapon made by Singed, and Yasuo was falsely accused of killing Elder Souma.",
+  "roles": {
+   "Irelia": "Severed Swain's arm and led the resistance",
+   "Swain": "Lost the battle at the Placidium, along with his left arm",
+   "Karma": "Broke a taboo and destroyed a Noxian warship",
+   "Riven": "Survived alone when her own side used a chemical weapon",
+   "Singed": "Made alchemical fire for Noxus",
+   "Yasuo": "Left his post, lost his master, and was falsely accused",
+   "Zed": "Left the Kinkou to fight the invaders",
+   "Shen": "Stayed neutral and focused on spiritual balance",
+   "Varus": "Was reborn from a sealed well during the fighting",
+   "Sona": "Escaped to Demacia just before the blockade"
+  }
+ },
+ "sona-exile": {
+  "title": "The etwahl crosses the sea",
+  "summary": "As the Noxian army drew near, the monks of Galrin put the orphans in their care aboard one of the last ships out. Sona, who could not speak, arrived in Demacia, a land that distrusted magic, with a mysterious instrument in her arms.",
+  "roles": {
+   "Sona": "Fled the war and crossed to Demacia with her music"
+  }
+ },
+ "hirana-siege": {
+  "title": "The dragon of Hirana Monastery",
+  "summary": "When Noxian forces besieged Hirana Monastery, Lee Sin, on his way home, and Udyr, a spirit walker from the Freljord, threw themselves into the fight. Lee Sin called on the dragon spirit and saved the monks, but lost the sight in both eyes.",
+  "roles": {
+   "LeeSin": "Called on the dragon spirit and lost his sight",
+   "Udyr": "Helped defend the monastery with the power of the spirits"
+  }
+ },
+ "wuju-fall": {
+  "title": "The end of Wuju and its two heirs",
+  "summary": "When Yi, a swordsman of the hidden village of Wuju, joined the war, the Noxians wiped out the village in a single night with a chemical weapon. The one who got him back on his feet, alone in the ruins, was Kong, a vastaya who kept coming at him without tiring and would later be known as Wukong.",
+  "roles": {
+   "MasterYi": "Joined the war and was left the last heir of Wuju",
+   "MonkeyKing": "Became Yi's disciple and carried on the art of Wuju"
+  }
+ },
+ "kinkou-fall": {
+  "title": "The fall of the Kinkou temple",
+  "summary": "Zed, who had turned his back on the Kinkou for staying out of the war, attacked their temple to claim a forbidden black box, and his master Kusho lost his life. Zed founded the Order of Shadow on the spot, while Shen withdrew to the mountains with the survivors and rebuilt the Kinkou Order.",
+  "roles": {
+   "Zed": "Seized his master's temple and founded the Order of Shadow",
+   "Shen": "Became the Eye of Twilight and rebuilt the order",
+   "Akali": "Lost her father and fled to the mountains",
+   "Kennen": "Held the shaken order together and guided it",
+   "Kayn": "Was taken in by Zed as a Noxian child soldier"
+  }
+ },
+ "syndra-wakes": {
+  "title": "Syndra wakes on Fae'lor",
+  "summary": "Syndra, who had devastated the island of Fae'lor long ago and fallen asleep beneath the earth, awoke around the time of the war with Noxus. She cast off those who wanted to kill her and those who wanted to use her alike, then raised a giant tower and prepared to leave.",
+  "roles": {
+   "Syndra": "Woke from her prison and raised a fortress into the sky"
+  }
+ },
+ "leaving-darkwill": {
+  "title": "Those who left Darkwill's Noxus",
+  "summary": "As Boram Darkwill's reign neared its end, the capital of Noxus was, for many, a place to escape. The minotaur Alistar, held in the arena, broke his chains and fled, while a couple of mages who had turned their backs on noble society had a daughter, Annie, on the frontier.",
+  "roles": {
+   "Alistar": "Escaped the arena and stirred up resistance",
+   "Annie": "Was born on the frontier to parents who had left the capital"
+  }
+ },
+ "swain-coup": {
+  "title": "Swain's coup",
+  "summary": "Defeated in Ionia and cast out, Swain realized that Emperor Darkwill had been a puppet of the Black Rose, and he overthrew him in a single night. When Darius returned from campaign and accepted the new order, the Trifarix began, with three people ruling together.",
+  "roles": {
+   "Swain": "Killed Darkwill and seized power in a single night",
+   "Darius": "Returned from campaign and accepted Swain's new order",
+   "Leblanc": "Lost her puppet Darkwill and met an unexpected nemesis",
+   "Katarina": "Was the eldest daughter of Du Couteau, who backed the coup",
+   "Talon": "Set out to find General Du Couteau after he vanished",
+   "Cassiopeia": "Heard the news and went in search of Ascended power",
+   "Draven": "Was enlisted by Swain and aided the coup",
+   "Briar": "Was sent to stop the coup, ran amok, and was captured",
+   "Vladimir": "Returned to public life as an opponent of the Trifarix",
+   "Urgot": "Was removed by a sham mission that sent him to Zaun"
+  }
+ },
+ "briar-escape": {
+  "title": "Briar unlocks her own pillory",
+  "summary": "Briar, a living weapon sent after Swain and then locked up, spent years in a cell and learned how to think. She worked out how to open and close her pillory and won her freedom, but she did not throw the pillory away.",
+  "roles": {
+   "Briar": "Figured out how her pillory worked and slipped out of prison"
+  }
+ },
+ "urgot-dreadge": {
+  "title": "Urgot and the breaking of the Dredge",
+  "summary": "The Noxian headsman Urgot walked into a trap and was imprisoned in the Dredge, a prison mine in Zaun. He found a new creed in pain, seized the prison, and finally set fire to a chemtech vein and split the Dredge open.",
+  "roles": {
+   "Urgot": "Took over the Dredge and started a riot",
+   "Swain": "Marked Urgot for removal as he took power"
+  }
+ },
+ "black-rose-school": {
+  "title": "The fall of the Black Rose academy",
+  "summary": "Rell, a girl who could bend metal, was raised in a secret Black Rose school to become the ultimate weapon. On her sixteenth birthday she learned that everyone she had beaten was locked away as a puppet drained of magic, so she tore the school apart, wore it as armor, and escaped.",
+  "roles": {
+   "Rell": "Brought down the school and freed her classmates"
+  }
+ },
+ "rokrund-explosion": {
+  "title": "The explosion at the Rokrund fortress",
+  "summary": "Samira, a refugee from a desert city, joined a special Noxian warband and was sent to put down an uprising at Rokrund. The rebel fortress exploded and the unit was broken up, but in that moment Samira knew she had conquered her fear.",
+  "roles": {
+   "Samira": "Saved her captain from the blast despite a wounded eye"
+  }
+ },
+ "ionia-after": {
+  "title": "Ionia after the war",
+  "summary": "Once the invaders withdrew, Ionia split between those who wanted to answer with force and those who wanted to preserve the balance. Zed's Order of Shadow and Shen's Kinkou reached an uneasy accord, while Akali left the Kinkou to walk her own path.",
+  "roles": {
+   "Zed": "Led the Order of Shadow into an accord with the Kinkou",
+   "Shen": "Tried to keep the balance with a rebuilt Kinkou",
+   "Kennen": "Guarded the Kinkou's harmony at Shen's side",
+   "Akali": "Denounced the Kinkou and fought her enemies alone",
+   "Irelia": "Was looked to as a leader but felt uneasy in the role",
+   "Karma": "Guided those drawn to violence toward another path",
+   "Yone": "Returned from death to hunt the azakana",
+   "Yasuo": "Left home burdened by guilt for killing his brother",
+   "Riven": "Repented for the death of Elder Souma",
+   "Taliyah": "Learned to control her magic from Yasuo",
+   "Sett": "Seized the fighting pit and ruled the underworld"
+  }
+ },
+ "vastaya-rebellion": {
+  "title": "The rebellion to free the vastaya",
+  "summary": "As humans broke their treaties and choked off the magic of nature, the Lhotlan tribe lost even the last of its lands. Xayah, now a rebel, met Rakan, a wandering performer from her own tribe, and together they fight to win back the vastaya's lands and magic.",
+  "roles": {
+   "Xayah": "Joined the rebellion for her lands as the Violet Raven",
+   "Rakan": "Fought beside Xayah as a battle-dancer"
+  }
+ },
+ "koyehn-fire": {
+  "title": "The burning of the Temple of Koyehn",
+  "summary": "Khada Jhin came to the Temple of Koyehn as an artist and recognized the power its heir, Hwei, had been hiding, and the day after he said farewell the temple collapsed in flames. Hwei, the only survivor, found a trap shaped like a lotus in the ruins and left the island in search of answers.",
+  "roles": {
+   "Hwei": "Survived alone and set out on Jhin's trail",
+   "Jhin": "Stayed as a guest, then destroyed the temple"
+  }
+ },
+ "ahri-vesani": {
+  "title": "Ahri finds a forgotten tribe",
+  "summary": "After her own power took the life of the one she loved, Ahri left Ionia to search for her roots. On the shores of the Shadow Isles she learned that her ancestors were the Vesani, a vastayan tribe lost in the Ruination.",
+  "roles": {
+   "Ahri": "Found the traces of her ancestors, the Vesani"
+  }
+ },
+ "gragas-peace": {
+  "title": "The brawl that made peace",
+  "summary": "Ashe was struggling through tense alliance talks with the warriors of two tribes when a drunken Gragas came staggering in. A huge brawl broke out, and the ale they shared afterward reconciled two tribes on the brink of war.",
+  "roles": {
+   "Gragas": "Started a brawl, then reconciled two tribes with his ale",
+   "Ashe": "Ended the fighting with an offer of a friendly drink"
+  }
+ },
+ "trundle-ice-witch": {
+  "title": "An exiled troll wins a king's club",
+  "summary": "Trundle, a troll cast out for saying it was foolish to raid the same land twice, met the Ice Witch at the bottom of an abyss. She gave him Boneshiver, a club of ice, and told him to become king of the trolls and join forces with her tribe.",
+  "roles": {
+   "Trundle": "Won Boneshiver and set out to become the troll king",
+   "Lissandra": "Gave him the weapon and promised an alliance"
+  }
+ },
+ "nunu-willump": {
+  "title": "Nunu meets the last yeti",
+  "summary": "Separated from his mother, a boy named Nunu set out to prove himself by seeking the lair of a monster from which no hunter had ever returned. What he found there was the last yeti, who needed a friend, and the boy gave him the name Willump.",
+  "roles": {
+   "Nunu": "Befriended the yeti everyone called a monster",
+   "Lissandra": "Pressed for the yeti's song and told of the monster"
+  }
+ },
+ "udyr-return": {
+  "title": "Udyr returns to the Winter's Claw",
+  "summary": "Udyr, a spirit walker who had learned self-mastery in Ionia, came home to the Freljord. He believed the spirit of the land was dying, and he sided with Sejuani against the Avarosans, who sought to unite the tribes.",
+  "roles": {
+   "Udyr": "Called on the spirit walkers to join the fight",
+   "Sejuani": "Accepted her mother's old friend as an adviser"
+  }
+ },
+ "olaf-oath": {
+  "title": "A death-seeker swears an oath to Sejuani",
+  "summary": "Told by the omens that he would die peacefully of old age, Olaf, a warrior of Lokfar, went looking for a glorious death and took on the Winter's Claw alone. Sejuani fought him to a standstill and offered him the death he wanted if he would help in her conquest.",
+  "roles": {
+   "Olaf": "Challenged the Winter's Claw in search of a glorious death",
+   "Sejuani": "Held Olaf off and drew him into her great campaign"
+  }
+ },
+ "three-queens": {
+  "title": "The three powers of the Freljord",
+  "summary": "Ashe wants to unite the Freljord, Sejuani wants to conquer it by force, and Lissandra uses them both to protect the secret of the Watchers. The struggle among these three powers drives the Freljord today.",
+  "roles": {
+   "Ashe": "Built a coalition of tribes and dreamed of reunification",
+   "Sejuani": "Grew the Winter's Claw by conquest to break the coalition",
+   "Lissandra": "Hid her secret and stoked the rivalry of two leaders",
+   "Tryndamere": "Became Ashe's bloodsworn and champion",
+   "Braum": "Saw every tribe as family and supported Ashe",
+   "Udyr": "Opposed unification and aided Sejuani"
+  }
+ },
+ "aurora-lost-god": {
+  "title": "Aurora and the demigod who lost his name",
+  "summary": "Aurora, a vastaya who can see the spirit realm, met a spirit in the form of a twisted elk and set out to find a way to send him home. On Udyr's advice she found Ornn, who revealed that the spirit was a forgotten demigod and his own sibling.",
+  "roles": {
+   "Aurora": "Set out to learn who the wayward spirit was",
+   "Udyr": "Advised her to seek answers from the demigods",
+   "Ornn": "Revealed that the elk was his forgotten sibling"
+  }
+ },
+ "laurent-duel": {
+  "title": "The last duel of House Laurent",
+  "summary": "When Fiora refused an arranged marriage, two noble families were drawn into a duel to the death. Her father stepped in to fight for her but was caught trying to cheat, and Fiora crossed swords with him herself before the king.",
+  "roles": {
+   "Fiora": "Punished her father in a duel and became head of her house"
+  }
+ },
+ "taric-crownstone": {
+  "title": "Taric receives the Crown of Stone",
+  "summary": "Taric, a warrior of Demacia, was away from his post when his unit was wiped out, and he faced execution for it. His comrade Garen sentenced him to climb Mount Targon instead, and at the summit Taric was reborn as the Aspect of the Protector.",
+  "roles": {
+   "Taric": "Climbed to atone and became the Aspect of the Protector",
+   "Garen": "Sentenced him to climb Mount Targon instead of death"
+  }
+ },
+ "renwall-dragon": {
+  "title": "The elder dragon descends on Wrenwall",
+  "summary": "The half-dragon Shyvana rescued Prince Jarvan IV after he fell near the Noxian frontier and brought him to the castle at Wrenwall. When the elder dragon Yvva attacked the castle in pursuit of her daughter, the prince's garrison and Shyvana fought her together.",
+  "roles": {
+   "Shyvana": "Saved the prince and slew her mother, Yvva",
+   "JarvanIV": "Led the Wrenwall garrison despite his wounds",
+   "Quinn": "Faced Yvva alone, then fought alongside Shyvana"
+  }
+ },
+ "vayne-hunt": {
+  "title": "Vayne shoots her mentor",
+  "summary": "Shauna Vayne, who lost her parents to a horned demon, learned to hunt the dark from Frey, a monster hunter of the Freljord. On the night they chased rumors of her enemy, Frey revealed the wolf's curse she had placed on herself, and Vayne shot the mentor she loved like a mother.",
+  "roles": {
+   "Vayne": "Shot the mentor who hid a curse while hunting a demon"
+  }
+ },
+ "brookhollow-exorcist": {
+  "title": "The exorcist of Brookhollow",
+  "summary": "The exorcist Locke stepped in when Evelynn, wearing the likeness of a farmer's dead wife, lured the man out of an inn. Trapped in his seal, the demon spoke of a huntress on her trail, and in the face she showed him Locke recognized Vayne.",
+  "roles": {
+   "Locke": "Saved the farmer and struck a bargain with Evelynn",
+   "Evelynn": "Posed as a dead wife to prey on a farmer",
+   "Vayne": "Hunted Evelynn and drove her into Brookhollow"
+  }
+ },
+ "mage-uprising": {
+  "title": "The mage rebellion in Demacia",
+  "summary": "In Demacia, where mages were imprisoned, Sylas absorbed Lux's magic to escape the scaffold and gathered exiled mages around him. When King Jarvan III was assassinated as well, the kingdom was swept into a witch hunt.",
+  "roles": {
+   "Sylas": "Escaped with Lux's magic and rallied the mages",
+   "Lux": "Helped Sylas, who then used her magic to break free",
+   "Garen": "Suspected his sister's magic but looked away",
+   "JarvanIV": "Lost his father, King Jarvan III, to an assassin",
+   "Sona": "Lived through the witch hunts and played for justice"
+  }
+ },
+ "fiddlesticks-wakes": {
+  "title": "A scarecrow wakes in the Demacian hinterlands",
+  "summary": "As unrest from the mage rebellion spread through the Demacian hinterlands, the primeval demon Fiddlesticks awoke. Within days remote regions stood empty, and an old story told to frighten children proved to be true.",
+  "roles": {
+   "Fiddlesticks": "Awoke in the hinterlands, drawn by growing fear"
+  }
+ },
+ "orianna-clockwork": {
+  "title": "Orianna becomes the lady of clockwork",
+  "summary": "Orianna, the daughter of a Piltover artificer, went down to Zaun to help after a poison gas disaster and lost her lungs. Her father saved her by replacing her body with machinery piece by piece, and she gave him the last thing she had left, her heart.",
+  "roles": {
+   "Orianna": "Fell ill helping Zaun and became a machine"
+  }
+ },
+ "renata-glasc-rise": {
+  "title": "Renata Glasc buys up Zaun",
+  "summary": "Renata lost her parents and an arm in a fire paid for by Piltover's elite, then built Glasc Industries from the research that survived. When toxic fumes covered Zaun, she handed out breathers for free and won the city's loyalty as well.",
+  "roles": {
+   "Renata": "Founded Glasc Industries and became a chem-baron"
+  }
+ },
+ "mundo-asylum": {
+  "title": "The new doctor of Osweld Asylum",
+  "summary": "An enforcer who had fallen out of favor with a chem-baron was locked in Osweld Asylum and subjected to experimental treatments. Stripped of his memory, he came to believe he was a doctor, and after emptying the asylum he took to the streets.",
+  "roles": {
+   "DrMundo": "Was experimented on until he believed he was a doctor"
+  }
+ },
+ "zac-found-family": {
+  "title": "Zac of the Returning Pool",
+  "summary": "Two alchymists stole away Zac, a creature a chem-baron meant to use as a weapon, and raised him like a son. After the baron's men killed his parents, Zac carried on their work of helping the people of Zaun.",
+  "roles": {
+   "Zac": "Lost his adoptive parents and carried on their good work"
+  }
+ },
+ "blitzcrank-awakening": {
+  "title": "The golem that thought for itself",
+  "summary": "When Viktor placed a hextech crystal in a discarded cleanup golem, the golem began to learn and make judgments. The machine called Blitzcrank left their creator's hands and chose for themselves the path of protecting the people of Zaun.",
+  "roles": {
+   "Blitzcrank": "Gained self-awareness and began to patrol Zaun",
+   "Viktor": "Put a hextech crystal in an abandoned golem"
+  }
+ },
+ "zeri-spark": {
+  "title": "Zeri stands up to the chem-barons",
+  "summary": "When reckless mining by the chem-barons brought down part of Zaun's Entresol, Zeri, who was born with electricity in her, rescued her trapped neighbors. She took on the barons alone and lost, then rose again with a rifle her neighbors had helped to make.",
+  "roles": {
+   "Zeri": "Stood with her neighbors against the chem-barons"
+  }
+ },
+ "ziggs-prison-break": {
+  "title": "Ziggs rescues the yordle professors",
+  "summary": "Ziggs, a yordle thrown out for blowing a hole in the Academy wall during a demonstration, was about to go home when Zaunite agents kidnapped the professors. With his bombs he broke through a prison wall that an army could not breach and rescued them all.",
+  "roles": {
+   "Ziggs": "Rescued the professors with his hexplosives"
+  }
+ },
+ "ezreal-gauntlet": {
+  "title": "Ezreal and the gauntlet of Ne'Zuk",
+  "summary": "When his explorer parents failed to return from Shurima, Ezreal set out alone to follow their trail. In the tomb of Ne'Zuk, which they had never managed to find, he claimed an ancient gauntlet.",
+  "roles": {
+   "Ezreal": "Claimed Ne'Zuk's gauntlet while searching for his parents"
+  }
+ },
+ "seraphine-concert": {
+  "title": "A song between two cities",
+  "summary": "Seraphine, who could hear the sound of people's souls, was tormented by the fear and hatred Piltover and Zaun held for each other. She performed on the Entresol, midway between the two cities, and brought people from both sides together in one place.",
+  "roles": {
+   "Seraphine": "Gathered the people of two cities before one stage"
+  }
+ },
+ "jinx-vault-heist": {
+  "title": "Jinx's raid on the Ecliptic Vaults",
+  "summary": "Jinx, who had been running rings around Piltover, announced in a mural that she would rob the Ecliptic Vaults, said to be the most secure of all. While Vi and Caitlyn waited outside, Jinx was already hiding within.",
+  "roles": {
+   "Jinx": "Reduced the vaults to ashes on the promised day",
+   "Vi": "Set a trap and was still outplayed by Jinx",
+   "Caitlyn": "Kept watch outside the vaults with Vi"
+  }
+ },
+ "arcane": {
+  "title": "Hextech and the clash of two cities",
+  "summary": "While the hextech of Jayce and Viktor transformed Piltover, the conflict with Zaun spilled over into violence, and even Ambessa of Noxus stepped in. This is the period covered by the animated series Arcane, though the account here follows the champions' own stories.",
+  "roles": {
+   "Jinx": "Shook Piltover as a troublemaker from Zaun",
+   "Vi": "Went from gang leader to the sheriff's partner",
+   "Jayce": "Pioneered hextech alongside Viktor",
+   "Viktor": "Rose as a mechanical herald after a mortal wound",
+   "Caitlyn": "Teamed up with Vi, who came from Zaun",
+   "Ekko": "Turned back time with shards of crystal",
+   "Heimerdinger": "Brought Viktor to the Academy",
+   "Singed": "Created Warwick through his experiments",
+   "Warwick": "Became a beast through Singed's experiments",
+   "Mel": "Stood against her mother to protect the city",
+   "Ambessa": "Came to Piltover in pursuit of hextech"
+  }
+ },
+ "malzahar-prophet": {
+  "title": "The prophet who heard the Void",
+  "summary": "Malzahar, a seer who could read everyone's future but his own, came face to face with the abyss in the ruins of Icathia. As he began to spread the will of the Void, the wall between two worlds cracked, and beasts like Kog'Maw came through.",
+  "roles": {
+   "Malzahar": "Saw the abyss in Icathia and became the Void's shepherd",
+   "KogMaw": "Crossed over at the call and devoured everything"
+  }
+ },
+ "kaisa-village": {
+  "title": "The villages the earth swallowed",
+  "summary": "Around the time rumors spread that offerings should be made to the powers below, small villages in southern Shurima vanished into the splitting earth. The disaster drove Kai'Sa, a girl who survived, and Kassadin, a guide who lost his family, onto the path of fighting the Void.",
+  "roles": {
+   "Kaisa": "Fell into the Void and survived alone",
+   "Kassadin": "Lost his wife and daughter and swore revenge",
+   "Malzahar": "Stirred the Void with prophecies urging sacrifice"
+  }
+ },
+ "shurima-rises": {
+  "title": "The rebirth of Shurima",
+  "summary": "While exploring ancient ruins, the Noxian noble Cassiopeia broke a seal and was cursed, and Xerath and Renekton were set free. Azir was reborn as an Ascended through the blood of his descendant Sivir, and he raised the Sun Disc once more.",
+  "roles": {
+   "Azir": "Woke through his descendant's blood and Ascended",
+   "Sivir": "Woke the emperor with the blood from her stab wound",
+   "Xerath": "Broke free and set out to build a new empire",
+   "Renekton": "Broke free and roamed in search of revenge on his brother",
+   "Nasus": "Sensed the broken seal and rose to act again",
+   "Cassiopeia": "Stabbed Sivir and was cursed opening the tomb"
+  }
+ },
+ "taliyah-vekaura": {
+  "title": "The Stoneweaver's return and the crisis at Vekaura",
+  "summary": "Taliyah, a stoneweaver training under Yasuo in Ionia, returned to Shurima to protect her family when she heard that Azir had risen. When Xerath, hunting for Azir's descendant, threatened Sivir in Vekaura, Taliyah and Nasus saved her life.",
+  "roles": {
+   "Taliyah": "Returned to protect her tribe and helped Sivir",
+   "Yasuo": "Taught Taliyah the ways of elemental magic",
+   "Sivir": "Barely survived Xerath's pursuit",
+   "Nasus": "Saved Sivir together with Taliyah",
+   "Xerath": "Hunted the heir to Azir's bloodline"
+  }
+ },
+ "ksante-baccai": {
+  "title": "The hunter of Nazumah and the cobra-lion",
+  "summary": "When the risen Azir and Xerath went to war over Shurima, one of the monsters they commanded strayed near the free republic of Nazumah. The hunter K'Sante brought the beast down, but only after the pain of parting from Tope, the man he loved.",
+  "roles": {
+   "KSante": "Let go of his pride and slew the cobra-lion",
+   "Azir": "Waged war with Xerath over Shurima",
+   "Xerath": "Was named as the one who made the beast"
+  }
+ },
+ "void-today": {
+  "title": "The Void stirs again",
+  "summary": "Beneath the deserts of Shurima, the creatures of the Void are waking once more. Kai'Sa, who survived the Void, and Kassadin, who lost his family, are trying to stop it, while Malzahar seeks to call it in.",
+  "roles": {
+   "Kaisa": "Protected humanity clad in a shell of the Void",
+   "Kassadin": "Reached Icathia with the Nether Blade in hand",
+   "Malzahar": "Gathered followers and hastened the world's end",
+   "Belveth": "Sought to build a new world from devoured cities",
+   "Khazix": "Evolved by devouring powerful opponents",
+   "RekSai": "Ambushed travelers from beneath the desert",
+   "Chogath": "Lurked in Icathia, growing as it fed",
+   "KogMaw": "Swallowed everything on his way to Malzahar",
+   "Velkoz": "Sent the world's knowledge to the Watchers",
+   "Rengar": "Hunted Kha'Zix, who had taken one of his eyes"
+  }
+ },
+ "sun-and-moon": {
+  "title": "Mount Targon, where sun and moon collided",
+  "summary": "Diana and Leona, friends raised together among the Solari, were chosen by the Aspects of the Moon and the Sun at the summit of Mount Targon, and their paths split. Among the Lunari, who lived in hiding, the twins Aphelios and Alune gained the power to protect their people in the midst of a Solari attack.",
+  "roles": {
+   "Diana": "Was chosen by the Moon Aspect and defied the Solari",
+   "Leona": "Became the Aspect of the Sun and led the Solari",
+   "Aphelios": "Protected the Lunari with his sister Alune's power"
+  }
+ },
+ "pantheon-aatrox": {
+  "title": "War falls and a mortal rises",
+  "summary": "Pantheon, the Aspect of War, had taken over the body of the Rakkor warrior Atreus, but he was defeated by the Darkin Aatrox, and even his stars vanished from the sky. Atreus, thought dead, rose again, brought Aatrox down through human will alone, and took up the name of Pantheon.",
+  "roles": {
+   "Pantheon": "Lost the Aspect but rose again by human will",
+   "Aatrox": "Cut down the Aspect but lost his sword arm to Atreus"
+  }
+ },
+ "tidecaller": {
+  "title": "Nami comes ashore for the moonstone",
+  "summary": "Every hundred years, the Marai of the seas west of Mount Targon traded an abyssal pearl for a moonstone to hold back the darkness. This time no one came with the moonstone, and Nami the Tidecaller became the first of her people to leave the sea and head for land.",
+  "roles": {
+   "Nami": "Recovered the pearl and came ashore for the moonstone"
+  }
+ },
+ "kiilash-hunt": {
+  "title": "On the hunting grounds of the Kiilash",
+  "summary": "The Kiilash, a vastayan tribe that worships the hunt, left deep scars both inside the jungle and beyond it. Nidalee, who lost her mother, drove them off and became a guardian of the wild, while Rengar, an outcast from the tribe, began an endless hunt for the Void predator Kha'Zix.",
+  "roles": {
+   "Nidalee": "Drove off the Kiilash and led the pakaa",
+   "Neeko": "Lost her home and lived among Nidalee's pack",
+   "Rengar": "Defeated his father and vowed to hunt Kha'Zix",
+   "Khazix": "Took Rengar's eye and became his nemesis"
+  }
+ },
+ "ishaocan-generation": {
+  "title": "A new generation in hidden Ixaocan",
+  "summary": "Ixaocan, the long-hidden capital of Ixtal, is astir because of its new elementalists. Qiyana wants to subdue the outside world by force, while Milio, a boy from an exiled family, knocks on the door of the Yun Tal with healing flames.",
+  "roles": {
+   "Qiyana": "Raided a mine and brought on a clash with outlanders",
+   "Milio": "Took on the Vidalion with his healing flames",
+   "Skarner": "Heard talk of opening up and kept watch underground"
+  }
+ },
+ "illaoi-bilgewater": {
+  "title": "The Truth Bearer who went to Bilgewater",
+  "summary": "Illaoi, priestess of the Great Kraken, moved to Bilgewater, the pirate city her order looked down on. Because she protected its people at every Harrowing, faith in Nagakabouros took root in the city.",
+  "roles": {
+   "Illaoi": "Broke with custom to protect a pirate city through faith"
+  }
+ },
+ "abyss-hunters": {
+  "title": "Two sailors the deep sent back",
+  "summary": "Nautilus was a diver dragged into the depths because his captain paid no tithe to the sea, and Pyke was a harpooner abandoned by his captain and swallowed by a jaull-fish. Lost to the sea at different times, both came back changed and became terrors that hunt the greed of Bilgewater.",
+  "roles": {
+   "Nautilus": "Wrecked greedy ships that forgot the tithe",
+   "Pyke": "Hunted down and killed the crew who abandoned him"
+  }
+ },
+ "nilah-serpent": {
+  "title": "Nilah, the hero who lost her name",
+  "summary": "A bookish girl from Kathkan went looking for an order out of myth and was erased from the world's memory. Ten years later she returned under the name Nilah, traveling and slaying legendary monsters, and in Bilgewater she caused an uproar by facing rampaging sea serpents.",
+  "roles": {
+   "Nilah": "Appeared in Bilgewater and slew sea serpents"
+  }
+ },
+ "burning-tides": {
+  "title": "Burning tides in Bilgewater",
+  "summary": "At the end of a long quest for revenge, Miss Fortune, who had lost her parents, blew up Gangplank's ship and toppled the ruler of Bilgewater. Twisted Fate and Graves, once partners and now at odds, were also swept up in the chaos.",
+  "roles": {
+   "MissFortune": "Burned the ship of Gangplank, her parents' killer",
+   "Gangplank": "Lost his ship, an arm and his rule, but survived",
+   "TwistedFate": "Joined forces with his old partner and fled the city",
+   "Graves": "Set aside his grudge and worked with Twisted Fate"
+  }
+ },
+ "karthus-requiem": {
+  "title": "Karthus seeks death in the Shadow Isles",
+  "summary": "Karthus, who collected corpses in the slums of Noxus, set out for the Shadow Isles because he wanted to know what lay beyond death. He willingly embraced the Black Mist and became a specter who brings death to the living.",
+  "roles": {
+   "Karthus": "Went to the isles willingly and became undead"
+  }
+ },
+ "ruined-king": {
+  "title": "The Ruined King and the Sentinels of Light",
+  "summary": "Viego awoke after a thousand years and set out to find his queen, spreading the Black Mist as he went. Senna, back from the lantern, Lucian, the doll Gwen and Akshan of Shurima each stood against the Mist for reasons of their own.",
+  "roles": {
+   "Viego": "Awoke after a thousand years to seek Isolde",
+   "Senna": "Returned from the lantern to stop the king",
+   "Lucian": "Shattered the lantern and got Senna back",
+   "Akshan": "Took up the Absolver to bring back his mentor",
+   "Gwen": "Came to life as a doll and pursued the Black Mist",
+   "Thresh": "Held Senna's soul captive in his lantern",
+   "Kalista": "Roamed as a specter of vengeance after the Ruination",
+   "Vex": "Sided with Viego, then left in disappointment"
+  }
+ },
+ "smolder-return": {
+  "title": "Smolder, hatchling of Camavor's dragons",
+  "summary": "A hatchling of the imperial dragons, who had once sworn an oath with the royal house of Camavor, was stolen by Noxian beastmasters. Swept away by the sea and raised on an island, the young dragon Smolder was reunited with his mother thanks to his first great burst of flame.",
+  "roles": {
+   "Smolder": "Was stolen by Noxians and later reunited with his mother"
+  }
+ },
+ "bandle-guards": {
+  "title": "The yordles who guard Bandle City",
+  "summary": "After seeing a bandlewood burn and its portal collapse, Tristana took up a cannon and became a guardian of the yordles. As her Gunners and Teemo's Scouts grew in number, carefree Bandle City gained more and more yordles ready to defend themselves and help the world.",
+  "roles": {
+   "Tristana": "Formed the Bandle Gunners to guard woods and pathways",
+   "Rumble": "Was asked to build weapons modeled on Boomer",
+   "Teemo": "Grew the Bandle Scouts into a large force",
+   "Corki": "Cheered the Scouts' spirit as an old squadron leader"
+  }
+ },
+ "lost-doors": {
+  "title": "Travelers in search of lost doors",
+  "summary": "Lulu followed the faerie Pix to the Glade and back and forgot the way to return, while Yuumi the cat is looking for her master, Norra, who disappeared beyond a portal. Though each set out on her own, their journeys show how fickle the doors between Bandle City and the material realm can be.",
+  "roles": {
+   "Lulu": "Wandered in search of the way back to the Glade",
+   "Yuumi": "Searched for the missing Norra with the Book of Thresholds"
+  }
+ }
+}

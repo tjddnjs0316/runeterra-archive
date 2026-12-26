@@ -5,10 +5,15 @@
                  (공식 문서가 있는 API 는 아니라서, 실패해도 도감은 보이게 만든다.)
 */
 
+import { lang, t } from './i18n.js';
+
 const DDRAGON = 'https://ddragon.leagueoflegends.com';
 const CDN = `${DDRAGON}/cdn`;
-const UNIVERSE = 'https://universe-meeps.leagueoflegends.com/v1/ko_kr';
-export const LANG = 'ko_KR';
+const MEEPS = 'https://universe-meeps.leagueoflegends.com/v1';
+const UNIVERSE = `${MEEPS}/${t('ko_kr', 'en_us')}`;
+const LANG = t('ko_KR', 'en_US');
+const OTHER_LANG = t('en_US', 'ko_KR');   // 이름 검색용으로 다른 언어 이름도 받는다
+export const universeLink = (path, l = lang) => `https://universe.leagueoflegends.com/${l === 'en' ? 'en_US' : 'ko_KR'}/${path}/`;
 
 // 버전: 시작할 때 versions.json 에서 최신 버전을 받아 바꾼다. 요청이 실패하면 이 값을 그대로 쓴다.
 // 배포한 뒤에도 패치마다 코드를 고치지 않아도 된다.
@@ -35,14 +40,17 @@ export function sizedImage(url, width) {
     return `${url}${url.includes('?') ? '&' : '?'}w=${width}&q=80&auto=format`;
 }
 
-// 챔피언 선택 대사 (한국어 음성)
+// 챔피언 선택 대사 (보고 있는 언어의 음성. default 가 영어다)
 // Data Dragon 에는 소리가 없어서, 게임 파일을 공개하는 CommunityDragon 의 파일을 쓴다.
 // 파일 이름은 영문 id 가 아니라 숫자 key 이다. (가렌 = 86) key 는 champion.json 에 들어 있다.
 export const voiceUrl = c =>
-    `https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/ko_kr/v1/champion-choose-vo/${c.key}.ogg`;
+    `https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/${t('ko_kr', 'default')}/v1/champion-choose-vo/${c.key}.ogg`;
 
 // tags(역할)는 ko_KR 로 요청해도 영어로 오므로 직접 바꿔준다.
-export const TAG_KO = {
+export const TAG_NAMES = lang === 'en' ? {
+    Fighter: 'Fighter', Tank: 'Tank', Mage: 'Mage',
+    Assassin: 'Assassin', Marksman: 'Marksman', Support: 'Support',
+} : {
     Fighter: '전사', Tank: '탱커', Mage: '마법사',
     Assassin: '암살자', Marksman: '원거리 딜러', Support: '서포터',
 };
@@ -57,24 +65,29 @@ export function toSlug(id) {
 // 어느 지역에도 속하지 않은 챔피언은 'unaffiliated' 로 온다. 지역 목록에는 없으므로 직접 만든다. (설명은 직접 쓴 글)
 const UNAFFILIATED = {
     slug: 'unaffiliated',
-    name: '무소속',
-    description: '특정 지역에 속하지 않고 룬테라 곳곳을 떠도는 챔피언들이다. 별을 만드는 용, 시간을 다루는 마법사, 세계를 떠도는 방랑자처럼 한 나라의 이야기로 묶을 수 없는 존재들이 여기에 속한다.',
+    name: t('무소속', 'Unaffiliated'),
+    description: t(
+        '특정 지역에 속하지 않고 룬테라 곳곳을 떠도는 챔피언들이다. 별을 만드는 용, 시간을 다루는 마법사, 세계를 떠도는 방랑자처럼 한 나라의 이야기로 묶을 수 없는 존재들이 여기에 속한다.',
+        'Champions who belong to no single region and roam all of Runeterra. A dragon who forges stars, a mage who bends time, wanderers who cross the world: their stories cannot be tied to one land.',
+    ),
     image: null,
 };
 
 // HTML 태그를 지우고 글자만 남긴다. &nbsp; 같은 HTML 기호도 원래 글자로 바꾼다.
-const ENTITIES = {nbsp: ' ', amp: '&', quot: '"', lt: '<', gt: '>', '#39': "'"};
+const ENTITIES = {nbsp: ' ', amp: '&', quot: '"', apos: "'", lt: '<', gt: '>'};
 export function stripTags(text = '') {
     return text
         .replace(/<br\s*\/?>/gi, ' ')
         .replace(/<[^>]+>/g, '')
-        .replace(/&(nbsp|amp|quot|lt|gt|#39);/g, (_, name) => ENTITIES[name])
+        .replace(/&(nbsp|amp|quot|apos|lt|gt);/g, (_, name) => ENTITIES[name])
+        // 번호로 적힌 기호: &#10003; → ✓, &#x2019; → ’ (x 가 붙으면 16진수)
+        .replace(/&#(x?)([\da-f]+);/gi, (_, hex, num) => String.fromCodePoint(parseInt(num, hex ? 16 : 10)))
         .trim();
 }
 
-// "<p>문단1</p><p>문단2</p>" → ['문단1', '문단2']
+// "<p>문단1</p><p>문단2</p>" → ['문단1', '문단2']  (<br><br> 로 띄운 곳도 문단으로 나눈다)
 export function toParagraphs(html = '') {
-    return html.split(/<\/p>/i).map(stripTags).filter(p => p !== '');
+    return html.split(/<\/p>|(?:<br\s*\/?>\s*){2,}/i).map(stripTags).filter(p => p !== '');
 }
 
 // 배열을 무작위로 섞은 새 배열 (피셔-예이츠 셔플)
@@ -87,25 +100,25 @@ export function shuffle(arr) {
     return copy;
 }
 
-// 이름 검색: 한글 이름 '오공', 영어 이름 'wukong', 영문 id 'monkeyking' 모두 찾는다.
+// 이름 검색: 한글 이름 '오공', 영어 이름 'wukong', 영문 id 'monkeyking' 모두 찾는다. (어느 언어로 보고 있어도)
 export function matchName(c, keyword) {
     const k = keyword.trim().toLowerCase();
     return c.name.toLowerCase().includes(k)
-        || c.enName.toLowerCase().includes(k)
+        || c.otherName.toLowerCase().includes(k)
         || c.id.toLowerCase().includes(k);
 }
 
 /*
-    전체 목록 요청: 한글 목록, 영어 목록, 유니버스 목록을 Promise.all 로 동시에 요청한다.
+    전체 목록 요청: 보고 있는 언어 목록, 다른 언어 목록, 유니버스 목록을 Promise.all 로 동시에 요청한다.
     돌려주는 값
-      champions : 한글 가나다순 배열. 각 챔피언에 enName(영어 이름), slug(유니버스 이름), faction(지역 slug) 이 붙는다.
+      champions : 이름순 배열. 각 챔피언에 otherName(다른 언어 이름. 한국어로 볼 때는 영어 이름), slug(유니버스 이름), faction(지역 slug) 이 붙는다.
       factions  : { demacia: { slug, name, description, image }, ... }  (유니버스 실패 시 null)
 */
 export async function loadChampionList() {
     await loadVersion();
-    const [koJson, enJson, uniJson] = await Promise.all([
+    const [mainJson, otherJson, uniJson] = await Promise.all([
         fetch(`${CDN}/${version}/data/${LANG}/champion.json`).then(res => res.json()),
-        fetch(`${CDN}/${version}/data/en_US/champion.json`).then(res => res.json()),
+        fetch(`${CDN}/${version}/data/${OTHER_LANG}/champion.json`).then(res => res.json()),
         fetch(`${UNIVERSE}/search/index.json`).then(res => res.json()).catch(() => null),
     ]);
 
@@ -125,16 +138,16 @@ export async function loadChampionList() {
         });
     }
 
-    const champions = Object.values(koJson.data).map(c => {
+    const champions = Object.values(mainJson.data).map(c => {
         const slug = toSlug(c.id);
         return {
             ...c,
-            enName: enJson.data[c.id].name,
+            otherName: otherJson.data[c.id].name,
             slug,
             faction: uniJson ? (factionOf[slug] || 'unaffiliated') : null,
         };
     });
-    champions.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+    champions.sort((a, b) => a.name.localeCompare(b.name, lang));
     return {champions, factions};
 }
 
@@ -155,7 +168,7 @@ export async function loadFaction(slug) {
             youtube: youtubeId(m.uri),
         })),
         galleries: modules.filter(m => m.type === 'image-gallery' && m.assets?.length).map(m => ({
-            title: m['section-title'] || '풍경',
+            title: m['section-title'] || t('풍경', 'Scenery'),
             images: m.assets.map(a => ({src: a.uri, caption: a.title})),
         })),
         comics: modules.filter(m => m.type === 'link-out' && m.url).map(m => ({
@@ -176,7 +189,11 @@ export function youtubeId(url = '') {
 // 동적 import: 처음 필요할 때 따로 내려받는다. (첫 화면을 가볍게 하려고) 한 번 받으면 다시 받지 않는다.
 let storiesPromise = null;
 export function loadStories() {
-    storiesPromise ??= import('./stories.json').then(m => m.default);
+    storiesPromise ??= lang === 'en'
+        // 영어: 제목·소개·읽는 시간만 영어 파일로 덮어쓴다.
+        ? Promise.all([import('./stories.json'), import('./en/stories.json')])
+            .then(([ko, en]) => ko.default.map(s => ({...s, ...en.default[s.slug]})))
+        : import('./stories.json').then(m => m.default);
     return storiesPromise;
 }
 
@@ -184,9 +201,15 @@ export function loadStories() {
     단편 소설 본문
     story-sections(장) → story-subsections(단락 묶음) → content(HTML) 모양이다.
     <hr> 은 장면이 바뀌는 곳이라 '***' 문단으로 바꿔 둔다.
+    storyLang : 소설 창에서 사이트 언어와 따로 고를 수 있다. ('ko' / 'en')
+    라이엇 한국어판이 없는 소설은 storyTranslations.json 에 직접 옮긴 글을 쓴다. (translated: true)
 */
-export async function loadStory(slug) {
-    const json = await fetch(`${UNIVERSE}/story/${slug}/index.json`).then(res => res.json());
+export async function loadStory(slug, storyLang = lang) {
+    if (storyLang === 'ko') {
+        const own = (await import('./storyTranslations.json')).default[slug];
+        if (own?.paragraphs) return {title: own.title, translated: true, sections: [{title: null, paragraphs: own.paragraphs}]};
+    }
+    const json = await fetch(`${MEEPS}/${storyLang === 'en' ? 'en_us' : 'ko_kr'}/story/${slug}/index.json`).then(res => res.json());
     return {
         title: json.story.title,
         minutes: json['minutes-to-read'],

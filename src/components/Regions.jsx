@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Play } from 'lucide-react';
-import { iconUrl, loadFaction, loadStories, sizedImage } from '../lol/api.js';
+import { iconUrl, loadFaction, loadStories, sizedImage, universeLink } from '../lol/api.js';
+import { lang, plural, t } from '../lol/i18n.js';
 import { regionColor } from '../lol/regionColor.js';
 import { TIMELINE } from '../lol/timeline.js';
 import EventList from './EventList.jsx';
 
-// 지역 순서: 가나다순, '무소속'은 맨 뒤
+// 지역 순서: 이름순, '무소속'은 맨 뒤
 export function sortRegions(factions) {
     return Object.values(factions).sort((a, b) => {
         if (a.slug === 'unaffiliated') return 1;
         if (b.slug === 'unaffiliated') return -1;
-        return a.name.localeCompare(b.name, 'ko');
+        return a.name.localeCompare(b.name, lang);
     });
 }
 
@@ -29,11 +30,17 @@ export function StoryCard({story, champions, onOpen}) {
                     <span className="story-champs">
                         {featured.slice(0, 4).map(c => <img key={c.id} src={iconUrl(c)} alt={c.name} title={c.name}/>)}
                     </span>
-                    <span className="muted small">{story.minutes}분 · {story.date.slice(0, 4)}</span>
+                    <span className="muted small">{t(`${story.minutes}분`, `${story.minutes} min`)} · {story.date.slice(0, 4)}</span>
                 </div>
             </div>
         </button>
     );
+}
+
+// "챔피언 16명 · 이야기 20편" (소설 목록을 아직 못 받았으면 챔피언 수만)
+function countText(champs, stories) {
+    const first = t(`챔피언 ${champs}명`, plural(champs, 'champion'));
+    return stories === undefined ? first : `${first} · ${t(`이야기 ${stories}편`, plural(stories, 'story', 'stories'))}`;
 }
 
 // 지역 목록: 지역 그림 카드
@@ -51,8 +58,7 @@ function RegionList({factions, champions, stories, onSelect}) {
                         <h3>{f.name}</h3>
                         <p>{f.description}</p>
                         <span className="muted small">
-                            챔피언 {champions.filter(c => c.faction === f.slug).length}명
-                            {stories && ` · 이야기 ${stories.filter(s => s.regions.includes(f.slug)).length}편`}
+                            {countText(champions.filter(c => c.faction === f.slug).length, stories?.filter(s => s.regions.includes(f.slug)).length)}
                         </span>
                     </div>
                 </button>
@@ -90,20 +96,20 @@ function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpen
                 {/* 지역 대표 영상(webm)이 있으면 소리 없이 반복 재생한다. 영상이 안 되면 뒤의 배경 그림이 보인다. */}
                 {detail?.video && <video src={detail.video} autoPlay muted loop playsInline/>}
                 <div className="hero-shade"/>
-                <button className="btn back-btn" onClick={onBack}><ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true"/>모든 지역</button>
+                <button className="btn back-btn" onClick={onBack}><ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true"/>{t('모든 지역', 'All regions')}</button>
                 <div className="hero-text">
                     <h2>{faction.name}</h2>
-                    <p className="hero-title">챔피언 {members.length}명 · 이야기 {regionStories.length}편</p>
+                    <p className="hero-title">{countText(members.length, regionStories.length)}</p>
                 </div>
             </div>
 
             <section className="section">
-                <h3 className="section-title">지역 소개</h3>
+                <h3 className="section-title">{t('지역 소개', 'About the region')}</h3>
                 <div className="section-body">
                     <div className="lore">{overview.map((p, i) => <p key={i}>{p}</p>)}</div>
                     {faction.slug !== 'unaffiliated' && (
-                        <a className="link" href={`https://universe.leagueoflegends.com/ko_KR/region/${faction.slug}/`} target="_blank" rel="noreferrer">
-                            유니버스에서 {faction.name} 보기<ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true"/>
+                        <a className="link" href={universeLink(`region/${faction.slug}`)} target="_blank" rel="noreferrer">
+                            {t(`유니버스에서 ${faction.name} 보기`, `See ${faction.name} on Universe`)}<ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true"/>
                         </a>
                     )}
                 </div>
@@ -111,12 +117,12 @@ function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpen
 
             {events.length > 0 && (
                 <section className="section">
-                    <h3 className="section-title">연대기 <span className="n">{events.length}</span></h3>
+                    <h3 className="section-title">{t('연대기', 'Timeline')} <span className="n">{events.length}</span></h3>
                     <div className="section-body">
                         <EventList events={showEvents ? events : events.slice(0, 4)} champions={champions} onSelect={onOpenChampion}/>
                         {events.length > 4 && (
                             <button className="btn more-btn" onClick={() => setShowEvents(prev => !prev)}>
-                                {showEvents ? '접기' : `사건 ${events.length - 4}개 더 보기`}
+                                {showEvents ? t('접기', 'Show less') : t(`사건 ${events.length - 4}개 더 보기`, `Show ${plural(events.length - 4, 'more event', 'more events')}`)}
                             </button>
                         )}
                     </div>
@@ -125,7 +131,7 @@ function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpen
 
             {mainVideo && (
                 <section className="section">
-                    <h3 className="section-title">영상</h3>
+                    <h3 className="section-title">{t('영상', 'Video')}</h3>
                     <div className="section-body">
                         {/* youtube-nocookie: 재생 전에는 쿠키를 남기지 않는 유튜브 주소 */}
                         <div className="video-frame">
@@ -148,23 +154,23 @@ function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpen
             )}
 
             <section className="section">
-                <h3 className="section-title">이야기 <span className="n">{regionStories.length}</span></h3>
+                <h3 className="section-title">{t('이야기', 'Stories')} <span className="n">{regionStories.length}</span></h3>
                 <div className="section-body">
-                    {!stories && <p className="muted">이야기 목록을 불러오는 중</p>}
-                    {stories && regionStories.length === 0 && <p className="muted">아직 이 지역의 이야기가 없어요.</p>}
+                    {!stories && <p className="muted">{t('이야기 목록을 불러오는 중', 'Loading stories')}</p>}
+                    {stories && regionStories.length === 0 && <p className="muted">{t('아직 이 지역의 이야기가 없어요.', 'No stories from this region yet.')}</p>}
                     <div className="story-grid">
                         {shownStories.map(s => <StoryCard key={s.slug} story={s} champions={champions} onOpen={onOpenStory}/>)}
                     </div>
                     {regionStories.length > 6 && (
                         <button className="btn more-btn" onClick={() => setShowAll(prev => !prev)}>
-                            {showAll ? '접기' : `이야기 ${regionStories.length - 6}편 더 보기`}
+                            {showAll ? t('접기', 'Show less') : t(`이야기 ${regionStories.length - 6}편 더 보기`, `Show ${plural(regionStories.length - 6, 'more story', 'more stories')}`)}
                         </button>
                     )}
                 </div>
             </section>
 
             <section className="section">
-                <h3 className="section-title">챔피언 <span className="n">{members.length}</span></h3>
+                <h3 className="section-title">{t('챔피언', 'Champions')} <span className="n">{members.length}</span></h3>
                 <div className="section-body">
                     <div className="member-grid">
                         {members.map(c => (
@@ -195,7 +201,7 @@ function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpen
 
             {detail?.comics?.length > 0 && (
                 <section className="section">
-                    <h3 className="section-title">만화</h3>
+                    <h3 className="section-title">{t('만화', 'Comics')}</h3>
                     <div className="section-body">
                         {detail.comics.map(c => (
                             <a key={c.url} className="comic-link" href={c.url} target="_blank" rel="noreferrer">
@@ -207,7 +213,7 @@ function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpen
                 </section>
             )}
 
-            {detail?.failed && <p className="section muted">지역 상세 정보를 불러오지 못했어요.</p>}
+            {detail?.failed && <p className="section muted">{t('지역 상세 정보를 불러오지 못했어요.', 'Could not load the region details.')}</p>}
 
             {/* 풍경 사진 크게 보기: 아무 데나 누르면 닫힌다. */}
             {photo && (
@@ -233,15 +239,15 @@ export default function Regions({factions, champions, regionSlug, setRegionSlug,
         loadStories().then(setStories).catch(() => setStories([]));
     }, []);
 
-    if (!factions) return <div className="center-msg">지역 정보를 불러오지 못했어요.</div>;
+    if (!factions) return <div className="center-msg">{t('지역 정보를 불러오지 못했어요.', 'Could not load the regions.')}</div>;
 
     const faction = regionSlug ? factions[regionSlug] : null;
     if (!faction) {
         return (
             <div className="page">
                 <div className="page-intro">
-                    <h2>룬테라의 지역</h2>
-                    <p className="muted">지역을 고르면 소개, 영상, 그 지역 챔피언들의 단편 소설을 볼 수 있어요.</p>
+                    <h2>{t('룬테라의 지역', 'Regions of Runeterra')}</h2>
+                    <p className="muted">{t('지역을 고르면 소개, 영상, 그 지역 챔피언들의 단편 소설을 볼 수 있어요.', 'Pick a region for its history, videos and the short stories of its champions.')}</p>
                 </div>
                 <RegionList factions={factions} champions={champions} stories={stories} onSelect={setRegionSlug}/>
             </div>

@@ -7,21 +7,31 @@ import Regions from './components/Regions.jsx';
 import StoryReader from './components/StoryReader.jsx';
 import Timeline from './components/Timeline.jsx';
 import { loadChampionList } from './lol/api.js';
+import { lang, switchLang, t } from './lol/i18n.js';
 import { regionColor } from './lol/regionColor.js';
 import { TIMELINE } from './lol/timeline.js';
 import { go, useRoute } from './lol/route.js';
 
+const SITE_NAME = t('룬테라 아카이브', 'Runeterra Archive');
 const SOUND_STORE = 'lol-sound-on';
 
 // 라이엇 팬 콘텐츠 정책(Legal Jibber Jabber)에서 요구하는 안내문. 배포할 때 꼭 남겨 둔다.
 function Footer() {
     return (
         <footer className="lol-footer">
-            <p>
-                룬테라 아카이브는 Riot Games의 보증을 받지 않았으며, Riot Games 또는 Riot Games 자산의 제작·관리에 공식적으로 관여하는
-                사람들의 견해나 의견을 반영하지 않습니다. Riot Games 및 관련 자산은 Riot Games, Inc.의 상표 또는 등록 상표입니다.
-            </p>
-            <p>챔피언 음성은 CommunityDragon 이 공개한 게임 파일을 사용합니다.</p>
+            {lang === 'en' ? (
+                <p>
+                    Runeterra Archive isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially
+                    involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or
+                    registered trademarks of Riot Games, Inc.
+                </p>
+            ) : (
+                <p>
+                    룬테라 아카이브는 Riot Games의 보증을 받지 않았으며, Riot Games 또는 Riot Games 자산의 제작·관리에 공식적으로 관여하는
+                    사람들의 견해나 의견을 반영하지 않습니다. Riot Games 및 관련 자산은 Riot Games, Inc.의 상표 또는 등록 상표입니다.
+                </p>
+            )}
+            <p>{t('챔피언 음성은 CommunityDragon 이 공개한 게임 파일을 사용합니다.', 'Champion voice lines are game files published by CommunityDragon.')}</p>
         </footer>
     );
 }
@@ -84,12 +94,12 @@ export default function App() {
     // 브라우저 탭 제목
     const pageName = {
         champions: champion?.name,
-        relations: centerChampion ? `${centerChampion.name}의 관계` : '관계도',
-        regions: factions?.[regionSlug]?.name ?? '지역',
-        timeline: TIMELINE.find(e => e.id === route.id)?.title ?? '연대기',
+        relations: centerChampion ? t(`${centerChampion.name}의 관계`, `${centerChampion.name}: relations`) : t('관계도', 'Relations'),
+        regions: factions?.[regionSlug]?.name ?? t('지역', 'Regions'),
+        timeline: TIMELINE.find(e => e.id === route.id)?.title ?? t('연대기', 'Timeline'),
     }[page];
     useEffect(() => {
-        document.title = pageName ? `${pageName} | 룬테라 아카이브` : '룬테라 아카이브';
+        document.title = pageName ? `${pageName} | ${SITE_NAME}` : SITE_NAME;
     }, [pageName]);
 
     // 소리 설정이 바뀌면 저장해 둔다. (다음에 와도 그대로)
@@ -102,26 +112,26 @@ export default function App() {
     }, [soundOn]);
 
     if (loadError) {
-        return <div className="lol"><div className="center-msg">챔피언 목록을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.</div></div>;
+        return <div className="lol"><div className="center-msg">{t('챔피언 목록을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.', 'Could not load the champions. Check your connection and refresh.')}</div></div>;
     }
     if (champions.length === 0) {
-        return <div className="lol"><div className="center-msg"><div className="spinner"/>챔피언 목록 불러오는 중</div></div>;
+        return <div className="lol"><div className="center-msg"><div className="spinner"/>{t('챔피언 목록 불러오는 중', 'Loading champions')}</div></div>;
     }
 
     // 강조색: 챔피언 화면은 소속 지역의 색, 지역 페이지는 그 지역의 색
     const accent = regionColor(page === 'champions' ? champion.faction : page === 'relations' ? centerChampion?.faction : regionSlug);
 
     const tabs = [
-        ['champions', '챔피언', `#/champions/${champion.id}`],
-        ['relations', '관계도', '#/relations'],
-        ['regions', '지역', '#/regions'],
-        ['timeline', '연대기', '#/timeline'],
+        ['champions', t('챔피언', 'Champions'), `#/champions/${champion.id}`],
+        ['relations', t('관계도', 'Relations'), '#/relations'],
+        ['regions', t('지역', 'Regions'), '#/regions'],
+        ['timeline', t('연대기', 'Timeline'), '#/timeline'],
     ];
 
     return (
         <div className={`lol page-${page}`} style={{'--accent': accent}}>
             <header className="lol-header">
-                <a className="lol-logo" href="#/">룬테라 아카이브</a>
+                <a className="lol-logo" href="#/">{SITE_NAME}</a>
                 <nav className="tabs">
                     {tabs.map(([value, label, href]) => (
                         <a key={value} className={page === value ? 'tab active' : 'tab'} href={href} aria-current={page === value ? 'page' : undefined}>
@@ -133,12 +143,14 @@ export default function App() {
                     className="sound-toggle"
                     onClick={() => setSoundOn(prev => !prev)}
                     aria-pressed={soundOn}
-                    aria-label="챔피언 대사 자동 재생"
-                    title="챔피언 대사 자동 재생"
+                    aria-label={t('챔피언 대사 자동 재생', 'Play champion voice lines automatically')}
+                    title={t('챔피언 대사 자동 재생', 'Play champion voice lines automatically')}
                 >
                     {soundOn ? <Volume2 size={18} strokeWidth={1.5}/> : <VolumeX size={18} strokeWidth={1.5}/>}
-                    <span>{soundOn ? '소리 켜짐' : '소리 꺼짐'}</span>
+                    <span>{soundOn ? t('소리 켜짐', 'Sound on') : t('소리 꺼짐', 'Sound off')}</span>
                 </button>
+                {/* 지금 언어가 아니라 바꿀 언어를, 그 언어로 적는다. 그래야 못 읽는 언어로 들어와도 찾을 수 있다. */}
+                <button className="lang-toggle" lang={t('en', 'ko')} onClick={() => switchLang(t('en', 'ko'))}>{t('English', '한국어')}</button>
             </header>
 
             {page === 'home' && <Home champions={champions} factions={factions} championHref={tabs[0][2]}/>}

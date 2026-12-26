@@ -1,4 +1,5 @@
-import EVENTS from './events.json';
+import { lang } from './i18n.js';
+import KO from './events.json';
 
 /*
     룬테라 연대기
@@ -10,15 +11,22 @@ import EVENTS from './events.json';
       - roles     : 인물마다 이 사건에서 한 일
       - links     : 이 사건이 원인이 되어 이어진 사건 id (항상 뒤에 나오는 사건)
     eventDetails.json : 사건 본문(text)과, 근거로 삼은 공식 챔피언 이야기(sources)
+    en/ 폴더에 같은 내용의 영어판이 있다. 사건을 고치면 영어판도 같이 고친다.
     모두 라이엇 유니버스의 챔피언 이야기를 읽고 직접 요약한 글이다. 새로 쓸 때도 공식 이야기에 있는 내용만 쓴다.
 */
-export const ERAS = ['아득한 옛날', '수천 년 전', '약 천 년 전', '수백 년 전', '수십 년 전', '최근'];
+const ERA_EN = {
+    '아득한 옛날': 'The distant past', '수천 년 전': 'Thousands of years ago', '약 천 년 전': 'About a thousand years ago',
+    '수백 년 전': 'Centuries ago', '수십 년 전': 'Decades ago', '최근': 'Recent years',
+};
+export const ERAS = lang === 'en' ? Object.values(ERA_EN) : Object.keys(ERA_EN);
 
-export const TIMELINE = EVENTS;
+// 영어일 때만 영어 파일을 더 받아서 제목·요약·한 일을 덮어쓴다. { 사건id: { title, summary, roles } }
+const EN = lang === 'en' ? (await import('./en/events.json')).default : null;
+export const TIMELINE = EN ? KO.map(e => ({...e, ...EN[e.id], era: ERA_EN[e.era]})) : KO;
 
 // 본문은 글이 길어서 사건 페이지를 처음 열 때 따로 내려받는다.
 let detailsPromise = null;
 export function loadEventDetails() {
-    detailsPromise ??= import('./eventDetails.json').then(m => m.default);
+    detailsPromise ??= (lang === 'en' ? import('./en/eventDetails.json') : import('./eventDetails.json')).then(m => m.default);
     return detailsPromise;
 }

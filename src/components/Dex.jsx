@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import ChampionCard from './ChampionCard.jsx';
 import { sortRegions } from './Regions.jsx';
-import { TAG_KO, iconUrl, loadChampionDetail, matchName, voiceUrl } from '../lol/api.js';
+import { TAG_NAMES, iconUrl, loadChampionDetail, matchName, voiceUrl } from '../lol/api.js';
+import { t } from '../lol/i18n.js';
 
 // 이 브라우저가 ogg(Vorbis) 소리를 재생할 수 있는지. 빈 글자('')면 못 한다.
 const CAN_PLAY_OGG = typeof Audio !== 'undefined' && new Audio().canPlayType('audio/ogg; codecs="vorbis"') !== '';
@@ -116,24 +117,24 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
                         <input
                             value={search}
                             onChange={e => setSearch(e.target.value)}
-                            placeholder="오공, wukong"
-                            aria-label="챔피언 검색"
+                            placeholder={t('오공, wukong', 'Search by name')}
+                            aria-label={t('챔피언 검색', 'Search champions')}
                         />
                         {search && (
-                            <button type="button" className="icon-btn" onClick={() => setSearch('')} aria-label="검색어 지우기">
+                            <button type="button" className="icon-btn" onClick={() => setSearch('')} aria-label={t('검색어 지우기', 'Clear search')}>
                                 <X size={16} strokeWidth={1.5}/>
                             </button>
                         )}
                     </form>
 
                     <div className="filters">
-                        <select value={role} onChange={e => setRole(e.target.value)} aria-label="역할">
-                            <option value="">모든 역할</option>
-                            {Object.entries(TAG_KO).map(([tag, label]) => <option key={tag} value={tag}>{label}</option>)}
+                        <select value={role} onChange={e => setRole(e.target.value)} aria-label={t('역할', 'Role')}>
+                            <option value="">{t('모든 역할', 'All roles')}</option>
+                            {Object.entries(TAG_NAMES).map(([tag, label]) => <option key={tag} value={tag}>{label}</option>)}
                         </select>
                         {factions && (
-                            <select value={region} onChange={e => setRegion(e.target.value)} aria-label="지역">
-                                <option value="">모든 지역</option>
+                            <select value={region} onChange={e => setRegion(e.target.value)} aria-label={t('지역', 'Region')}>
+                                <option value="">{t('모든 지역', 'All regions')}</option>
                                 {sortRegions(factions).map(f => (
                                     <option key={f.slug} value={f.slug}>
                                         {f.name} ({champions.filter(c => c.faction === f.slug).length})
@@ -145,25 +146,25 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
 
                     <div className="nav">
                         <span className="count">
-                            {filtered.length === champions.length ? `${index + 1} / ${champions.length}` : `${filtered.length}명 찾음`}
+                            {filtered.length === champions.length ? `${index + 1} / ${champions.length}` : t(`${filtered.length}명 찾음`, `${filtered.length} found`)}
                         </span>
-                        <button className="icon-btn" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="이전 챔피언">
+                        <button className="icon-btn" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label={t('이전 챔피언', 'Previous champion')}>
                             <ChevronLeft size={18} strokeWidth={1.5}/>
                         </button>
-                        <button className="icon-btn" onClick={() => goTo(index + 1)} disabled={index === champions.length - 1} aria-label="다음 챔피언">
+                        <button className="icon-btn" onClick={() => goTo(index + 1)} disabled={index === champions.length - 1} aria-label={t('다음 챔피언', 'Next champion')}>
                             <ChevronRight size={18} strokeWidth={1.5}/>
                         </button>
                     </div>
                 </div>
 
                 <div className="champ-grid" ref={gridRef}>
-                    {filtered.length === 0 && <p className="muted empty">조건에 맞는 챔피언이 없어요.</p>}
+                    {filtered.length === 0 && <p className="muted empty">{t('조건에 맞는 챔피언이 없어요.', 'No champions match.')}</p>}
                     {filtered.map(c => (
                         <button
                             key={c.id}
                             className={c.id === champId ? 'champ active' : 'champ'}
                             onClick={() => selectChampion(c)}
-                            title={`${c.name} (${c.enName})`}
+                            title={`${c.name} (${c.otherName})`}
                         >
                             <img src={iconUrl(c)} alt="" loading="lazy"/>
                             <span>{c.name}</span>
@@ -176,9 +177,9 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
                 {/* 아직 응답이 오지 않았거나, 이전 챔피언의 데이터라면 로딩 문구를 보여준다. */}
                 {/* key 가 바뀌면 ChampionCard 를 새로 만든다. 다른 챔피언으로 넘어가면 선택한 스킨·펼친 스토리가 처음 값으로 돌아간다. */}
                 {champion?.id !== champId ? (
-                    <div className="center-msg"><div className="spinner"/>불러오는 중</div>
+                    <div className="center-msg"><div className="spinner"/>{t('불러오는 중', 'Loading')}</div>
                 ) : champion.failed ? (
-                    <div className="center-msg">상세 정보를 불러오지 못했어요. 다른 챔피언을 눌렀다가 다시 시도해 주세요.</div>
+                    <div className="center-msg">{t('상세 정보를 불러오지 못했어요. 다른 챔피언을 눌렀다가 다시 시도해 주세요.', 'Could not load the details. Pick another champion, then try again.')}</div>
                 ) : (
                     <ChampionCard
                         key={champion.id}
