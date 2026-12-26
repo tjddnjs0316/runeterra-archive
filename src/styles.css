@@ -97,10 +97,20 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
    overscroll-behavior: contain → 목록 끝까지 내려도 페이지(오른쪽)가 같이 내려가지 않는다. */
 .sidebar { position: sticky; top: var(--header); height: calc(100vh - var(--header)); display: flex; flex-direction: column; background: var(--deep); border-right: 1px solid var(--line); }
 .picker { padding: 16px 16px 8px; }
-.search { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 4px 0 12px; border-radius: 8px; background: var(--raised); color: var(--muted); }
+.search { position: relative; z-index: 5; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 4px 0 12px; border-radius: 8px; background: var(--raised); color: var(--muted); }
 .search:focus-within { outline: 2px solid var(--accent); }
 .search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--text); }
 .search input::placeholder { color: var(--muted); }
+/* 검색 미리보기: 검색창 바로 아래에 떠서 필터와 목록을 잠깐 덮는다. */
+.search-preview { position: absolute; top: calc(100% + 8px); left: 0; right: 0; margin: 0; padding: 4px; list-style: none; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); }
+.search-preview li { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 8px; border-radius: 8px; color: var(--text); cursor: pointer; }
+.search-preview li[aria-selected='true'] { background: rgba(239, 233, 222, 0.1); }
+.search-preview img { flex-shrink: 0; width: 40px; height: 40px; border-radius: 6px; background: var(--deep); }
+.search-preview span { min-width: 0; }
+.search-preview strong, .search-preview small { display: block; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.search-preview strong { font-weight: 500; }
+.search-preview small { font-size: 13px; color: var(--soft); }
+.search-preview .none { justify-content: center; color: var(--soft); font-size: 14px; cursor: default; }
 .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 .filters select { min-width: 0; height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--deep); color: var(--soft); font-size: 14px; }
 .filters select:hover { color: var(--text); }

@@ -34,9 +34,11 @@ src/
   lol/events.json        연대기 사건 100개 (제목·요약·인물마다 한 일·이어진 사건)
   lol/eventDetails.json  사건 본문과 근거가 된 챔피언 이야기
   lol/lanes.js           연대기 지도의 지역 줄 순서
+  lol/search.js          챔피언 이름 검색 (한글·영어·초성)
   components/
     Home.jsx             표지
-    Dex.jsx              도감 (검색·필터·목록)
+    Dex.jsx              도감 (필터·목록)
+    ChampionSearch.jsx   챔피언 검색창과 미리보기
     ChampionCard.jsx     챔피언 상세 카드 (이야기·관계·연대기·소설·지역)
     Regions.jsx          지역 목록 + 지역 페이지
     StoryReader.jsx      단편 소설 읽기 창

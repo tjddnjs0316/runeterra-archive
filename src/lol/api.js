@@ -100,14 +100,6 @@ export function shuffle(arr) {
     return copy;
 }
 
-// 이름 검색: 한글 이름 '오공', 영어 이름 'wukong', 영문 id 'monkeyking' 모두 찾는다. (어느 언어로 보고 있어도)
-export function matchName(c, keyword) {
-    const k = keyword.trim().toLowerCase();
-    return c.name.toLowerCase().includes(k)
-        || c.otherName.toLowerCase().includes(k)
-        || c.id.toLowerCase().includes(k);
-}
-
 /*
     전체 목록 요청: 보고 있는 언어 목록, 다른 언어 목록, 유니버스 목록을 Promise.all 로 동시에 요청한다.
     돌려주는 값
