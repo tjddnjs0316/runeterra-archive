@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 /*
     주소(#) 로 화면을 나눈다. 새로고침해도 보던 화면이 그대로 나오고, 링크를 복사해 보낼 수 있다.
       #/                  표지
+      #/champions         챔피언 시작 화면
       #/champions/Ahri    챔피언
       #/relations         전체 관계도
       #/relations/Ahri    한 인물의 관계도

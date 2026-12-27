@@ -51,7 +51,7 @@ export default function App() {
     const route = useRoute();                         // 주소에서 읽은 { page, id }
     const [champions, setChampions] = useState([]);   // 전체 목록 (한글 가나다순)
     const [factions, setFactions] = useState(null);   // 지역 정보 (유니버스 실패 시 null)
-    const [lastIndex, setLastIndex] = useState(null); // 마지막으로 본 챔피언 순서 (아직 안 봤으면 null)
+    const [lastIndex, setLastIndex] = useState(null); // 챔피언 화면에서 마지막으로 본 순서 (시작 화면이면 -1, 아직 안 열었으면 null)
     const [soundOn, setSoundOn] = useState(readSound); // 챔피언을 고를 때 대사 자동 재생
     const [story, setStory] = useState(null);         // 읽고 있는 단편 소설 (null = 닫힘)
     const [loadError, setLoadError] = useState(false);
@@ -59,11 +59,12 @@ export default function App() {
     // 모르는 주소는 표지로 보낸다.
     const page = ['champions', 'relations', 'regions', 'timeline'].includes(route.page) ? route.page : 'home';
 
-    // 보고 있는 챔피언: 주소에 적힌 챔피언 → 없으면 마지막으로 본 챔피언 → 그것도 없으면 첫 번째
+    // 보고 있는 챔피언: 주소에 적힌 챔피언. 주소에 없으면(#/champions) -1 이고, 챔피언 시작 화면이 나온다.
+    // 다른 탭에 있을 때는 숨겨 둔 챔피언 화면이 바뀌지 않도록 마지막 값을 그대로 쓴다.
     const routeIndex = page === 'champions'
         ? champions.findIndex(c => c.id.toLowerCase() === route.id?.toLowerCase())
         : -1;
-    const index = routeIndex >= 0 ? routeIndex : lastIndex ?? 0;
+    const index = page === 'champions' ? routeIndex : lastIndex ?? -1;
     const champion = champions[index];
     const centerChampion = page === 'relations' ? champions.find(c => c.id === route.id) : null;   // 관계도 가운데 인물
     const regionSlug = page === 'regions' ? route.id : null;
@@ -81,7 +82,7 @@ export default function App() {
             .catch(() => setLoadError(true));
     }, []);
 
-    // 다른 탭에 다녀와도 보던 챔피언으로 돌아오도록 기억해 둔다.
+    // 다른 탭에 가 있는 동안 챔피언 화면이 그대로 있도록 기억해 둔다.
     useEffect(() => {
         if (page === 'champions' && champions.length > 0) setLastIndex(index);
     }, [page, index, champions.length]);
@@ -91,11 +92,11 @@ export default function App() {
         // 연대기는 지도로 돌아올 때 보던 자리를 복원해야 해서 Timeline 이 직접 맡는다.
         if (page !== 'timeline') window.scrollTo(0, 0);
         setStory(null);
-    }, [page, route.page === 'champions' ? null : route.id]);
+    }, [page, page === 'champions' ? index === -1 : route.id]);
 
     // 브라우저 탭 제목
     const pageName = {
-        champions: champion?.name,
+        champions: champion?.name ?? t('챔피언', 'Champions'),
         relations: centerChampion ? t(`${centerChampion.name}의 관계`, `${centerChampion.name}: relations`) : t('관계도', 'Relations'),
         regions: factions?.[regionSlug]?.name ?? t('지역', 'Regions'),
         timeline: TIMELINE.find(e => e.id === route.id)?.title ?? t('연대기', 'Timeline'),
@@ -121,10 +122,10 @@ export default function App() {
     }
 
     // 강조색: 챔피언 화면은 소속 지역의 색, 지역 페이지는 그 지역의 색
-    const accent = regionColor(page === 'champions' ? champion.faction : page === 'relations' ? centerChampion?.faction : regionSlug);
+    const accent = regionColor(page === 'champions' ? champion?.faction : page === 'relations' ? centerChampion?.faction : regionSlug);
 
     const tabs = [
-        ['champions', t('챔피언', 'Champions'), `#/champions/${champion.id}`],
+        ['champions', t('챔피언', 'Champions'), '#/champions'],
         ['relations', t('관계도', 'Relations'), '#/relations'],
         ['regions', t('지역', 'Regions'), '#/regions'],
         ['timeline', t('연대기', 'Timeline'), '#/timeline'],

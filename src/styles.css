@@ -133,6 +133,18 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 
 /* 큰 그림 (챔피언 · 지역 페이지) */
 .dex-main { min-width: 0; scroll-margin-top: var(--header); }
+/* 챔피언 시작 화면: 지역마다 한 명씩 세로로 나란히 */
+.dex-intro { position: relative; height: calc(100vh - var(--header)); min-height: 520px; overflow: hidden; background: var(--deep); }
+.dex-faces { display: flex; height: 100%; }
+.dex-faces button { position: relative; flex: 1 1 0; min-width: 0; padding: 0; border: 0; border-right: 1px solid var(--deep); background: none; overflow: hidden; }
+.dex-faces img { width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0.6; transition: opacity 0.2s var(--ease); }
+.dex-faces button:hover img, .dex-faces button:focus-visible img { opacity: 1; }
+.dex-faces button:focus-visible { outline-offset: -2px; }
+.dex-faces span { position: absolute; top: 0; left: 0; right: 0; padding: 16px 16px 40px; background: linear-gradient(rgba(18, 17, 15, 0.8), transparent); font-family: var(--serif); font-size: 16px; text-align: left; }
+/* 글자 칸이 그림을 덮어도 뒤의 그림을 누를 수 있게 한다. */
+.dex-intro-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 160px 48px 48px; background: linear-gradient(transparent, rgba(18, 17, 15, 0.85) 45%, var(--bg)); pointer-events: none; }
+.dex-intro-text h1 { font-size: clamp(40px, 5.6vw, 80px); line-height: 1.2; letter-spacing: -0.02em; }
+.dex-intro-text p { max-width: 32em; margin-top: 12px; font-size: 18px; text-wrap: balance; }
 .hero, .region-hero { position: relative; height: calc(82vh - var(--header)); min-height: 440px; max-height: 760px; overflow: hidden; background: var(--deep) center / cover no-repeat; }
 .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; animation: fade 0.4s var(--ease); }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg), rgba(22, 21, 19, 0.7) 22%, transparent 62%); }
@@ -418,6 +430,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
   .champ-grid .empty { width: 100%; padding: 16px 0; }
   .page-champions .lol-footer { padding-left: 24px; }
   .hero, .region-hero { height: 60vh; min-height: 400px; }
+  .dex-intro { height: 60vh; min-height: 440px; }
   .page { padding: 40px 24px 64px; }
   .home-body { padding: calc(var(--header) + 12vh) 32px 32px; }
   .region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -465,6 +478,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
   .hero-text, .region-page .hero-text { left: 20px; right: 20px; bottom: 80px; }
   .region-page .hero-text { bottom: 20px; }
   .hero-title { font-size: 16px; }
+  .dex-faces button:nth-child(n + 5) { display: none; }
+  .dex-faces span { padding: 12px 8px 32px; font-size: 14px; text-align: center; }
+  .dex-intro-text { padding: 120px 20px 24px; }
+  .dex-intro-text p { font-size: 16px; }
   .en-name { margin-left: 12px; font-size: 16px; }
   .voice-btn { left: 20px; right: auto; bottom: 20px; }
   .back-btn { left: 20px; top: 20px; }

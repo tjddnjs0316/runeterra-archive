@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import ChampionCard from './ChampionCard.jsx';
+import DexIntro from './DexIntro.jsx';
 import { sortRegions } from './Regions.jsx';
 import { TAG_NAMES, iconUrl, loadChampionDetail, voiceUrl } from '../lol/api.js';
 import { t } from '../lol/i18n.js';
@@ -11,7 +12,7 @@ const CAN_PLAY_OGG = typeof Audio !== 'undefined' && new Audio().canPlayType('au
 
 /*
     도감 화면: 왼쪽 검색·필터·아이콘 목록 + 오른쪽 챔피언 카드
-    index(몇 번째 챔피언인지)는 App 이 가지고 있다.
+    index(몇 번째 챔피언인지)는 App 이 가지고 있다. 아직 고르지 않았으면 -1 이고, 카드 대신 시작 화면이 나온다.
 */
 export default function Dex({champions, factions, index, setIndex, soundOn, onOpenRegion, onOpenStory}) {
 
@@ -24,9 +25,9 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
     const mainRef = useRef(null);
     const gridRef = useRef(null);   // 왼쪽 아이콘 목록
 
-    const current = champions[index];
-    const champId = current.id;
-    const faction = factions && current.faction ? factions[current.faction] : null;
+    const current = champions[index];        // 고르지 않았으면 undefined
+    const champId = current?.id ?? null;
+    const faction = factions && current?.faction ? factions[current.faction] : null;
 
     // 검색어·역할·지역 세 조건을 모두 만족하는 챔피언만 남긴다.
     // 글자를 칠 때마다 다시 계산되므로 아래 아이콘 목록이 바로바로 바뀐다. 그 글자로 시작하는 이름이 앞에 온다.
@@ -100,6 +101,11 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
 
     // 선택된 챔피언이 바뀔 때마다 상세 정보(스킬·스킨 + 유니버스 스토리)를 요청한다.
     useEffect(() => {
+        // 시작 화면으로 돌아오면 요청할 것이 없다. 나오던 대사만 멈춘다.
+        if (!champId) {
+            audioRef.current?.pause();
+            return;
+        }
         let ignore = false;
         loadChampionDetail(champId)
             .then(data => { if (!ignore) setChampion(data); })
@@ -149,9 +155,9 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
 
                     <div className="nav">
                         <span className="count">
-                            {filtered.length === champions.length ? `${index + 1} / ${champions.length}` : t(`${filtered.length}명 찾음`, `${filtered.length} found`)}
+                            {filtered.length === champions.length ? (current ? `${index + 1} / ${champions.length}` : t(`${champions.length}명`, `${champions.length} champions`)) : t(`${filtered.length}명 찾음`, `${filtered.length} found`)}
                         </span>
-                        <button className="icon-btn" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label={t('이전 챔피언', 'Previous champion')}>
+                        <button className="icon-btn" onClick={() => goTo(index - 1)} disabled={index <= 0} aria-label={t('이전 챔피언', 'Previous champion')}>
                             <ChevronLeft size={18} strokeWidth={1.5}/>
                         </button>
                         <button className="icon-btn" onClick={() => goTo(index + 1)} disabled={index === champions.length - 1} aria-label={t('다음 챔피언', 'Next champion')}>
@@ -179,7 +185,9 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
             <main ref={mainRef} className="dex-main">
                 {/* 아직 응답이 오지 않았거나, 이전 챔피언의 데이터라면 로딩 문구를 보여준다. */}
                 {/* key 가 바뀌면 ChampionCard 를 새로 만든다. 다른 챔피언으로 넘어가면 선택한 스킨·펼친 스토리가 처음 값으로 돌아간다. */}
-                {champion?.id !== champId ? (
+                {!champId ? (
+                    <DexIntro champions={champions} onSelect={selectChampion}/>
+                ) : champion?.id !== champId ? (
                     <div className="center-msg"><div className="spinner"/>{t('불러오는 중', 'Loading')}</div>
                 ) : champion.failed ? (
                     <div className="center-msg">{t('상세 정보를 불러오지 못했어요. 다른 챔피언을 눌렀다가 다시 시도해 주세요.', 'Could not load the details. Pick another champion, then try again.')}</div>
