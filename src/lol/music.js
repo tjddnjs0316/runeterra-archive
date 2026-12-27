@@ -13,6 +13,7 @@ import { CAN_PLAY_OGG, isTouched, onNextTouch } from './sound.js';
     이쉬탈과 공허는 게임판이 없어 전용 음악도 없다. 이런 곳에서도 메인 테마를 튼다.
 */
 const BASE = 'https://explore.communitydragon.org/lor/latest/audio';
+const LOUDNESS = 1.4;   // 음악 전체 크기. 더 크게 하려면 올리고 작게 하려면 내린다. (1.47 을 넘으면 가장 조용한 곡부터 더 커지지 않는다)
 const TRACKS = {
     home: [['324ca101', 0.27, 'stage0'], ['3e655233', 0.32, 'stage0'], ['162e2f04', 0.4, 'stage0']],
     demacia: [['2e53e49e', 0.28], ['19fa95b6', 0.3], ['322f1af4', 0.32]],
@@ -41,7 +42,7 @@ let waiting = false;     // 화면을 누르기를 기다리는 중인지
 let fadeTimer, switchTimer;
 const turn = {};         // 지역마다 다음에 틀 곡 번호
 
-const level = () => trackVolume * (ducked ? 0.25 : 1);
+const level = () => Math.min(trackVolume * LOUDNESS, 1) * (ducked ? 0.2 : 1);
 
 // 소리 크기를 ms 동안 조금씩 바꾼다. 다 바뀌면 done 을 부른다.
 function fadeTo(target, ms, done) {
