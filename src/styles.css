@@ -92,6 +92,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .home { position: relative; margin-top: calc(-1 * var(--header)); min-height: 100vh; min-height: 100svh; display: flex; overflow: hidden; background: var(--deep); }
 .home-scene, .home-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
 .home-scene { object-fit: cover; animation: fade 0.5s var(--ease); }
+.home-start { object-position: 66% center; }   /* 휴대폰처럼 좁은 화면에서도 라이즈가 보이게 */
 .home-shade { background: linear-gradient(90deg, rgba(18, 17, 15, 0.82), rgba(18, 17, 15, 0.35) 55%, rgba(18, 17, 15, 0.1)), linear-gradient(0deg, rgba(18, 17, 15, 0.85), transparent 45%); }
 .home-body { position: relative; width: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: calc(var(--header) + 14vh) 64px 48px; }
 .home h1 { font-size: clamp(40px, 5.6vw, 80px); line-height: 1.2; letter-spacing: -0.02em; }

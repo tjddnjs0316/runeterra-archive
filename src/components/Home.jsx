@@ -5,19 +5,23 @@ import { t } from '../lol/i18n.js';
 import { regionColor } from '../lol/regionColor.js';
 import { sortRegions } from './Regions.jsx';
 
+// 처음에 보이는 배경: 갈림길에서 룬테라를 바라보는 라이즈와 별의 용 (public/regions 폴더에 있는 파일)
+const START_IMAGE = './regions/unaffiliated.webp';
+
 /*
-    표지: 지역 그림을 화면 가득 깔고, 아래 지역 이름에 마우스를 올리면 그 지역 그림과 강조색으로 바뀐다.
+    표지: 처음에는 항상 같은 시작 배경을 보여준다.
+    아래 지역 이름에 마우스를 올리면 그 지역 그림과 강조색으로 바뀌고, 마우스를 떼면 시작 배경으로 돌아온다.
 */
 export default function Home({champions, factions, championHref}) {
     // 실제 땅이 있는 지역만 (무소속은 뺀다)
     const regions = factions ? sortRegions(factions).filter(f => f.image && f.slug !== 'unaffiliated') : [];
-    const [slug, setSlug] = useState('shurima');
-    const scene = regions.find(f => f.slug === slug) ?? regions[0];
+    const [slug, setSlug] = useState(null);   // 마우스를 올린 지역. 없으면 null
+    const scene = regions.find(f => f.slug === slug);
 
     return (
         <div className="home" style={{'--accent': regionColor(scene?.slug)}}>
             {/* key 가 바뀌면 img 를 새로 만들어서 페이드 인이 다시 실행된다. */}
-            {scene && <img key={scene.slug} className="home-scene" src={sizedImage(scene.image, 1920)} alt=""/>}
+            <img key={scene?.slug ?? 'start'} className={scene ? 'home-scene' : 'home-scene home-start'} src={sizedImage(scene?.image ?? START_IMAGE, 1920)} alt=""/>
             <div className="home-shade"/>
             <div className="home-body">
                 <div className="home-text">
@@ -28,13 +32,18 @@ export default function Home({champions, factions, championHref}) {
                         <a className="btn" href="#/timeline">{t('연대기 읽기', 'Read the timeline')}</a>
                     </div>
                 </div>
-                {scene && (
-                    <nav className="home-regions" aria-label={t('지역', 'Regions')}>
+                {regions.length > 0 && (
+                    <nav
+                        className="home-regions"
+                        aria-label={t('지역', 'Regions')}
+                        onMouseLeave={() => setSlug(null)}
+                        onBlur={() => setSlug(null)}
+                    >
                         {regions.map(f => (
                             <a
                                 key={f.slug}
                                 href={`#/regions/${f.slug}`}
-                                className={f.slug === scene.slug ? 'active' : ''}
+                                className={f.slug === slug ? 'active' : ''}
                                 onMouseEnter={() => setSlug(f.slug)}
                                 onFocus={() => setSlug(f.slug)}
                             >
