@@ -93,21 +93,16 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .home-scene, .home-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
 .home-scene { object-fit: cover; object-position: 74% center; animation: fade 0.5s var(--ease); }   /* 휴대폰처럼 좁은 화면에서도 인물들이 보이게 */
 .home-shade { background: linear-gradient(90deg, rgba(18, 17, 15, 0.82), rgba(18, 17, 15, 0.35) 55%, rgba(18, 17, 15, 0.1)), linear-gradient(0deg, rgba(18, 17, 15, 0.6), transparent 30%); }
-.home-body { position: relative; width: 100%; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--header) + 32px) 64px 160px; }
+.home-body { position: relative; width: 100%; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--header) + 32px) 64px 64px; }
 .home h1 { font-size: clamp(40px, 5.6vw, 80px); line-height: 1.2; letter-spacing: -0.02em; }
 .home-body > p { max-width: 30em; text-wrap: balance; margin: 20px 0 32px; font-size: 18px; }
-/* 검색창: 결과는 아래에 겹쳐서 펼친다. (글자를 칠 때 화면이 밀리지 않게) */
-.home-find { position: relative; max-width: 480px; }
-.home-find .search { height: 56px; padding: 0 8px 0 16px; gap: 12px; border: 1px solid rgba(239, 233, 222, 0.25); border-radius: 12px; background: rgba(18, 17, 15, 0.85); color: var(--soft); }
-.home-find .search:focus-within { outline: 0; border-color: var(--text); }
-.home-find input { font-size: 16px; }
-.home-find input::placeholder { color: var(--soft); }
-.home-results { position: absolute; z-index: 5; top: calc(100% + 8px); left: 0; right: 0; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--deep); }
-.home-results a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 12px 4px 8px; border-radius: 8px; text-decoration: none; }
-.home-results a:hover, .home-results a:focus-visible { background: var(--raised); }
-.home-results img, .home-noimg { flex-shrink: 0; width: 36px; height: 36px; border-radius: 8px; object-fit: cover; background: var(--raised); }
-.home-result-name { flex: 1; min-width: 0; }
-.home-results p { padding: 12px; color: var(--soft); }
+/* 바로 가기: 크기가 같은 큰 버튼 네 개를 두 줄로 놓는다. */
+.home-doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 480px; }
+.home-doors a { min-height: 88px; display: flex; flex-direction: column; justify-content: center; padding: 12px 20px; border: 1px solid rgba(239, 233, 222, 0.25); border-radius: 12px; background: rgba(18, 17, 15, 0.75); text-decoration: none; transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease), color 0.15s var(--ease); }
+.home-doors strong { font-family: var(--serif); font-size: 22px; line-height: 1.4; }
+.home-doors span { font-size: 14px; color: var(--soft); transition: color 0.15s var(--ease); }
+.home-doors a:hover, .home-doors a:focus-visible { background: var(--text); border-color: var(--text); color: var(--deep); }
+.home-doors a:hover span, .home-doors a:focus-visible span { color: var(--deep); }
 
 /* ───────────── 도감 ───────────── */
 .layout { display: grid; grid-template-columns: 304px minmax(0, 1fr); }
@@ -515,6 +510,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
   .path-form select { flex: 1 1 40%; min-width: 0; }
   .home-body { padding-left: 20px; padding-right: 20px; }
   .home-body > p { margin: 12px 0 24px; font-size: 16px; }
+  .home-doors { gap: 8px; }
+  .home-doors a { min-height: 76px; padding: 8px 16px; }
+  .home-doors strong { font-size: 20px; }
   .section { padding: 32px 20px; }
   .hero-text, .region-page .hero-text { left: 20px; right: 20px; bottom: 80px; }
   .region-page .hero-text { bottom: 20px; }
