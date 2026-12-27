@@ -14,7 +14,7 @@ export default function Home({champions, factions}) {
 
     const doors = [
         ['#/champions', t('챔피언', 'Champions'), t(`${champions.length}명 모두 보기`, `See all ${champions.length}`)],
-        ['#/relations', t('관계도', 'Relations'), t('누가 누구와 얽혔는지', 'Who is tied to whom')],
+        ['#/relations', t('관계도', 'Relations'), t('누가 누구와 얽혔는지', 'Who knows whom')],
         ['#/regions', t('지역', 'Regions'), regionCount ? t(`${regionCount}곳 둘러보기`, `Explore all ${regionCount}`) : t('둘러보기', 'Explore')],
         ['#/timeline', t('연대기', 'Timeline'), t(`사건 ${TIMELINE.length}개 읽기`, `Read ${TIMELINE.length} events`)],
     ];
