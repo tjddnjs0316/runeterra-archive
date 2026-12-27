@@ -62,6 +62,26 @@ export function toSlug(id) {
     return SLUG_FIX[id] ?? id.toLowerCase();
 }
 
+/*
+    대표 그림을 바꿔 쓰는 지역
+    유니버스가 정해 둔 그림이 지역 분위기를 잘 못 보여줘서, 같은 지역 페이지의 풍경 그림으로 바꿨다.
+*/
+const UNIVERSE_IMAGES = 'https://cmsassets.rgpub.io/sanity/images/dsfx7636';
+const REGION_IMAGES = {
+    // 「밴들 나무」 요들들이 모인 나무집
+    'bandle-city': `${UNIVERSE_IMAGES}/universe/f1e3c6d09e5dfa75a7c3a786e87757a04499d76a-800x491.jpg?accountingTag=LoL`,
+    // 「고지대」 등불 켜진 부둣가 술집과 배
+    bilgewater: `${UNIVERSE_IMAGES}/universe/b2d3089700d3bcce2b7681904ca0329d5ea1532f-1920x828.jpg?accountingTag=LoL`,
+    // 「더불어 사는 삶」 붉은 들판을 걷는 사람과 거대한 짐승
+    ionia: `${UNIVERSE_IMAGES}/universe_live/d02f8eb694965633cdfbfe16a70d581a76e4b302-1920x864.jpg?accountingTag=LoL`,
+    // 「진델로의 '미지의 룬테라'」 거리에 놓인 거대한 기계 구슬
+    piltover: `${UNIVERSE_IMAGES}/universe/3f39c550d19ef1db58bcbdc879c872d2c1674e96-1920x1078.jpg?accountingTag=LoL`,
+    // 모래 속에서 솟아오른 도시와 태양 원판
+    shurima: `${UNIVERSE_IMAGES}/universe/e0805e2d0b20f06b7fa6ecfc03a4adfaa7627bd1-1920x833.jpg?accountingTag=LoL`,
+    // 무소속은 유니버스에 지역 페이지가 없어서, 아우렐리온 솔 소설 「두 개의 새벽」의 그림을 쓴다.
+    unaffiliated: `${UNIVERSE_IMAGES}/universe/216b65d9b80814d4ca010d3068cfb84c785e4ad4-1215x717.jpg?accountingTag=LoL`,
+};
+
 // 어느 지역에도 속하지 않은 챔피언은 'unaffiliated' 로 온다. 지역 목록에는 없으므로 직접 만든다. (설명은 직접 쓴 글)
 const UNAFFILIATED = {
     slug: 'unaffiliated',
@@ -70,7 +90,8 @@ const UNAFFILIATED = {
         '특정 지역에 속하지 않고 룬테라 곳곳을 떠도는 챔피언들이다. 별을 만드는 용, 시간을 다루는 마법사, 세계를 떠도는 방랑자처럼 한 나라의 이야기로 묶을 수 없는 존재들이 여기에 속한다.',
         'Champions who belong to no single region and roam all of Runeterra. A dragon who forges stars, a mage who bends time, wanderers who cross the world: their stories cannot be tied to one land.',
     ),
-    image: null,
+    image: REGION_IMAGES.unaffiliated,
+    imagePosition: 'center 15%',   // 얼굴이 잘리지 않게 위쪽을 보여준다
 };
 
 // HTML 태그를 지우고 글자만 남긴다. &nbsp; 같은 HTML 기호도 원래 글자로 바꾼다.
@@ -99,17 +120,6 @@ export function shuffle(arr) {
     }
     return copy;
 }
-
-/*
-    대표 그림을 바꿔 쓰는 지역
-    유니버스가 정해 둔 그림이 지역 분위기를 잘 못 보여줘서, 같은 지역 페이지의 풍경 그림으로 바꿨다.
-    밴들 시티: 새까만 숲 → 「밴들 나무」,  빌지워터: 안개 낀 바위섬 → 「고지대」(등불 켜진 술집과 배)
-*/
-const UNIVERSE_IMAGES = 'https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe';
-const REGION_IMAGES = {
-    'bandle-city': `${UNIVERSE_IMAGES}/f1e3c6d09e5dfa75a7c3a786e87757a04499d76a-800x491.jpg?accountingTag=LoL`,
-    bilgewater: `${UNIVERSE_IMAGES}/b2d3089700d3bcce2b7681904ca0329d5ea1532f-1920x828.jpg?accountingTag=LoL`,
-};
 
 /*
     전체 목록 요청: 보고 있는 언어 목록, 다른 언어 목록, 유니버스 목록을 Promise.all 로 동시에 요청한다.

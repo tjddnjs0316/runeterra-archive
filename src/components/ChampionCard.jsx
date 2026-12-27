@@ -11,7 +11,7 @@ import { StoryCard } from './Regions.jsx';
 // 지역 소개 카드: 지역 이미지를 배경으로 깔고 소개글을 보여준다. 버튼을 누르면 지역 페이지로 간다.
 function RegionCard({faction, onOpenRegion}) {
     return (
-        <div className="region" style={faction.image ? {backgroundImage: `url("${sizedImage(faction.image, 1200)}")`} : undefined}>
+        <div className="region" style={faction.image ? {backgroundImage: `url("${sizedImage(faction.image, 1200)}")`, backgroundPosition: faction.imagePosition} : undefined}>
             <div className="region-body">
                 <h4>{faction.name}</h4>
                 <p>{faction.description}</p>

@@ -9,8 +9,8 @@ import { sortRegions } from './Regions.jsx';
     표지: 지역 그림을 화면 가득 깔고, 아래 지역 이름에 마우스를 올리면 그 지역 그림과 강조색으로 바뀐다.
 */
 export default function Home({champions, factions, championHref}) {
-    // 그림이 있는 지역만 (무소속은 그림이 없다)
-    const regions = factions ? sortRegions(factions).filter(f => f.image) : [];
+    // 실제 땅이 있는 지역만 (무소속은 뺀다)
+    const regions = factions ? sortRegions(factions).filter(f => f.image && f.slug !== 'unaffiliated') : [];
     const [slug, setSlug] = useState('shurima');
     const scene = regions.find(f => f.slug === slug) ?? regions[0];
 

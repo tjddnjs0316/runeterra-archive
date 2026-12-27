@@ -52,7 +52,7 @@ function RegionList({factions, champions, stories, onSelect}) {
                     key={f.slug}
                     className="region-tile"
                     onClick={() => onSelect(f.slug)}
-                    style={{'--accent': regionColor(f.slug), backgroundImage: f.image ? `url("${sizedImage(f.image, 1000)}")` : undefined}}
+                    style={{'--accent': regionColor(f.slug), backgroundImage: f.image ? `url("${sizedImage(f.image, 1000)}")` : undefined, backgroundPosition: f.imagePosition}}
                 >
                     <div className="region-tile-body">
                         <h3>{f.name}</h3>
@@ -92,7 +92,7 @@ function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpen
 
     return (
         <article className="region-page">
-            <div className="region-hero" style={faction.image ? {backgroundImage: `url("${sizedImage(faction.image, 1920)}")`} : undefined}>
+            <div className="region-hero" style={faction.image ? {backgroundImage: `url("${sizedImage(faction.image, 1920)}")`, backgroundPosition: faction.imagePosition} : undefined}>
                 <div className="hero-shade"/>
                 <button className="btn back-btn" onClick={onBack}><ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true"/>{t('모든 지역', 'All regions')}</button>
                 <div className="hero-text">
