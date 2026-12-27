@@ -5,6 +5,7 @@ import { regionColor } from '../lol/regionColor.js';
 import { plural, t } from '../lol/i18n.js';
 import { EDGES, MAP_SIZE, findPath, layoutMap, neighborsOf, placeLabels, relationOf } from '../lol/relationGraph.js';
 import RelationCredit from './RelationCredit.jsx';
+import RelationsIntro from './RelationsIntro.jsx';
 
 // "가렌에게 럭스 / 여동생 / 설명" 한 덩어리. 한쪽 방향만 적힌 관계는 있는 쪽만 나온다.
 function RelationText({a, b}) {
@@ -210,7 +211,8 @@ function Focus({center, byId}) {
 
 /*
     관계도 화면
-      #/relations        전체 관계도 + 두 인물 잇기
+      #/relations        시작 화면
+      #/relations/map    전체 관계도 + 두 인물 잇기
       #/relations/Ahri   그 인물의 관계도
 */
 export default function Relations({centerId, champions, factions}) {
@@ -228,7 +230,7 @@ export default function Relations({centerId, champions, factions}) {
         return (
             <div className="page">
                 <div className="focus-head">
-                    <a className="btn" href="#/relations"><ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true"/>{t('전체 관계도', 'Full map')}</a>
+                    <a className="btn" href="#/relations/map"><ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true"/>{t('전체 관계도', 'Full map')}</a>
                     <h2>{center.name}</h2>
                     <span className="region-link">{factions?.[center.faction]?.name}</span>
                     <a className="btn btn-primary" href={`#/champions/${center.id}`}>{t('이야기 읽기', 'Read the story')}</a>
@@ -247,6 +249,8 @@ export default function Relations({centerId, champions, factions}) {
             </div>
         );
     }
+
+    if (centerId !== 'map') return <RelationsIntro byId={byId}/>;
 
     return (
         <div className="page">

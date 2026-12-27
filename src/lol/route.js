@@ -5,7 +5,8 @@ import { useEffect, useState } from 'react';
       #/                  표지
       #/champions         챔피언 시작 화면
       #/champions/Ahri    챔피언
-      #/relations         전체 관계도
+      #/relations         관계도 시작 화면
+      #/relations/map     전체 관계도
       #/relations/Ahri    한 인물의 관계도
       #/regions           지역 목록
       #/regions/ionia     지역 페이지

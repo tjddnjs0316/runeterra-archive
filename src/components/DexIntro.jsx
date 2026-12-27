@@ -11,16 +11,16 @@ const FACES = ['Lux', 'Darius', 'Ahri', 'Ashe', 'Jinx', 'Thresh'];
 export default function DexIntro({champions, onSelect}) {
     const faces = FACES.map(id => champions.find(c => c.id === id)).filter(Boolean);
     return (
-        <section className="dex-intro">
-            <div className="dex-faces">
+        <section className="start">
+            <div className="start-faces">
                 {faces.map(c => (
-                    <button key={c.id} onClick={() => onSelect(c)}>
+                    <button key={c.id} className="start-face" onClick={() => onSelect(c)}>
                         <img src={centeredUrl(c.id)} alt=""/>
                         <span>{c.name}</span>
                     </button>
                 ))}
             </div>
-            <div className="dex-intro-text">
+            <div className="start-text">
                 <h1>{t('챔피언', 'Champions')}</h1>
                 <p>{t(
                     `${champions.length}명 가운데 한 명을 고르면 그 챔피언의 생애와 관계, 등장하는 이야기를 읽을 수 있습니다.`,

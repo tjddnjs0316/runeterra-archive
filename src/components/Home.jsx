@@ -5,8 +5,8 @@ import { t } from '../lol/i18n.js';
 import { regionColor } from '../lol/regionColor.js';
 import { sortRegions } from './Regions.jsx';
 
-// 처음에 보이는 배경: 갈림길에서 룬테라를 바라보는 라이즈와 별의 용 (public/regions 폴더에 있는 파일)
-const START_IMAGE = './regions/unaffiliated.webp';
+// 처음에 보이는 배경: 펼친 책 위로 룬테라가 솟아오르는 그림 (직접 고른 그림, public 폴더에 있는 파일)
+const START_IMAGE = './home.webp';
 
 /*
     표지: 처음에는 항상 같은 시작 배경을 보여준다.
