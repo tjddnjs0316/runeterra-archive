@@ -211,7 +211,7 @@ export function youtubeId(url = '') {
 let storiesPromise = null;
 export function loadStories() {
     storiesPromise ??= lang === 'en'
-        // 영어: 제목·소개·읽는 시간만 영어 파일로 덮어쓴다.
+        // 영어: 제목·소개만 영어 파일로 덮어쓴다.
         ? Promise.all([import('./stories.json'), import('./en/stories.json')])
             .then(([ko, en]) => ko.default.map(s => ({...s, ...en.default[s.slug]})))
         : import('./stories.json').then(m => m.default);
@@ -230,14 +230,24 @@ export async function loadStory(slug, storyLang = lang) {
         const own = (await import('./storyTranslations.json')).default[slug];
         if (own?.paragraphs) return {title: own.title, translated: true, sections: [{title: null, paragraphs: own.paragraphs}]};
     }
-    const json = await fetch(`${MEEPS}/${storyLang === 'en' ? 'en_us' : 'ko_kr'}/story/${slug}/index.json`).then(res => res.json());
+    const url = `${MEEPS}/${storyLang === 'en' ? 'en_us' : 'ko_kr'}/story/${slug}/index.json`;
+    const request = () => fetch(url).then(res => {
+        if (!res.ok) throw new Error(`${res.status} ${url}`);
+        return res.json();
+    });
+    // 인터넷이 잠깐 끊긴 것일 수 있으니, 실패하면 1초 뒤에 한 번만 더 요청한다.
+    const json = await request().catch(async () => {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        return request();
+    });
     return {
         title: json.story.title,
-        minutes: json['minutes-to-read'],
         sections: json.story['story-sections'].map(sec => ({
             title: sec.title,
             image: sec['background-image']?.uri ?? null,
             paragraphs: sec['story-subsections']
+                // 글 없이 장식 그림만 있는 칸은 content 가 null 로 온다. 건너뛰지 않으면 소설 전체가 안 열린다.
+                .filter(sub => sub.content)
                 // <hr class='story-divider' /> 처럼 속성이 붙어 오기도 해서 <hr ...> 전체를 찾는다.
                 .map(sub => sub.content.replace(/<hr[^>]*>/gi, '</p>***</p>'))
                 .flatMap(html => toParagraphs(html)),

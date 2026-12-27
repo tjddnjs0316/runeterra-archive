@@ -5,7 +5,7 @@ import { lang, t } from '../lol/i18n.js';
 
 /*
     단편 소설 읽기 창 (화면 위에 겹쳐 뜨는 창)
-    story : stories.json 의 소설 한 편 { slug, title, image, minutes, ... }
+    story : stories.json 의 소설 한 편 { slug, title, image, ... }
     본문은 열 때 유니버스에서 받아 온다. 오른쪽 위 버튼으로 이 소설만 한국어/영어로 바꿔 읽을 수 있다.
 */
 export default function StoryReader({story, onClose}) {
@@ -48,7 +48,6 @@ export default function StoryReader({story, onClose}) {
                 <div className="reader-hero" style={{backgroundImage: `url("${sizedImage(story.image, 1200)}")`}}>
                     <div>
                         <h2>{data?.title ?? story.title}</h2>
-                        <p className="muted small">{t(`단편 소설, 읽는 데 ${story.minutes}분`, `Short story, ${story.minutes} min read`)}</p>
                     </div>
                 </div>
 

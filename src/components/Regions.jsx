@@ -30,7 +30,6 @@ export function StoryCard({story, champions, onOpen}) {
                     <span className="story-champs">
                         {featured.slice(0, 4).map(c => <img key={c.id} src={iconUrl(c)} alt={c.name} title={c.name}/>)}
                     </span>
-                    <span className="muted small">{t(`${story.minutes}분`, `${story.minutes} min`)} · {story.date.slice(0, 4)}</span>
                 </div>
             </div>
         </button>
