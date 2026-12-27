@@ -61,7 +61,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .tab.active { color: var(--text); border-bottom-color: var(--accent); }
 .sound-toggle { margin-left: auto; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border: 0; background: none; color: var(--soft); font-size: 14px; white-space: nowrap; border-radius: 8px; }
 .lang-toggle { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--soft); font-size: 14px; white-space: nowrap; }
-.sound-toggle:hover, .lang-toggle:hover, .lang-toggle[aria-expanded='true'] { color: var(--text); }
+.sound-toggle[aria-pressed='true'], .sound-toggle:hover, .lang-toggle:hover, .lang-toggle[aria-expanded='true'] { color: var(--text); }
 .lang-menu { position: relative; }
 /* 버튼과 목록 사이 틈은 margin 이 아니라 padding 이어야, 마우스가 지나갈 때 목록이 닫히지 않는다. */
 .lang-drop { position: absolute; top: 100%; right: 0; min-width: 100%; padding-top: 4px; animation: fade 0.15s var(--ease); }

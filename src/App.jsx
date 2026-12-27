@@ -16,7 +16,7 @@ import { TIMELINE } from './lol/timeline.js';
 import { go, useRoute } from './lol/route.js';
 
 const SITE_NAME = t('룬록', 'RUNELOG');
-const SOUND_STORE = 'lol-sound-on';
+const AUTOPLAY_STORE = 'lol-voice-autoplay';
 
 // 라이엇 팬 콘텐츠 정책(Legal Jibber Jabber)에서 요구하는 안내문. 배포할 때 꼭 남겨 둔다.
 function Footer() {
@@ -39,12 +39,13 @@ function Footer() {
     );
 }
 
+// 대사 자동 재생 설정. 갑자기 소리가 나면 놀라므로, 직접 켠 사람만 켜진다. (처음에는 꺼짐)
 // localStorage 는 막혀 있을 수 있어서 try/catch 로 감싼다.
-function readSound() {
+function readAutoPlay() {
     try {
-        return localStorage.getItem(SOUND_STORE) !== 'off';
+        return localStorage.getItem(AUTOPLAY_STORE) === 'on';
     } catch {
-        return true;
+        return false;
     }
 }
 
@@ -53,7 +54,7 @@ export default function App() {
     const [champions, setChampions] = useState([]);   // 전체 목록 (한글 가나다순)
     const [factions, setFactions] = useState(null);   // 지역 정보 (유니버스 실패 시 null)
     const [lastIndex, setLastIndex] = useState(null); // 챔피언 화면에서 마지막으로 본 순서 (전체 목록이면 -1, 아직 안 열었으면 null)
-    const [soundOn, setSoundOn] = useState(readSound); // 챔피언을 고를 때 대사 자동 재생
+    const [autoPlay, setAutoPlay] = useState(readAutoPlay); // 챔피언을 열 때 대사 자동 재생
     const [story, setStory] = useState(null);         // 읽고 있는 단편 소설 (null = 닫힘)
     const listScrollRef = useRef(0);                  // 챔피언을 고르기 직전, 전체 목록의 스크롤 위치
     const [loadError, setLoadError] = useState(false);
@@ -111,14 +112,16 @@ export default function App() {
         document.title = pageName ? `${pageName} | ${SITE_NAME}` : SITE_NAME;   // 첫 화면은 이름만 (길면 탭에서 잘림)
     }, [pageName]);
 
-    // 소리 설정이 바뀌면 저장해 둔다. (다음에 와도 그대로)
-    useEffect(() => {
+    // 자동 재생 켜기/끄기. 고른 값은 저장해 둔다. (다음에 와도 그대로) 소리를 틀고 멈추는 일은 Dex 가 한다.
+    function toggleAutoPlay() {
+        const next = !autoPlay;
+        setAutoPlay(next);
         try {
-            localStorage.setItem(SOUND_STORE, soundOn ? 'on' : 'off');
+            localStorage.setItem(AUTOPLAY_STORE, next ? 'on' : 'off');
         } catch {
             // 저장 실패는 무시
         }
-    }, [soundOn]);
+    }
 
     if (loadError) {
         return <div className="lol"><div className="center-msg">{t('챔피언 목록을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.', 'Could not load the champions. Check your connection and refresh.')}</div></div>;
@@ -150,13 +153,15 @@ export default function App() {
                 </nav>
                 <button
                     className="sound-toggle"
-                    onClick={() => setSoundOn(prev => !prev)}
-                    aria-pressed={soundOn}
+                    onClick={toggleAutoPlay}
+                    aria-pressed={autoPlay}
                     aria-label={t('챔피언 대사 자동 재생', 'Play champion voice lines automatically')}
-                    title={t('챔피언 대사 자동 재생', 'Play champion voice lines automatically')}
+                    title={autoPlay
+                        ? t('챔피언을 열 때마다 대사가 나와요. 누르면 꺼져요.', 'Voice lines play when you open a champion. Click to turn off.')
+                        : t('누르면 챔피언을 열 때마다 대사가 나와요.', 'Click to play a voice line whenever you open a champion.')}
                 >
-                    {soundOn ? <Volume2 size={18} strokeWidth={1.5}/> : <VolumeX size={18} strokeWidth={1.5}/>}
-                    <span>{soundOn ? t('소리 켜짐', 'Sound on') : t('소리 꺼짐', 'Sound off')}</span>
+                    {autoPlay ? <Volume2 size={18} strokeWidth={1.5}/> : <VolumeX size={18} strokeWidth={1.5}/>}
+                    <span>{autoPlay ? t('자동 재생 켜짐', 'Autoplay on') : t('자동 재생 꺼짐', 'Autoplay off')}</span>
                 </button>
                 <LangMenu/>
             </header>
@@ -180,7 +185,8 @@ export default function App() {
                             if (index === -1) listScrollRef.current = window.scrollY;
                             openChampion(champions[i]);
                         }}
-                        soundOn={soundOn}
+                        autoPlay={autoPlay}
+                        visible={page === 'champions' && !dexIntro}
                         onOpenRegion={openRegion}
                         onOpenStory={setStory}
                     />

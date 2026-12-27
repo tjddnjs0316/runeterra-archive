@@ -9,12 +9,17 @@ import { searchChampions } from '../lol/search.js';
 // 이 브라우저가 ogg(Vorbis) 소리를 재생할 수 있는지. 빈 글자('')면 못 한다.
 const CAN_PLAY_OGG = typeof Audio !== 'undefined' && new Audio().canPlayType('audio/ogg; codecs="vorbis"') !== '';
 
+// 페이지가 열린 뒤 한 번이라도 누르거나 키를 쳤는지. 새로고침하자마자 소리가 나지 않게 하는 데 쓴다.
+let touched = false;
+for (const type of ['pointerdown', 'keydown']) window.addEventListener(type, () => { touched = true; }, {once: true, capture: true});
+
 /*
     도감 화면: 왼쪽 검색·필터·아이콘 목록 + 오른쪽 챔피언 카드
     아직 고르지 않았으면(#/champions/all) 카드 없이 목록만 화면 전체에 넓게 펼친다.
     index(몇 번째 챔피언인지)는 App 이 가지고 있다. 아직 고르지 않았으면 -1 이다.
+    visible: 이 화면이 지금 보이는지. 다른 탭에 가면 사라지지 않고 숨겨지기만 해서 따로 받는다.
 */
-export default function Dex({champions, factions, index, setIndex, soundOn, onOpenRegion, onOpenStory}) {
+export default function Dex({champions, factions, index, setIndex, autoPlay, visible, onOpenRegion, onOpenStory}) {
 
     const [champion, setChampion] = useState(null);   // 현재 챔피언 상세 정보
     const [search, setSearch] = useState('');         // 검색창에 입력한 글자
@@ -39,8 +44,7 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
     /*
         선택 대사 재생
         Audio 객체 하나를 useRef 에 담아 두고 계속 다시 쓴다. (챔피언을 바꾸면 이전 소리를 멈추고 새 소리를 튼다)
-        브라우저는 사용자가 클릭하지 않았는데 소리를 내는 것(자동 재생)을 막는다.
-        그래서 화면이 처음 뜰 때는 틀지 않고, 버튼·아이콘을 클릭한 그 순간(onClick 안)에만 튼다.
+        "대사 듣기" 버튼을 누르면 언제나 나오고, 챔피언을 열 때 저절로 나오는 것은 자동 재생을 켠 사람만이다.
     */
     const audioRef = useRef(null);
     const [playing, setPlaying] = useState(false);   // 지금 대사가 나오는 중인지 (버튼 모양에 쓴다)
@@ -49,6 +53,8 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
         if (!CAN_PLAY_OGG) return;
         if (!audioRef.current) {
             const audio = new Audio();
+            audio.volume = 0.5;   // 게임 파일 그대로는 커서 절반으로 줄인다
+            audio.addEventListener('play', () => setPlaying(true));   // 받아 오는 동안에도 버튼이 바로 바뀐다
             audio.addEventListener('playing', () => setPlaying(true));
             audio.addEventListener('pause', () => setPlaying(false));
             audio.addEventListener('ended', () => setPlaying(false));
@@ -65,16 +71,19 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
     // 화면에서 사라질 때 소리를 멈춘다.
     useEffect(() => () => audioRef.current?.pause(), []);
 
-    // 챔피언 바꾸기: 이전/다음·아이콘·관계 카드·검색이 모두 이 함수를 거친다.
-    function goTo(i) {
-        setIndex(i);
-        if (soundOn) playVoice(champions[i]);
+    /*
+        챔피언이 바뀌거나, 자동 재생을 켜고 끄거나, 다른 탭에 다녀올 때마다 실행된다.
+        자동 재생이 켜져 있으면 지금 챔피언의 대사를 틀고, 아니면 나오던 소리를 바로 멈춘다.
+        새로고침하거나 링크로 막 들어온 직후(아직 아무것도 누르지 않았을 때)에는 틀지 않는다.
+    */
+    useEffect(() => {
+        if (autoPlay && visible && current && touched) playVoice(current);
         else audioRef.current?.pause();
-    }
+    }, [champId, autoPlay, visible]);
 
     // 아이콘·관련 챔피언 클릭 / 검색: 고른 챔피언이 전체 목록에서 몇 번째인지 찾아 바꾼다.
     function selectChampion(c) {
-        goTo(champions.indexOf(c));
+        setIndex(champions.indexOf(c));
         // 카드 윗부분이 화면 위로 지나가 있으면(아래로 스크롤해서 읽던 중이면) 카드 맨 위로 올려 준다.
         if (mainRef.current && mainRef.current.getBoundingClientRect().top < 0) {
             mainRef.current.scrollIntoView({behavior: 'smooth', block: 'start'});
@@ -101,11 +110,7 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
 
     // 선택된 챔피언이 바뀔 때마다 상세 정보(스킬·스킨 + 유니버스 스토리)를 요청한다.
     useEffect(() => {
-        // 전체 목록으로 돌아오면 요청할 것이 없다. 나오던 대사만 멈춘다.
-        if (!champId) {
-            audioRef.current?.pause();
-            return;
-        }
+        if (!champId) return;   // 전체 목록에서는 요청할 것이 없다
         let ignore = false;
         loadChampionDetail(champId)
             .then(data => { if (!ignore) setChampion(data); })
@@ -160,10 +165,10 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
                         </span>
                         {current && (
                             <>
-                                <button className="icon-btn" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label={t('이전 챔피언', 'Previous champion')}>
+                                <button className="icon-btn" onClick={() => setIndex(index - 1)} disabled={index === 0} aria-label={t('이전 챔피언', 'Previous champion')}>
                                     <ChevronLeft size={18} strokeWidth={1.5}/>
                                 </button>
-                                <button className="icon-btn" onClick={() => goTo(index + 1)} disabled={index === champions.length - 1} aria-label={t('다음 챔피언', 'Next champion')}>
+                                <button className="icon-btn" onClick={() => setIndex(index + 1)} disabled={index === champions.length - 1} aria-label={t('다음 챔피언', 'Next champion')}>
                                     <ChevronRight size={18} strokeWidth={1.5}/>
                                 </button>
                             </>
