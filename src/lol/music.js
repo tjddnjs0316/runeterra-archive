@@ -13,21 +13,52 @@ import { CAN_PLAY_OGG, isTouched, onNextTouch } from './sound.js';
     이쉬탈과 공허는 게임판이 없어 전용 음악도 없다. 이런 곳에서도 메인 테마를 튼다.
 */
 const BASE = 'https://explore.communitydragon.org/lor/latest/audio';
-const LOUDNESS = 1.4;   // 음악 전체 크기. 더 크게 하려면 올리고 작게 하려면 내린다. (1.47 을 넘으면 가장 조용한 곡부터 더 커지지 않는다)
+const LOUDNESS = 1.2;   // 음악 전체 크기. 더 크게 하려면 올리고 작게 하려면 내린다. (1.37 을 넘으면 가장 조용한 곡부터 더 커지지 않는다)
 const TRACKS = {
     home: [['324ca101', 0.27, 'stage0'], ['3e655233', 0.32, 'stage0'], ['162e2f04', 0.4, 'stage0']],
-    demacia: [['2e53e49e', 0.28], ['19fa95b6', 0.3], ['322f1af4', 0.32]],
+    demacia: [
+        ['2e53e49e', 0.28], ['19fa95b6', 0.3], ['322f1af4', 0.32],
+        ['36a13968', 0.3], ['3445afa5', 0.26], ['11b61b8d', 0.2],   // 가렌 게임판
+    ],
     noxus: [['124773c0', 0.35], ['38986d88', 0.32], ['2fcbb776', 0.38]],
-    ionia: [['183f365f', 0.46], ['27511caf', 0.31], ['0d06ff29', 0.37]],
+    ionia: [
+        ['183f365f', 0.46], ['27511caf', 0.31], ['0d06ff29', 0.37],
+        ['3f0593ae', 0.25], ['0101d630', 0.42], ['11b9308b', 0.3],   // 아리 게임판
+        ['17a79199', 0.27], ['0a27f923', 0.31], ['306d2dd0', 0.27],   // 리 신 게임판
+    ],
     freljord: [['265bd8f2', 0.27], ['370b6f12', 0.28], ['2fba51bc', 0.21]],
-    shurima: [['3915b2f9', 0.46], ['302379d2', 0.67], ['2cf52d49', 0.68]],
-    bilgewater: [['2d811546', 0.47], ['388850b6', 0.45], ['16dc4f27', 0.42]],
-    'shadow-isles': [['28e1ecc6', 0.56], ['3add7d06', 0.33], ['29312744', 0.5]],
+    shurima: [
+        ['3915b2f9', 0.46], ['302379d2', 0.67], ['2cf52d49', 0.68],
+        ['1c15e7f5', 0.23], ['141a9f7c', 0.33], ['1b0b44c3', 0.62],   // 다르킨 게임판
+        ['1a9d76da', 0.45], ['0014c216', 0.4], ['1b7fb032', 0.42],   // 질리언 게임판 (시간의 사원)
+    ],
+    bilgewater: [
+        ['2d811546', 0.47], ['388850b6', 0.45], ['16dc4f27', 0.42],
+        ['251c2556', 0.46], ['1ea9b304', 0.65], ['2877058b', 0.73],   // 파이크 게임판
+    ],
+    'shadow-isles': [
+        ['28e1ecc6', 0.56], ['3add7d06', 0.33], ['29312744', 0.5],
+        ['0fe05ce0', 0.41], ['218975c2', 0.56], ['3b2a054d', 0.41],   // 빛의 감시자 게임판
+    ],
     'mount-targon': [['0bfccf9f', 0.26], ['1177e0af', 0.28], ['3834d9f2', 0.28]],
     piltover: [['022a1931', 0.41], ['0c1c0f5a', 0.42], ['061b964e', 0.37]],
-    zaun: [['37842c41', 0.38], ['2a2653a1', 0.36], ['0864a1c4', 0.35]],
+    zaun: [
+        ['37842c41', 0.38], ['2a2653a1', 0.36], ['0864a1c4', 0.35],
+        ['191a3d21', 0.4], ['2e56fb03', 0.39], ['25f8be9d', 0.35],   // 징크스 게임판
+    ],
     'bandle-city': [['340a1b9d', 0.3], ['382ba875', 0.3], ['1c1cbea7', 0.32]],
 };
+
+/*
+    곡이 끝나면 다음에 나올 곡들. 끝까지 다 돌면 처음 곡으로 돌아온다.
+      - 지역: 그 지역의 곡을 다 튼 다음 메인 테마를 잇는다. (곡이 적은 지역도 같은 곡이 금방 되풀이되지 않게)
+      - 첫 화면: 메인 테마 다음에 지역을 하나씩 돌아가며 그 지역의 첫 곡을 튼다.
+*/
+function playlist(key) {
+    if (key !== 'home') return [...TRACKS[key], ...TRACKS.home];
+    const regions = Object.keys(TRACKS).filter(k => k !== 'home');
+    return [...TRACKS.home, ...regions.map(k => TRACKS[k][0])];
+}
 
 // 지역 목록에서 음악이 있는 첫 지역을 고른다. 하나도 없으면 메인 테마.
 export const musicFor = (...regions) => regions.find(r => r && r !== 'home' && TRACKS[r]) ?? 'home';
@@ -40,7 +71,7 @@ let ducked = false;      // 챔피언 대사가 나오는 중이라 음악을 �
 let failures = 0;        // 잇달아 못 받은 횟수
 let waiting = false;     // 화면을 누르기를 기다리는 중인지
 let fadeTimer, switchTimer;
-const turn = {};         // 지역마다 다음에 틀 곡 번호
+const turn = {};         // 화면(지역)마다 다음에 틀 곡 번호
 
 const level = () => Math.min(trackVolume * LOUDNESS, 1) * (ducked ? 0.2 : 1);
 
@@ -71,7 +102,7 @@ function play() {
 }
 
 function start(key) {
-    const list = TRACKS[key];
+    const list = playlist(key);
     const n = turn[key] ?? 0;
     turn[key] = n + 1;
     const [file, volume, folder = 'stage1'] = list[n % list.length];
@@ -105,7 +136,7 @@ function apply() {
 
     if (!audio) {
         audio = new Audio();
-        audio.addEventListener('ended', () => start(current));   // 같은 지역의 다음 곡
+        audio.addEventListener('ended', () => { if (wanted) start(wanted); });   // 다음 곡
         audio.addEventListener('error', () => {
             current = null;
             failures += 1;
