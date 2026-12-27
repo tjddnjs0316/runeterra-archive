@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import Dex from './components/Dex.jsx';
+import DexIntro from './components/DexIntro.jsx';
 import Home from './components/Home.jsx';
 import Relations from './components/Relations.jsx';
 import Regions from './components/Regions.jsx';
@@ -51,21 +52,23 @@ export default function App() {
     const route = useRoute();                         // 주소에서 읽은 { page, id }
     const [champions, setChampions] = useState([]);   // 전체 목록 (한글 가나다순)
     const [factions, setFactions] = useState(null);   // 지역 정보 (유니버스 실패 시 null)
-    const [lastIndex, setLastIndex] = useState(null); // 챔피언 화면에서 마지막으로 본 순서 (시작 화면이면 -1, 아직 안 열었으면 null)
+    const [lastIndex, setLastIndex] = useState(null); // 챔피언 화면에서 마지막으로 본 순서 (전체 목록이면 -1, 아직 안 열었으면 null)
     const [soundOn, setSoundOn] = useState(readSound); // 챔피언을 고를 때 대사 자동 재생
     const [story, setStory] = useState(null);         // 읽고 있는 단편 소설 (null = 닫힘)
+    const listScrollRef = useRef(0);                  // 챔피언을 고르기 직전, 전체 목록의 스크롤 위치
     const [loadError, setLoadError] = useState(false);
 
     // 모르는 주소는 표지로 보낸다.
     const page = ['champions', 'relations', 'regions', 'timeline'].includes(route.page) ? route.page : 'home';
 
-    // 보고 있는 챔피언: 주소에 적힌 챔피언. 주소에 없으면(#/champions) -1 이고, 챔피언 시작 화면이 나온다.
+    // 보고 있는 챔피언: 주소에 적힌 챔피언. 없으면 -1 이고, 전체 목록(#/champions/all)이나 시작 화면(#/champions)이 나온다.
     // 다른 탭에 있을 때는 숨겨 둔 챔피언 화면이 바뀌지 않도록 마지막 값을 그대로 쓴다.
     const routeIndex = page === 'champions'
         ? champions.findIndex(c => c.id.toLowerCase() === route.id?.toLowerCase())
         : -1;
     const index = page === 'champions' ? routeIndex : lastIndex ?? -1;
     const champion = champions[index];
+    const dexIntro = page === 'champions' && index === -1 && route.id !== 'all';   // 챔피언 시작 화면인지
     const centerChampion = page === 'relations' ? champions.find(c => c.id === route.id) : null;   // 관계도 가운데 인물
     const regionSlug = page === 'regions' ? route.id : null;
 
@@ -84,15 +87,18 @@ export default function App() {
 
     // 다른 탭에 가 있는 동안 챔피언 화면이 그대로 있도록 기억해 둔다.
     useEffect(() => {
-        if (page === 'champions' && champions.length > 0) setLastIndex(index);
-    }, [page, index, champions.length]);
+        if (page === 'champions' && !dexIntro && champions.length > 0) setLastIndex(index);
+    }, [page, index, dexIntro, champions.length]);
 
     // 화면이 바뀌면 맨 위에서 시작하고, 열려 있던 소설은 닫는다. (챔피언끼리 넘길 때의 스크롤은 Dex 가 맡는다)
     useEffect(() => {
         // 연대기는 지도로 돌아올 때 보던 자리를 복원해야 해서 Timeline 이 직접 맡는다.
-        if (page !== 'timeline') window.scrollTo(0, 0);
+        // 챔피언을 보다가 전체 목록으로 돌아오면 보던 자리로 간다. 시작 화면을 거치면 다시 맨 위부터.
+        const inList = page === 'champions' && index === -1 && !dexIntro;
+        if (dexIntro) listScrollRef.current = 0;
+        if (page !== 'timeline') window.scrollTo(0, inList ? listScrollRef.current : 0);
         setStory(null);
-    }, [page, page === 'champions' ? index === -1 : route.id]);
+    }, [page, page === 'champions' && index >= 0 ? 'card' : route.id]);
 
     // 브라우저 탭 제목
     const pageName = {
@@ -132,7 +138,7 @@ export default function App() {
     ];
 
     return (
-        <div className={`lol page-${page}`} style={{'--accent': accent}}>
+        <div className={`lol page-${page}${champion && page === 'champions' ? ' has-sidebar' : ''}`} style={{'--accent': accent}}>
             <header className="lol-header">
                 <Logo/>
                 <nav className="tabs">
@@ -157,14 +163,19 @@ export default function App() {
 
             {page === 'home' && <Home champions={champions} factions={factions} championHref={tabs[0][2]}/>}
 
+            {dexIntro && <DexIntro count={champions.length}/>}
+
             {/* 한 번 연 챔피언 화면은 hidden 으로 숨겨만 둬서, 다른 탭에 다녀와도 검색어·필터가 그대로 남게 한다. */}
-            {(page === 'champions' || lastIndex !== null) && (
-                <div hidden={page !== 'champions'}>
+            {((page === 'champions' && !dexIntro) || lastIndex !== null) && (
+                <div hidden={page !== 'champions' || dexIntro}>
                     <Dex
                         champions={champions}
                         factions={factions}
                         index={index}
-                        setIndex={i => openChampion(champions[i])}
+                        setIndex={i => {
+                            if (index === -1) listScrollRef.current = window.scrollY;
+                            openChampion(champions[i]);
+                        }}
                         soundOn={soundOn}
                         onOpenRegion={openRegion}
                         onOpenStory={setStory}
