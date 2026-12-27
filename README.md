@@ -150,7 +150,8 @@ src/
   components/
     Home.jsx             표지 (바로 가기 버튼 네 개)
     StartPage.jsx        메뉴마다 먼저 나오는 시작 화면
-    Logo.jsx             룬록 로고 (깃펜 룬 문양)
+    Logo.jsx             룬록 로고 (책 위에 선 R과 잎사귀)
+    logoShapes.js        로고 그림의 SVG 선
     LangMenu.jsx         언어 고르는 목록
     Dex.jsx              도감 (검색 · 필터 · 목록)
     ChampionCard.jsx     챔피언 상세 카드 (이야기 · 관계 · 연대기 · 소설 · 지역)
