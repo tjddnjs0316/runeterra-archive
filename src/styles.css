@@ -34,27 +34,26 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 
 /* ───────────── 머리말 ───────────── */
 .lol-header { position: sticky; top: 0; z-index: 20; height: var(--header); flex-shrink: 0; display: flex; align-items: center; gap: 32px; padding: 0 24px; background: var(--deep); border-bottom: 1px solid var(--line); }
-.lol-logo { display: flex; align-items: center; gap: 12px; flex-shrink: 0; padding-right: 28px; border-right: 1px solid rgba(217, 174, 88, 0.3); text-decoration: none; }
-.lol-logo:focus-visible { outline-color: #d9ae58; border-radius: 8px; }
-.logo-mark { width: 56px; height: 56px; overflow: visible; }
-.logo-text { display: grid; font-family: var(--serif); font-weight: 900; line-height: 1; white-space: nowrap; }
-.logo-name { justify-self: start; font-size: 30px; letter-spacing: 0.14em; color: transparent; background: linear-gradient(#fbf0cc 15%, #d9ae58 55%, #a87a34 95%); -webkit-background-clip: text; background-clip: text; }
-.logo-sub { margin-top: 7px; font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.05em; color: #cbb27a; }
-:lang(en) .logo-text { font-family: Cinzel, var(--serif); font-weight: 700; }
-:lang(en) .logo-name { font-size: 26px; letter-spacing: 0.08em; }
-:lang(en) .logo-sub { margin-top: 5px; font-family: Cinzel, serif; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
+.lol-logo { display: flex; align-items: center; gap: 12px; flex-shrink: 0; padding-right: 28px; border-right: 1px solid rgba(220, 187, 123, 0.3); color: #dcbb7b; text-decoration: none; }
+.lol-logo:focus-visible { outline-color: #dcbb7b; border-radius: 8px; }
+.logo-mark { height: 50px; width: auto; }
+.logo-veins { fill: #f6e6c4; }
+/* 영어 로고의 글자 (한국어는 글씨도 그림이다) */
+.logo-text { display: grid; font-family: Cinzel, serif; font-weight: 700; line-height: 1; white-space: nowrap; }
+.logo-name { font-size: 26px; letter-spacing: 0.08em; }
+.logo-sub { margin-top: 5px; font-size: 11px; letter-spacing: 0.04em; }
 @media (max-width: 960px) {
   .lol-logo { gap: 10px; padding-right: 0; border-right: 0; }
-  .logo-mark { width: 44px; height: 44px; }
-  .logo-name { font-size: 25px; }
-  .logo-sub { margin-top: 5px; font-size: 11px; }
-  :lang(en) .logo-name { font-size: 21px; }
-  :lang(en) .logo-sub { font-size: 10px; letter-spacing: 0; }
+  .logo-mark { height: 42px; }
+  .logo-name { font-size: 21px; }
+  .logo-sub { font-size: 10px; letter-spacing: 0; }
 }
 @media (max-width: 380px) {
   .lol-logo { gap: 8px; }
-  :lang(en) .logo-name { font-size: 18px; }
-  :lang(en) .logo-sub { font-size: 9px; }
+  :lang(en) .lol-header .logo-mark { height: 32px; }
+  :lang(ko) .lol-header .logo-mark { height: 40px; }
+  .logo-name { font-size: 18px; }
+  .logo-sub { font-size: 9px; }
 }
 .tabs { display: flex; gap: 24px; height: 100%; }
 .tab { display: flex; align-items: center; color: var(--soft); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; border-top: 2px solid transparent; transition: color 0.15s var(--ease); }
@@ -506,7 +505,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
   .lol-header { flex-wrap: wrap; align-content: center; gap: 0 12px; padding: 0 12px 0 16px; }
   .tabs { order: 1; width: 100%; height: 44px; gap: 20px; font-size: 15px; }
   .lang-toggle { height: 32px; }
-  .logo-mark { width: 40px; height: 40px; }
+  .logo-mark { height: 44px; }
+  :lang(en) .logo-mark { height: 38px; }
 }
 @media (max-width: 600px) {
   .path { padding: 20px 16px; }
