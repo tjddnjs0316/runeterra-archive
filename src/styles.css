@@ -144,57 +144,16 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .layout-all .champ-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 20px 16px; overflow: visible; padding: 8px 16px; }
 .layout-all .champ span { font-size: 13px; line-height: 20px; }
 
-/* 챔피언 시작 화면: 그림 한 장 위에 제목 */
-.dex-intro { position: relative; height: calc(100vh - var(--header)); min-height: 520px; overflow: hidden; background: var(--deep); }
-.dex-intro img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 8%; animation: fade 0.4s var(--ease); }
-.dex-intro .start-text { padding-top: 120px; }
-/* 관계도 시작 화면: 인물 그림을 세로로 나란히 */
+/* 메뉴별 시작 화면: 그림 한 장 위, 왼쪽 아래에 글자 */
 .start { position: relative; height: calc(100vh - var(--header)); min-height: 520px; overflow: hidden; background: var(--deep); }
-.start-faces { display: flex; height: 100%; }
-.start-face { position: relative; flex: 1 1 0; min-width: 0; padding: 0; border: 0; border-right: 1px solid var(--deep); background: none; overflow: hidden; }
-.start-face img { width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0.6; transition: opacity 0.2s var(--ease); }
-.start-face:hover img, .start-face:focus-visible img { opacity: 1; }
-.start-face:focus-visible { outline-offset: -2px; }
-.start-face span { position: absolute; top: 0; left: 0; right: 0; padding: 16px 16px 40px; background: linear-gradient(rgba(18, 17, 15, 0.8), transparent); font-family: var(--serif); font-size: 16px; text-align: left; }
-/* 글자 칸이 그림을 덮어도 뒤의 그림을 누를 수 있게 한다. */
-.start-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 160px 48px 48px; background: linear-gradient(transparent, rgba(18, 17, 15, 0.85) 45%, var(--bg)); pointer-events: none; }
+.start img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 25%; animation: fade 0.4s var(--ease); }
+.start-champions img { object-position: center 8%; }
+/* 글자가 놓이는 왼쪽 아래만 어둡게 해서 그림은 최대한 그대로 보이게 한다. */
+.start::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 65% 72% at 0 100%, rgba(18, 17, 15, 0.92) 25%, rgba(18, 17, 15, 0.65) 60%, transparent), linear-gradient(0deg, rgba(18, 17, 15, 0.7), transparent 25%); pointer-events: none; }
+.start-text { position: absolute; z-index: 1; left: 48px; right: 48px; bottom: 48px; }
 .start-text h1 { font-size: clamp(40px, 5.6vw, 80px); line-height: 1.2; letter-spacing: -0.02em; }
-.start-text p { max-width: 32em; margin-top: 12px; font-size: 18px; text-wrap: balance; }
-.start-text .btn { margin-top: 24px; min-height: 48px; padding: 0 20px; pointer-events: auto; }
-/* 관계도 시작 화면: 두 사람씩 짝지어 가운데를 선으로 잇는다. */
-.pair { position: relative; flex: 1 1 0; min-width: 0; display: flex; }
-.start-pairs .start-text { padding-top: 100px; }
-.start-pairs p { max-width: none; }
-.pair + .pair { margin-left: 8px; }
-.pair::after { content: ''; position: absolute; top: 47%; left: 25%; right: 25%; height: 1px; background: var(--text); opacity: 0.7; pointer-events: none; }
-.pair-tag { position: absolute; z-index: 1; top: 47%; left: 50%; transform: translate(-50%, -50%); padding: 4px 12px; border-radius: 8px; background: var(--deep); font-family: var(--serif); font-size: 15px; font-weight: 700; white-space: nowrap; pointer-events: none; }
-/* 지역 시작 화면: 왼쪽에 글자, 오른쪽에 가로로 긴 풍경을 층층이 쌓는다. */
-.lands { display: grid; grid-template-columns: minmax(320px, 2fr) 5fr; height: calc(100vh - var(--header)); min-height: 520px; background: var(--deep); }
-.lands-text { align-self: end; padding: 48px 32px 48px 48px; }
-.lands-text h1 { font-size: clamp(40px, 5.6vw, 80px); line-height: 1.2; letter-spacing: -0.02em; }
-.lands-text p { margin-top: 12px; font-size: 18px; text-wrap: balance; }
-.lands-text .btn { margin-top: 24px; min-height: 48px; padding: 0 20px; }
-.lands-scenes { min-height: 0; display: flex; flex-direction: column; gap: 4px; }
-.lands-scenes a { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; text-decoration: none; }
-.lands-scenes a:focus-visible { outline-offset: -2px; }
-.lands-scenes img { width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0.7; transition: opacity 0.2s var(--ease); }
-.lands-scenes a:hover img, .lands-scenes a:focus-visible img { opacity: 1; }
-.lands-scenes span { position: absolute; inset: auto 0 0; padding: 40px 24px 12px; background: linear-gradient(transparent, rgba(18, 17, 15, 0.8)); font-family: var(--serif); font-size: 20px; font-weight: 700; }
-/* 연대기 시작 화면: 시대가 오른쪽으로 갈수록 계단처럼 높아지고, 비어 있는 왼쪽 위에 글자를 둔다. */
-.ages { position: relative; height: calc(100vh - var(--header)); min-height: 600px; overflow: hidden; background: var(--deep); }
-.ages-text { position: absolute; z-index: 1; top: 0; left: 0; width: 50%; padding: 48px 0 0 48px; pointer-events: none; }
-.ages-text h1 { font-size: clamp(40px, 5.6vw, 80px); line-height: 1.2; letter-spacing: -0.02em; }
-.ages-text p { max-width: 24em; margin-top: 12px; font-size: 18px; text-wrap: balance; }
-.ages-text .btn { margin-top: 24px; min-height: 48px; padding: 0 20px; pointer-events: auto; }
-.ages-steps { height: 100%; display: flex; align-items: flex-end; gap: 4px; margin: 0; padding: 0; list-style: none; }
-.ages-steps li { flex: 1 1 0; min-width: 0; height: calc(40% + 12% * var(--step)); }
-.ages-steps a { position: relative; display: block; height: 100%; overflow: hidden; text-decoration: none; }
-.ages-steps a:focus-visible { outline-offset: -2px; }
-.ages-steps img { width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0.7; transition: opacity 0.2s var(--ease); }
-.ages-steps a:hover img, .ages-steps a:focus-visible img { opacity: 1; }
-.ages-label { position: absolute; inset: auto 0 0; display: grid; padding: 72px 16px 20px; background: linear-gradient(transparent, rgba(18, 17, 15, 0.9) 55%); font-size: 14px; line-height: 1.5; }
-.ages-label strong { font-family: var(--serif); font-size: 20px; }
-.ages-count { color: var(--soft); font-size: 13px; }
+.start-text p { max-width: 26em; margin-top: 12px; font-size: 18px; text-wrap: balance; }
+.start-text .btn { margin-top: 24px; min-height: 48px; padding: 0 20px; }
 .hero, .region-hero { position: relative; height: calc(82vh - var(--header)); min-height: 440px; max-height: 760px; overflow: hidden; background: var(--deep) center / cover no-repeat; }
 .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; animation: fade 0.4s var(--ease); }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg), rgba(22, 21, 19, 0.7) 22%, transparent 62%); }
@@ -483,11 +442,13 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
   .champ-grid .empty { width: 100%; padding: 16px 0; }
   .has-sidebar .lol-footer { padding-left: 24px; }
   .hero, .region-hero { height: 60vh; min-height: 400px; }
-  /* 좁은 화면에서는 여섯 명이 다 보이도록 그림을 자르지 않고, 글자는 그림 아래에 둔다. */
-  .dex-intro { height: auto; min-height: 0; }
-  .dex-intro img { height: auto; aspect-ratio: 3 / 2; }
-  .dex-intro .start-text { position: relative; margin-top: -96px; padding-top: 64px; }
-  .start-pairs { height: calc(100svh - var(--header)); }   /* 위에 검색창이 없으므로 화면을 꽉 채운다 */
+  /* 좁은 화면에서는 그림을 위에 두고, 글자는 그 아래에 둔다. */
+  .start { height: auto; min-height: 0; }
+  .start img { height: auto; aspect-ratio: 5 / 4; object-position: 72% center; }
+  .start-champions img { aspect-ratio: 3 / 2; }
+  .start-relations img { aspect-ratio: 19 / 10; }
+  .start::after { content: none; }
+  .start-text { position: relative; left: auto; right: auto; bottom: auto; margin-top: -72px; padding: 72px 32px 40px; background: linear-gradient(transparent, var(--bg) 72px); }
   .page { padding: 40px 24px 64px; }
   .home-body { padding: calc(var(--header) + 12vh) 32px 32px; }
   .region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -537,28 +498,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
   .hero-text, .region-page .hero-text { left: 20px; right: 20px; bottom: 80px; }
   .region-page .hero-text { bottom: 20px; }
   .hero-title { font-size: 16px; }
-  /* 휴대폰에서는 계단을 눕혀서, 아래로 갈수록 넓어지게 한다. */
-  .ages { height: auto; min-height: calc(100svh - var(--header)); display: flex; flex-direction: column; }
-  .ages-text { position: static; width: auto; padding: 24px 20px; }
-  .ages-text p { font-size: 16px; }
-  .ages-text .btn { margin-top: 16px; }
-  .ages-steps { flex: 1; height: auto; flex-direction: column; align-items: flex-start; }
-  .ages-steps li { flex: 1 0 72px; height: auto; width: calc(65% + 7% * var(--step)); position: relative; }
-  .ages-steps a { position: absolute; inset: 0; }
-  .ages-steps img { object-position: center 25%; }
-  .ages-label { inset: 0; align-content: center; padding: 0 20px; background: linear-gradient(90deg, rgba(18, 17, 15, 0.85), transparent); font-size: 13px; }
-  .ages-label strong { font-size: 17px; }
-  .ages-count { display: none; }
-  .lands { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; height: calc(100svh - var(--header)); min-height: 560px; }
-  .lands-scenes { order: -1; }
-  .lands-text { padding: 20px 20px 24px; }
-  .lands-text p { font-size: 16px; }
-  .lands-text .btn { margin-top: 16px; }
-  .lands-scenes span { padding: 24px 20px 8px; font-size: 17px; }
-  .pair:nth-child(n + 3) { display: none; }
-  .pair-tag { padding: 4px 8px; font-size: 13px; }
-  .start-face span { padding: 12px 8px 32px; font-size: 14px; text-align: center; }
-  .start-text { padding: 120px 20px 24px; }
+  .start-text { padding: 72px 20px 32px; }
   .start-text p { font-size: 16px; }
   .en-name { margin-left: 12px; font-size: 16px; }
   .voice-btn { left: 20px; right: auto; bottom: 20px; }

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import Dex from './components/Dex.jsx';
-import DexIntro from './components/DexIntro.jsx';
 import Home from './components/Home.jsx';
 import Relations from './components/Relations.jsx';
 import Regions from './components/Regions.jsx';
+import StartPage from './components/StartPage.jsx';
 import StoryReader from './components/StoryReader.jsx';
 import Timeline from './components/Timeline.jsx';
 import { loadChampionList } from './lol/api.js';
@@ -163,7 +163,11 @@ export default function App() {
 
             {page === 'home' && <Home champions={champions} factions={factions} championHref={tabs[0][2]}/>}
 
-            {dexIntro && <DexIntro count={champions.length}/>}
+            {dexIntro && (
+                <StartPage page="champions">
+                    {t(`${champions.length}명 가운데 한 명을 고르면 그 챔피언의 생애와 관계, 등장하는 이야기를 읽을 수 있습니다.`, `Pick one of ${champions.length} champions to read their life, their relationships and the stories they appear in.`)}
+                </StartPage>
+            )}
 
             {/* 한 번 연 챔피언 화면은 hidden 으로 숨겨만 둬서, 다른 탭에 다녀와도 검색어·필터가 그대로 남게 한다. */}
             {((page === 'champions' && !dexIntro) || lastIndex !== null) && (

@@ -5,7 +5,7 @@ import { regionColor } from '../lol/regionColor.js';
 import { plural, t } from '../lol/i18n.js';
 import { EDGES, MAP_SIZE, findPath, layoutMap, neighborsOf, placeLabels, relationOf } from '../lol/relationGraph.js';
 import RelationCredit from './RelationCredit.jsx';
-import RelationsIntro from './RelationsIntro.jsx';
+import StartPage from './StartPage.jsx';
 
 // "가렌에게 럭스 / 여동생 / 설명" 한 덩어리. 한쪽 방향만 적힌 관계는 있는 쪽만 나온다.
 function RelationText({a, b}) {
@@ -250,7 +250,13 @@ export default function Relations({centerId, champions, factions}) {
         );
     }
 
-    if (centerId !== 'map') return <RelationsIntro byId={byId}/>;
+    if (centerId !== 'map') {
+        return (
+            <StartPage page="relations">
+                {t(`가족과 연인, 스승과 원수까지. 챔피언들 사이에 얽힌 관계 ${EDGES.length}개를 따라가 보세요.`, `Family, lovers, mentors and sworn enemies. Follow the ${EDGES.length} relations that tie the champions together.`)}
+            </StartPage>
+        );
+    }
 
     return (
         <div className="page">

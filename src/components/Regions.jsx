@@ -5,7 +5,7 @@ import { lang, plural, t } from '../lol/i18n.js';
 import { regionColor } from '../lol/regionColor.js';
 import { TIMELINE } from '../lol/timeline.js';
 import EventList from './EventList.jsx';
-import RegionsIntro from './RegionsIntro.jsx';
+import StartPage from './StartPage.jsx';
 
 // 지역 순서: 이름순, '무소속'은 맨 뒤
 export function sortRegions(factions) {
@@ -240,7 +240,13 @@ export default function Regions({factions, champions, regionSlug, setRegionSlug,
     if (!factions) return <div className="center-msg">{t('지역 정보를 불러오지 못했어요.', 'Could not load the regions.')}</div>;
 
     const faction = factions[regionSlug];
-    if (!faction && regionSlug !== 'all') return <RegionsIntro factions={factions}/>;
+    if (!faction && regionSlug !== 'all') {
+        return (
+            <StartPage page="regions">
+                {t('빛나는 왕국부터 저주받은 섬까지. 챔피언들이 태어나고 싸운 땅을 둘러보세요.', 'From shining kingdoms to cursed isles. Explore the lands where the champions were born and fought.')}
+            </StartPage>
+        );
+    }
     if (!faction) {
         return (
             <div className="page">
