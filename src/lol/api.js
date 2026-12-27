@@ -78,18 +78,16 @@ const REGION_IMAGES = {
     piltover: `${UNIVERSE_IMAGES}/universe/3f39c550d19ef1db58bcbdc879c872d2c1674e96-1920x1078.jpg?accountingTag=LoL`,
     // 모래 속에서 솟아오른 도시와 태양 원판
     shurima: `${UNIVERSE_IMAGES}/universe/e0805e2d0b20f06b7fa6ecfc03a4adfaa7627bd1-1920x833.jpg?accountingTag=LoL`,
-    // 「하이 실버미어」 바위산 꼭대기의 흰 성채 도시
-    demacia: `${UNIVERSE_IMAGES}/universe_live/3b37fbd9906411615fcf2e5f00b27bfd372cec12-1598x1080.jpg?accountingTag=LoL`,
-    // 붉은 깃발이 걸린 성문과 녹서스 병사들
-    noxus: `${UNIVERSE_IMAGES}/universe_live/c735ad2e6eef76fef6b32b97c9bcf06bda3b65b7-1920x891.jpg?accountingTag=LoL`,
-    // 「이케시아 함락」 군대를 덮치는 거대한 공허 괴물
-    void: `${UNIVERSE_IMAGES}/universe/cff392be16fbc5d58802be94d37be8d40dcca3ef-1920x866.jpg?accountingTag=LoL`,
+    // 「대광장」 통치자의 임명식에 모인 데마시아 시민들
+    demacia: `${UNIVERSE_IMAGES}/universe_live/e642b245f57dc2457f41c147a3ec9cd9a5fe4712-1795x1010.jpg?accountingTag=LoL`,
+    // 녹서스 도시 전경. 유니버스 대표 그림과 같은 풍경을 더 넓게 그린 것
+    noxus: `${UNIVERSE_IMAGES}/universe_live/b824f0dbbab967b775a12053e3e5a912e5c3de5b-1920x653.jpg?accountingTag=LoL`,
     // 무소속은 유니버스에 지역 페이지가 없어서, 아우렐리온 솔 소설 「두 개의 새벽」의 그림을 쓴다.
     unaffiliated: `${UNIVERSE_IMAGES}/universe/216b65d9b80814d4ca010d3068cfb84c785e4ad4-1215x717.jpg?accountingTag=LoL`,
 };
 
-// 넓은 칸에서는 그림 위아래가 잘린다. 얼굴이나 성 꼭대기가 위쪽에 있는 그림은 위쪽을 보여준다.
-const IMAGE_POSITIONS = {demacia: 'center 20%', unaffiliated: 'center 15%'};
+// 넓은 칸에서는 그림 위아래가 잘린다. 얼굴이나 건물 꼭대기가 위쪽에 있는 그림은 위쪽을 보여준다.
+const IMAGE_POSITIONS = {demacia: 'center 10%', unaffiliated: 'center 15%'};
 
 // 어느 지역에도 속하지 않은 챔피언은 'unaffiliated' 로 온다. 지역 목록에는 없으므로 직접 만든다. (설명은 직접 쓴 글)
 const UNAFFILIATED = {
