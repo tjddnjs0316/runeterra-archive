@@ -6,17 +6,17 @@ const START_IMAGE = './home.webp';
 
 /*
     표지: 배경 그림 위에 제목과 큰 버튼 네 개를 둔다.
-    버튼은 메뉴마다 있는 시작 화면을 건너뛰고 내용으로 바로 들어간다. (맨 위 메뉴는 시작 화면을 거친다)
+    버튼을 누르면 맨 위 메뉴와 똑같이 그 메뉴의 시작 화면(고른 그림이 있는 화면)부터 나온다.
 */
 export default function Home({champions, factions}) {
     // 실제 땅이 있는 지역의 수 (무소속은 뺀다)
     const regionCount = Object.keys(factions ?? {}).filter(slug => slug !== 'unaffiliated' && factions[slug].image).length;
 
     const doors = [
-        ['#/champions/all', t('챔피언', 'Champions'), t(`${champions.length}명 모두 보기`, `See all ${champions.length}`)],
-        ['#/relations/map', t('관계도', 'Relations'), t('누가 누구와 얽혔는지', 'Who is tied to whom')],
-        ['#/regions/all', t('지역', 'Regions'), regionCount ? t(`${regionCount}곳 둘러보기`, `Explore all ${regionCount}`) : t('둘러보기', 'Explore')],
-        ['#/timeline/map', t('연대기', 'Timeline'), t(`사건 ${TIMELINE.length}개 읽기`, `Read ${TIMELINE.length} events`)],
+        ['#/champions', t('챔피언', 'Champions'), t(`${champions.length}명 모두 보기`, `See all ${champions.length}`)],
+        ['#/relations', t('관계도', 'Relations'), t('누가 누구와 얽혔는지', 'Who is tied to whom')],
+        ['#/regions', t('지역', 'Regions'), regionCount ? t(`${regionCount}곳 둘러보기`, `Explore all ${regionCount}`) : t('둘러보기', 'Explore')],
+        ['#/timeline', t('연대기', 'Timeline'), t(`사건 ${TIMELINE.length}개 읽기`, `Read ${TIMELINE.length} events`)],
     ];
 
     return (
