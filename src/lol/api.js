@@ -82,12 +82,13 @@ const REGION_IMAGES = {
     demacia: `${UNIVERSE_IMAGES}/universe_live/e642b245f57dc2457f41c147a3ec9cd9a5fe4712-1795x1010.jpg?accountingTag=LoL`,
     // 녹서스 도시 전경. 유니버스 대표 그림과 같은 풍경을 더 넓게 그린 것
     noxus: `${UNIVERSE_IMAGES}/universe_live/b824f0dbbab967b775a12053e3e5a912e5c3de5b-1920x653.jpg?accountingTag=LoL`,
-    // 무소속은 유니버스에 지역 페이지가 없어서, 아우렐리온 솔 소설 「두 개의 새벽」의 그림을 쓴다.
-    unaffiliated: `${UNIVERSE_IMAGES}/universe/216b65d9b80814d4ca010d3068cfb84c785e4ad4-1215x717.jpg?accountingTag=LoL`,
+    // 무소속은 유니버스에 지역 페이지가 없어서 직접 고른 그림을 쓴다. (public/regions 폴더에 있는 파일)
+    // 갈림길에 선 라이즈와 하늘의 별의 용
+    unaffiliated: './regions/unaffiliated.webp',
 };
 
 // 넓은 칸에서는 그림 위아래가 잘린다. 얼굴이나 건물 꼭대기가 위쪽에 있는 그림은 위쪽을 보여준다.
-const IMAGE_POSITIONS = {demacia: 'center 10%', unaffiliated: 'center 15%'};
+const IMAGE_POSITIONS = {demacia: 'center 10%', unaffiliated: 'center 25%'};
 
 // 어느 지역에도 속하지 않은 챔피언은 'unaffiliated' 로 온다. 지역 목록에는 없으므로 직접 만든다. (설명은 직접 쓴 글)
 const UNAFFILIATED = {
