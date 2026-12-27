@@ -1,34 +1,100 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ERAS, TIMELINE } from '../lol/timeline.js';
-import { iconUrl } from '../lol/api.js';
+import { centeredUrl, iconUrl, sizedImage, splashUrl } from '../lol/api.js';
 import { plural, t } from '../lol/i18n.js';
-import { LANES, LANE_WIDTH, laneX } from '../lol/lanes.js';
 import { regionColor } from '../lol/regionColor.js';
 import EventPage from './EventPage.jsx';
+import { sortRegions } from './Regions.jsx';
 import StartPage from './StartPage.jsx';
+
+// 시대 제목 뒤에 까는 풍경. ERAS 와 같은 순서(오래된 시대부터)이고, 그 시대의 큰 사건이 일어난 지역이다.
+const ERA_SCENES = ['mount-targon', 'shurima', 'shadow-isles', 'demacia', 'ionia', 'piltover'];
+
+// 사건 카드의 대표 인물 { 사건id: 챔피언id }
+// 같은 얼굴이 되풀이되지 않게, 아직 안 쓴 인물을 고른다. 모두 썼으면 첫 번째 인물을 쓴다.
+// 인물이 한 명뿐인 사건은 고를 여지가 없으므로, 인물이 적은 사건부터 정한다.
+const LEADS = {};
+const used = new Set();
+for (const e of [...TIMELINE].sort((a, b) => a.champions.length - b.champions.length)) {
+    LEADS[e.id] = e.champions.find(id => !used.has(id)) ?? e.champions[0];
+    used.add(LEADS[e.id]);
+}
+
+// 사건 카드. 시대마다 첫 카드는 크게(big) 보여준다.
+function EventCard({event, big, byId, regionName, onOpen}) {
+    const cast = event.champions.map(id => byId[id]).filter(Boolean);
+    return (
+        <a className={big ? 'event-card big' : 'event-card'} href={`#/timeline/${event.id}`} onClick={onOpen}>
+            <span className="event-card-img">
+                <img
+                    src={centeredUrl(LEADS[event.id])}
+                    alt=""
+                    loading="lazy"
+                    // 가운데 맞춤 그림이 없는 챔피언은 보통 원화로 바꾼다.
+                    onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = splashUrl(LEADS[event.id]); }}
+                />
+            </span>
+            <span className="event-card-text">
+                <span className="event-card-regions">
+                    {event.regions.map(r => <span key={r} style={{color: regionColor(r)}}>{regionName(r)}</span>)}
+                </span>
+                <strong>{event.title}</strong>
+                <span className="event-card-summary">{event.summary}</span>
+                <span className="event-card-faces">
+                    {cast.slice(0, 6).map(c => <img key={c.id} src={iconUrl(c)} alt={c.name} title={c.name} loading="lazy"/>)}
+                    {cast.length > 6 && <span className="muted small">+{cast.length - 6}</span>}
+                </span>
+            </span>
+        </a>
+    );
+}
 
 /*
     룬테라 연대기
-    - eventId 가 없으면 시작 화면, 'map' 이면 연대기 지도, 사건 id 면 그 사건 페이지를 보여준다.
-    - 지도: 지역마다 세로줄이 하나씩 있고, 사건은 관련된 지역 줄 위에 점으로 찍힌다. 여러 지역이 얽히면 가로선으로 잇는다.
-    - 지역 이름을 누르면 그 지역 사건만, 인물을 고르면 그 인물이 겪은 사건만 남는다.
+    - eventId 가 없으면 시작 화면, 'map' 이면 연대기, 사건 id 면 그 사건 페이지를 보여준다.
+    - 연대기: 시대마다 풍경이 크게 펼쳐지고, 그 아래에 사건이 그림 카드로 놓인다.
+    - 위에 붙어 다니는 시간 줄로 시대를 옮겨 다니고, 지역이나 인물을 고르면 그 사건만 남는다.
 */
 export default function Timeline({eventId, champions, factions, onOpenChampion, onOpenStory}) {
-    const [selected, setSelected] = useState([]);   // 고른 지역 slug 들 ([] = 전체)
+    const [region, setRegion] = useState('');       // 고른 지역 slug ('' = 전체)
     const [person, setPerson] = useState('');       // 따라갈 인물 id ('' = 전체)
-    const scrollRef = useRef(0);                    // 사건을 열기 직전의 지도 스크롤 위치
+    const [activeEra, setActiveEra] = useState(0);  // 지금 화면에 보이는 시대 번호
+    const lineRef = useRef(null);                   // 시간 줄 (좁은 화면에서는 옆으로 넘긴다)
+    const scrollRef = useRef(0);                    // 사건을 열기 직전의 스크롤 위치
 
     const event = TIMELINE.find(e => e.id === eventId);
 
     const showMap = eventId === 'map';
-    const lastEventRef = useRef(null);              // 바로 전에 보던 사건 (지도나 시작 화면이었으면 undefined)
+    const lastEventRef = useRef(null);              // 바로 전에 보던 사건 (연대기나 시작 화면이었으면 undefined)
 
-    // 사건을 열면 맨 위에서 시작하고, 사건에서 지도로 돌아오면 보던 자리로 돌아간다.
+    // 사건을 열면 맨 위에서 시작하고, 사건에서 연대기로 돌아오면 보던 자리로 돌아간다.
     useLayoutEffect(() => {
         const cameFromEvent = Boolean(lastEventRef.current);
         lastEventRef.current = event;
         window.scrollTo(0, showMap && cameFromEvent ? scrollRef.current : 0);
     }, [eventId]);
+
+    // 스크롤할 때마다, 시간 줄 바로 아래까지 올라온 마지막 시대를 '지금 시대'로 삼는다.
+    useEffect(() => {
+        if (!showMap) return;
+        const update = () => {
+            let now = 0;
+            ERAS.forEach((_, i) => {
+                const top = document.getElementById(`era-${i}`)?.getBoundingClientRect().top;
+                if (top < window.innerHeight * 0.4) now = i;
+            });
+            setActiveEra(now);
+        };
+        update();
+        window.addEventListener('scroll', update, {passive: true});
+        return () => window.removeEventListener('scroll', update);
+    }, [showMap, region, person]);
+
+    // 좁은 화면에서는 지금 시대의 이름이 보이도록 시간 줄을 옆으로 밀어 준다.
+    useEffect(() => {
+        const button = lineRef.current?.children[activeEra];
+        if (button) lineRef.current.scrollTo({left: button.offsetLeft - 40, behavior: 'smooth'});
+    }, [activeEra]);
 
     if (event) {
         return <EventPage key={event.id} event={event} champions={champions} factions={factions} onOpenChampion={onOpenChampion} onOpenStory={onOpenStory}/>;
@@ -45,12 +111,8 @@ export default function Timeline({eventId, champions, factions, onOpenChampion, 
     const byId = Object.fromEntries(champions.map(c => [c.id, c]));
     const regionName = slug => factions?.[slug]?.name ?? slug;
 
-    // 지역 버튼: 누르면 넣고, 다시 누르면 뺀다.
-    const toggleRegion = slug =>
-        setSelected(prev => prev.includes(slug) ? prev.filter(s => s !== slug) : [...prev, slug]);
-
     const visible = TIMELINE.filter(e =>
-        (selected.length === 0 || e.regions.some(r => selected.includes(r)))
+        (region === '' || e.regions.includes(region))
         && (person === '' || e.champions.includes(person)));
 
     // 인물 목록: 사건에 한 번이라도 나오는 챔피언만, 가나다순 (champions 가 이미 가나다순이다)
@@ -58,101 +120,89 @@ export default function Timeline({eventId, champions, factions, onOpenChampion, 
         .map(c => ({c, count: TIMELINE.filter(e => e.champions.includes(c.id)).length}))
         .filter(p => p.count > 0);
 
-    const isOn = slug => selected.length === 0 || selected.includes(slug);
-
-    // 세로줄 14개는 배경 그라데이션 하나로 그린다. (줄마다 태그를 만들면 사건 수 × 14 개가 필요하다)
-    const laneLines = LANES.map(slug => {
-        const x = laneX(slug);
-        const color = `color-mix(in srgb, ${regionColor(slug)} ${isOn(slug) ? 45 : 10}%, transparent)`;
-        return `transparent ${x - 1}px, ${color} ${x - 1}px, ${color} ${x + 1}px, transparent ${x + 1}px`;
-    }).join(', ');
+    // 지역이나 인물을 고르면 맨 위로 올라가서 처음 사건부터 보여준다.
+    const filterBy = (nextRegion, nextPerson) => {
+        setRegion(nextRegion);
+        setPerson(nextPerson);
+        window.scrollTo(0, 0);
+    };
 
     const jumpToEra = i => document.getElementById(`era-${i}`)?.scrollIntoView({behavior: 'smooth', block: 'start'});
 
     return (
-        <div className="page timeline-page" style={{'--lane': `${LANE_WIDTH}px`, '--lanes': LANES.length}}>
-            <div className="page-intro">
+        <div className="timeline-page">
+            <div className="timeline-intro">
                 <h2>{t('룬테라 연대기', 'Runeterra timeline')}</h2>
-                <p><span className="wide-only">{t('세로줄은 지역, 점은 사건입니다. 여러 지역이 얽힌 사건은 줄 사이가 이어집니다. ', 'Each vertical line is a region and each dot an event. A bar joins the regions an event touched. ')}</span>{t('라이엇은 정확한 연도를 거의 밝히지 않아 시대 순서로 정리했고, 같은 시대 안에서는 이어지는 이야기끼리 모았습니다.', 'Riot rarely gives exact years, so events are ordered by era, with connected stories kept together inside each one.')}</p>
+                <p>{t('라이엇은 정확한 연도를 거의 밝히지 않아 시대 순서로 정리했고, 같은 시대 안에서는 이어지는 이야기끼리 모았습니다.', 'Riot rarely gives exact years, so events are ordered by era, with connected stories kept together inside each one.')}</p>
             </div>
 
-            <div className="map-head">
-                <div className="lane-names" role="group" aria-label={t('지역으로 거르기', 'Filter by region')}>
-                    {LANES.map(slug => (
-                        <button
-                            key={slug}
-                            style={{'--accent': regionColor(slug)}}
-                            className={isOn(slug) ? '' : 'off'}
-                            aria-pressed={selected.includes(slug)}
-                            onClick={() => toggleRegion(slug)}
-                        >
-                            {regionName(slug)}
-                        </button>
-                    ))}
-                </div>
-                <div className="map-tools">
-                    <div className="map-filter">
-                        <select value={person} onChange={e => setPerson(e.target.value)} aria-label={t('인물 따라가기', 'Follow a character')}>
+            <div className="time-bar">
+                <div className="time-bar-body">
+                    <nav ref={lineRef} className="time-line" aria-label={t('시대로 이동', 'Jump to an era')}>
+                        {ERAS.map((era, i) => (
+                            <button
+                                key={era}
+                                className={i === activeEra ? 'active' : ''}
+                                aria-current={i === activeEra ? 'true' : undefined}
+                                disabled={!visible.some(e => e.era === era)}
+                                onClick={() => jumpToEra(i)}
+                            >
+                                {era}
+                            </button>
+                        ))}
+                    </nav>
+                    <div className="time-filter">
+                        <select value={region} onChange={e => filterBy(e.target.value, person)} aria-label={t('지역으로 거르기', 'Filter by region')}>
+                            <option value="">{t('모든 지역', 'All regions')}</option>
+                            {factions && sortRegions(factions).map(f => (
+                                <option key={f.slug} value={f.slug}>{f.name} ({TIMELINE.filter(e => e.regions.includes(f.slug)).length})</option>
+                            ))}
+                        </select>
+                        <select value={person} onChange={e => filterBy(region, e.target.value)} aria-label={t('인물 따라가기', 'Follow a character')}>
                             <option value="">{t('인물 따라가기', 'Follow a character')}</option>
                             {people.map(({c, count}) => <option key={c.id} value={c.id}>{c.name} ({count})</option>)}
                         </select>
-                        <span className="muted small">{t(`사건 ${visible.length}개`, plural(visible.length, 'event'))}</span>
-                        {(selected.length > 0 || person) && (
-                            <button className="text-btn" onClick={() => { setSelected([]); setPerson(''); }}>{t('모두 보기', 'Show all')}</button>
-                        )}
                     </div>
-                    <nav className="era-nav" aria-label={t('시대로 이동', 'Jump to an era')}>
-                        {ERAS.map((era, i) => (
-                            <button key={era} className="text-btn" disabled={!visible.some(e => e.era === era)} onClick={() => jumpToEra(i)}>{era}</button>
-                        ))}
-                    </nav>
                 </div>
             </div>
 
-            {visible.length === 0 && (
-                <p className="muted map-empty">{t('고른 지역과 인물이 함께 나오는 사건이 없어요.', 'No event matches both the regions and the character you picked.')}</p>
+            {(region || person) && (
+                <p className="time-result">
+                    {visible.length === 0
+                        ? t('고른 지역과 인물이 함께 나오는 사건이 없어요.', 'No event matches both the region and the character you picked.')
+                        : t(`사건 ${visible.length}개를 찾았어요.`, `${plural(visible.length, 'event')} found.`)}
+                    <button className="text-btn" onClick={() => filterBy('', '')}>{t('모두 보기', 'Show all')}</button>
+                </p>
             )}
 
-            <div className="map" style={{'--lane-lines': `linear-gradient(90deg, ${laneLines})`}}>
-                {ERAS.map((era, i) => {
-                    const events = visible.filter(e => e.era === era);
-                    if (events.length === 0) return null;
-                    return (
-                        <section key={era} id={`era-${i}`} className="era">
-                            <h3 className="era-title">{era}</h3>
-                            {events.map(e => {
-                                const xs = e.regions.map(laneX);
-                                const left = Math.min(...xs);
-                                return (
-                                    <a
-                                        key={e.id}
-                                        className="map-row"
-                                        href={`#/timeline/${e.id}`}
-                                        style={{'--accent': regionColor(e.regions[0])}}
-                                        onClick={() => { scrollRef.current = window.scrollY; }}
-                                    >
-                                        <span className="map-track" aria-hidden="true">
-                                            {xs.length > 1 && <i className="map-link" style={{left, width: Math.max(...xs) - left}}/>}
-                                            {e.regions.map(r => <i key={r} className="map-dot" style={{left: laneX(r), '--accent': regionColor(r)}}/>)}
-                                        </span>
-                                        <span className="map-text">
-                                            <strong>{e.title}</strong>
-                                            <span className="map-regions">
-                                                {e.regions.map(r => <span key={r} style={{color: regionColor(r)}}>{regionName(r)}</span>)}
-                                            </span>
-                                            <span className="map-summary">{e.summary}</span>
-                                        </span>
-                                        <span className="map-faces">
-                                            {e.champions.slice(0, 6).map(id => byId[id] && <img key={id} src={iconUrl(byId[id])} alt={byId[id].name} title={byId[id].name} loading="lazy"/>)}
-                                            {e.champions.length > 6 && <span className="muted small">+{e.champions.length - 6}</span>}
-                                        </span>
-                                    </a>
-                                );
-                            })}
-                        </section>
-                    );
-                })}
-            </div>
+            {ERAS.map((era, i) => {
+                const events = visible.filter(e => e.era === era);
+                if (events.length === 0) return null;
+                const scene = factions?.[ERA_SCENES[i]];
+                return (
+                    <section key={era} id={`era-${i}`} className="era">
+                        <div className="era-head">
+                            {scene?.image && <img src={sizedImage(scene.image, 1920)} alt="" loading={i === 0 ? 'eager' : 'lazy'} style={{objectPosition: scene.imagePosition}}/>}
+                            <div className="era-head-text">
+                                <h3>{era}</h3>
+                                <p>{t(`사건 ${events.length}개`, plural(events.length, 'event'))}</p>
+                            </div>
+                        </div>
+                        <div className="era-events">
+                            {events.map((e, k) => (
+                                <EventCard
+                                    key={e.id}
+                                    event={e}
+                                    big={k === 0}
+                                    byId={byId}
+                                    regionName={regionName}
+                                    onOpen={() => { scrollRef.current = window.scrollY; }}
+                                />
+                            ))}
+                        </div>
+                    </section>
+                );
+            })}
         </div>
     );
 }
