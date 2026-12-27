@@ -41,11 +41,16 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .logo-sub { margin-top: 4px; font-size: 11px; letter-spacing: 0.03em; color: #d8c08a; }
 :lang(en) .logo-text { font-family: Cinzel, var(--serif); font-weight: 700; }
 :lang(en) .logo-name { font-size: 25px; letter-spacing: 0.06em; }
-:lang(en) .logo-sub { letter-spacing: 0.09em; }
+:lang(en) .logo-sub { font-size: 12px; letter-spacing: 0.32em; }
 @media (max-width: 900px) {
   .logo-mark { height: 38px; }
   .logo-name { font-size: 25px; }
-  :lang(en) .logo-name { font-size: 20px; }
+  :lang(en) .logo-name { font-size: 18px; }
+  :lang(en) .logo-sub { font-size: 11px; }
+}
+@media (max-width: 380px) {
+  .lol-logo { gap: 8px; }
+  :lang(en) .logo-name { font-size: 16px; }
 }
 .tabs { display: flex; gap: 24px; height: 100%; }
 .tab { display: flex; align-items: center; color: var(--soft); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; border-top: 2px solid transparent; transition: color 0.15s var(--ease); }
