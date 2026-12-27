@@ -8,7 +8,8 @@ import { useEffect, useState } from 'react';
       #/relations         관계도 시작 화면
       #/relations/map     전체 관계도
       #/relations/Ahri    한 인물의 관계도
-      #/regions           지역 목록
+      #/regions           지역 시작 화면
+      #/regions/all       지역 목록
       #/regions/ionia     지역 페이지
       #/timeline          연대기
       #/timeline/icathia  연대기의 한 사건

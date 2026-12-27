@@ -133,7 +133,11 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 
 /* 큰 그림 (챔피언 · 지역 페이지) */
 .dex-main { min-width: 0; scroll-margin-top: var(--header); }
-/* 챔피언·관계도 시작 화면: 인물 그림을 세로로 나란히 */
+/* 챔피언 시작 화면: 그림 한 장 위에 제목 */
+.dex-intro { position: relative; height: calc(100vh - var(--header)); min-height: 520px; overflow: hidden; background: var(--deep); }
+.dex-intro img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 30%; animation: fade 0.4s var(--ease); }
+.dex-intro .start-text { padding-top: 120px; }
+/* 관계도 시작 화면: 인물 그림을 세로로 나란히 */
 .start { position: relative; height: calc(100vh - var(--header)); min-height: 520px; overflow: hidden; background: var(--deep); }
 .start-faces { display: flex; height: 100%; }
 .start-face { position: relative; flex: 1 1 0; min-width: 0; padding: 0; border: 0; border-right: 1px solid var(--deep); background: none; overflow: hidden; }
@@ -153,6 +157,18 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .pair + .pair { margin-left: 8px; }
 .pair::after { content: ''; position: absolute; top: 47%; left: 25%; right: 25%; height: 1px; background: var(--text); opacity: 0.7; pointer-events: none; }
 .pair-tag { position: absolute; z-index: 1; top: 47%; left: 50%; transform: translate(-50%, -50%); padding: 4px 12px; border-radius: 8px; background: var(--deep); font-family: var(--serif); font-size: 15px; font-weight: 700; white-space: nowrap; pointer-events: none; }
+/* 지역 시작 화면: 왼쪽에 글자, 오른쪽에 가로로 긴 풍경을 층층이 쌓는다. */
+.lands { display: grid; grid-template-columns: minmax(320px, 2fr) 5fr; height: calc(100vh - var(--header)); min-height: 520px; background: var(--deep); }
+.lands-text { align-self: end; padding: 48px 32px 48px 48px; }
+.lands-text h1 { font-size: clamp(40px, 5.6vw, 80px); line-height: 1.2; letter-spacing: -0.02em; }
+.lands-text p { margin-top: 12px; font-size: 18px; text-wrap: balance; }
+.lands-text .btn { margin-top: 24px; min-height: 48px; padding: 0 20px; }
+.lands-scenes { min-height: 0; display: flex; flex-direction: column; gap: 4px; }
+.lands-scenes a { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; text-decoration: none; }
+.lands-scenes a:focus-visible { outline-offset: -2px; }
+.lands-scenes img { width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0.7; transition: opacity 0.2s var(--ease); }
+.lands-scenes a:hover img, .lands-scenes a:focus-visible img { opacity: 1; }
+.lands-scenes span { position: absolute; inset: auto 0 0; padding: 40px 24px 12px; background: linear-gradient(transparent, rgba(18, 17, 15, 0.8)); font-family: var(--serif); font-size: 20px; font-weight: 700; }
 .hero, .region-hero { position: relative; height: calc(82vh - var(--header)); min-height: 440px; max-height: 760px; overflow: hidden; background: var(--deep) center / cover no-repeat; }
 .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; animation: fade 0.4s var(--ease); }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg), rgba(22, 21, 19, 0.7) 22%, transparent 62%); }
@@ -438,7 +454,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
   .champ-grid .empty { width: 100%; padding: 16px 0; }
   .page-champions .lol-footer { padding-left: 24px; }
   .hero, .region-hero { height: 60vh; min-height: 400px; }
-  .start { height: 60vh; min-height: 440px; }
+  /* 좁은 화면에서는 여섯 명이 다 보이도록 그림을 자르지 않고, 글자는 그림 아래에 둔다. */
+  .dex-intro { height: auto; min-height: 0; }
+  .dex-intro img { height: auto; aspect-ratio: 3 / 2; }
+  .dex-intro .start-text { position: relative; margin-top: -96px; padding-top: 64px; }
   .start-pairs { height: calc(100svh - var(--header)); }   /* 위에 검색창이 없으므로 화면을 꽉 채운다 */
   .page { padding: 40px 24px 64px; }
   .home-body { padding: calc(var(--header) + 12vh) 32px 32px; }
@@ -489,7 +508,13 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
   .hero-text, .region-page .hero-text { left: 20px; right: 20px; bottom: 80px; }
   .region-page .hero-text { bottom: 20px; }
   .hero-title { font-size: 16px; }
-  .start-faces > :nth-child(n + 5), .pair:nth-child(n + 3) { display: none; }
+  .lands { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; height: calc(100svh - var(--header)); min-height: 560px; }
+  .lands-scenes { order: -1; }
+  .lands-text { padding: 20px 20px 24px; }
+  .lands-text p { font-size: 16px; }
+  .lands-text .btn { margin-top: 16px; }
+  .lands-scenes span { padding: 24px 20px 8px; font-size: 17px; }
+  .pair:nth-child(n + 3) { display: none; }
   .pair-tag { padding: 4px 8px; font-size: 13px; }
   .start-face span { padding: 12px 8px 32px; font-size: 14px; text-align: center; }
   .start-text { padding: 120px 20px 24px; }

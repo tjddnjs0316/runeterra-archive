@@ -186,7 +186,7 @@ export default function Dex({champions, factions, index, setIndex, soundOn, onOp
                 {/* 아직 응답이 오지 않았거나, 이전 챔피언의 데이터라면 로딩 문구를 보여준다. */}
                 {/* key 가 바뀌면 ChampionCard 를 새로 만든다. 다른 챔피언으로 넘어가면 선택한 스킨·펼친 스토리가 처음 값으로 돌아간다. */}
                 {!champId ? (
-                    <DexIntro champions={champions} onSelect={selectChampion}/>
+                    <DexIntro count={champions.length}/>
                 ) : champion?.id !== champId ? (
                     <div className="center-msg"><div className="spinner"/>{t('불러오는 중', 'Loading')}</div>
                 ) : champion.failed ? (

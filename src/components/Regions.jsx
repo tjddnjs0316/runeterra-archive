@@ -5,6 +5,7 @@ import { lang, plural, t } from '../lol/i18n.js';
 import { regionColor } from '../lol/regionColor.js';
 import { TIMELINE } from '../lol/timeline.js';
 import EventList from './EventList.jsx';
+import RegionsIntro from './RegionsIntro.jsx';
 
 // 지역 순서: 이름순, '무소속'은 맨 뒤
 export function sortRegions(factions) {
@@ -227,7 +228,7 @@ function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpen
 
 /*
     지역 화면
-    regionSlug 가 없으면 지역 목록, 있으면 그 지역 페이지를 보여준다. (App 이 regionSlug 를 가지고 있다)
+    regionSlug 가 없으면 시작 화면, 'all' 이면 지역 목록, 지역 이름이면 그 지역 페이지를 보여준다. (App 이 regionSlug 를 가지고 있다)
 */
 export default function Regions({factions, champions, regionSlug, setRegionSlug, onOpenChampion, onOpenStory}) {
     const [stories, setStories] = useState(null);
@@ -238,7 +239,8 @@ export default function Regions({factions, champions, regionSlug, setRegionSlug,
 
     if (!factions) return <div className="center-msg">{t('지역 정보를 불러오지 못했어요.', 'Could not load the regions.')}</div>;
 
-    const faction = regionSlug ? factions[regionSlug] : null;
+    const faction = factions[regionSlug];
+    if (!faction && regionSlug !== 'all') return <RegionsIntro factions={factions}/>;
     if (!faction) {
         return (
             <div className="page">
@@ -256,7 +258,7 @@ export default function Regions({factions, champions, regionSlug, setRegionSlug,
             faction={faction}
             champions={champions}
             stories={stories}
-            onBack={() => setRegionSlug(null)}
+            onBack={() => setRegionSlug('all')}
             onOpenChampion={onOpenChampion}
             onOpenStory={onOpenStory}
         />
