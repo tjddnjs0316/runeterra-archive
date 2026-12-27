@@ -7,8 +7,9 @@ import Regions from './components/Regions.jsx';
 import StoryReader from './components/StoryReader.jsx';
 import Timeline from './components/Timeline.jsx';
 import { loadChampionList } from './lol/api.js';
-import { lang, switchLang, t } from './lol/i18n.js';
+import { lang, t } from './lol/i18n.js';
 import { regionColor } from './lol/regionColor.js';
+import LangMenu from './components/LangMenu.jsx';
 import Logo from './components/Logo.jsx';
 import { TIMELINE } from './lol/timeline.js';
 import { go, useRoute } from './lol/route.js';
@@ -151,8 +152,7 @@ export default function App() {
                     {soundOn ? <Volume2 size={18} strokeWidth={1.5}/> : <VolumeX size={18} strokeWidth={1.5}/>}
                     <span>{soundOn ? t('소리 켜짐', 'Sound on') : t('소리 꺼짐', 'Sound off')}</span>
                 </button>
-                {/* 지금 언어가 아니라 바꿀 언어를, 그 언어로 적는다. 그래야 못 읽는 언어로 들어와도 찾을 수 있다. */}
-                <button className="lang-toggle" lang={t('en', 'ko')} onClick={() => switchLang(t('en', 'ko'))}>{t('English', '한국어')}</button>
+                <LangMenu/>
             </header>
 
             {page === 'home' && <Home champions={champions} factions={factions} championHref={tabs[0][2]}/>}

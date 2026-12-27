@@ -52,8 +52,15 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .tab:hover { color: var(--text); }
 .tab.active { color: var(--text); border-bottom-color: var(--accent); }
 .sound-toggle { margin-left: auto; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border: 0; background: none; color: var(--soft); font-size: 14px; white-space: nowrap; border-radius: 8px; }
-.lang-toggle { height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--soft); font-size: 14px; white-space: nowrap; }
-.sound-toggle:hover, .lang-toggle:hover { color: var(--text); }
+.lang-toggle { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--soft); font-size: 14px; white-space: nowrap; }
+.sound-toggle:hover, .lang-toggle:hover, .lang-toggle[aria-expanded='true'] { color: var(--text); }
+.lang-menu { position: relative; }
+/* 버튼과 목록 사이 틈은 margin 이 아니라 padding 이어야, 마우스가 지나갈 때 목록이 닫히지 않는다. */
+.lang-drop { position: absolute; top: 100%; right: 0; min-width: 100%; padding-top: 4px; animation: fade 0.15s var(--ease); }
+.lang-drop ul { margin: 0; padding: 4px; list-style: none; border: 1px solid var(--line); border-radius: 12px; background: var(--raised); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); }
+.lang-drop button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-width: 128px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--soft); font-size: 14px; text-align: left; }
+.lang-drop button:hover { background: rgba(239, 233, 222, 0.1); color: var(--text); }
+.lang-drop button[aria-current] { color: var(--text); }
 /* 표지에서는 머리말이 그림 위에 얹힌다. */
 .page-home .lol-header { background: rgba(18, 17, 15, 0.55); border-color: transparent; }
 
