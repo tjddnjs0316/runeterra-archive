@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react';
 import ChampionCard from './ChampionCard.jsx';
 import { sortRegions } from './Regions.jsx';
-import { TAG_NAMES, iconUrl, loadChampionDetail, voiceUrl } from '../lol/api.js';
+import { iconUrl, loadChampionDetail, voiceUrl } from '../lol/api.js';
 import { t } from '../lol/i18n.js';
 import { searchChampions } from '../lol/search.js';
 
@@ -23,7 +23,6 @@ export default function Dex({champions, factions, index, setIndex, autoPlay, vis
 
     const [champion, setChampion] = useState(null);   // 현재 챔피언 상세 정보
     const [search, setSearch] = useState('');         // 검색창에 입력한 글자
-    const [role, setRole] = useState('');             // 선택한 역할 ('' = 전체)
     const [region, setRegion] = useState('');         // 선택한 지역 ('' = 전체)
 
     // useRef: 화면에 그려진 DOM 요소(오른쪽 카드 영역)를 가리킨다. 값이 바뀌어도 다시 렌더링되지 않는다.
@@ -34,11 +33,10 @@ export default function Dex({champions, factions, index, setIndex, autoPlay, vis
     const champId = current?.id ?? null;
     const faction = factions && current?.faction ? factions[current.faction] : null;
 
-    // 검색어·역할·지역 세 조건을 모두 만족하는 챔피언만 남긴다.
+    // 검색어·지역 두 조건을 모두 만족하는 챔피언만 남긴다.
     // 글자를 칠 때마다 다시 계산되므로 아래 아이콘 목록이 바로바로 바뀐다. 그 글자로 시작하는 이름이 앞에 온다.
     const filtered = searchChampions(champions, search).filter(c =>
-        (role === '' || c.tags.includes(role))
-        && (region === '' || c.faction === region)
+        region === '' || c.faction === region
     );
 
     /*
@@ -143,10 +141,6 @@ export default function Dex({champions, factions, index, setIndex, autoPlay, vis
                     </form>
 
                     <div className="filters">
-                        <select value={role} onChange={e => setRole(e.target.value)} aria-label={t('역할', 'Role')}>
-                            <option value="">{t('모든 역할', 'All roles')}</option>
-                            {Object.entries(TAG_NAMES).map(([tag, label]) => <option key={tag} value={tag}>{label}</option>)}
-                        </select>
                         {factions && (
                             <select value={region} onChange={e => setRegion(e.target.value)} aria-label={t('지역', 'Region')}>
                                 <option value="">{t('모든 지역', 'All regions')}</option>

@@ -1,6 +1,6 @@
 /*
     데이터 요청과 공통 도구를 모아 둔 파일
-    [Data Dragon] https://developer.riotgames.com/docs/lol#data-dragon : 이름, 칭호, 역할, 원화
+    [Data Dragon] https://developer.riotgames.com/docs/lol#data-dragon : 이름, 칭호, 원화
     [유니버스]   https://universe.leagueoflegends.com/ko_KR/        : 소속 지역, 지역 소개, 전체 스토리, 대표 대사, 관련 챔피언
                  (공식 문서가 있는 API 는 아니라서, 실패해도 도감은 보이게 만든다.)
 */
@@ -45,15 +45,6 @@ export function sizedImage(url, width) {
 // 파일 이름은 영문 id 가 아니라 숫자 key 이다. (가렌 = 86) key 는 champion.json 에 들어 있다.
 export const voiceUrl = c =>
     `https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/${t('ko_kr', 'default')}/v1/champion-choose-vo/${c.key}.ogg`;
-
-// tags(역할)는 ko_KR 로 요청해도 영어로 오므로 직접 바꿔준다.
-export const TAG_NAMES = lang === 'en' ? {
-    Fighter: 'Fighter', Tank: 'Tank', Mage: 'Mage',
-    Assassin: 'Assassin', Marksman: 'Marksman', Support: 'Support',
-} : {
-    Fighter: '전사', Tank: '탱커', Mage: '마법사',
-    Assassin: '암살자', Marksman: '원거리 딜러', Support: '서포터',
-};
 
 // 유니버스 주소의 챔피언 이름(slug)은 대부분 Data Dragon id 를 소문자로 바꾼 것과 같다. (Garen -> garen)
 // 다른 챔피언만 따로 적어 둔다.

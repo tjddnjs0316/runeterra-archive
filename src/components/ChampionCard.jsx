@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Square, Volume2 } from 'lucide-react';
-import { TAG_NAMES, iconUrl, loadStories, sizedImage, splashUrl, stripTags, toParagraphs, universeLink } from '../lol/api.js';
+import { iconUrl, loadStories, sizedImage, splashUrl, stripTags, toParagraphs, universeLink } from '../lol/api.js';
 import { lang, t } from '../lol/i18n.js';
 import { RELATIONS } from '../lol/relations.js';
 import { TIMELINE } from '../lol/timeline.js';
@@ -66,10 +66,11 @@ export default function ChampionCard({champion, summary, faction, champions, onS
                 <div className="hero-text">
                     <p className="hero-title">{champion.title}</p>
                     <h2>{champion.name}{lang === 'ko' && <span className="en-name" lang="en">{summary.otherName}</span>}</h2>
-                    <div className="hero-meta">
-                        {faction && <button className="region-link" onClick={() => onOpenRegion(faction.slug)}>{faction.name}</button>}
-                        {champion.tags.map(tag => <span key={tag}>{TAG_NAMES[tag] ?? tag}</span>)}
-                    </div>
+                    {faction && (
+                        <div className="hero-meta">
+                            <button className="region-link" onClick={() => onOpenRegion(faction.slug)}>{faction.name}</button>
+                        </div>
+                    )}
                 </div>
                 {/* 선택 대사 듣기: 재생 중이면 소리 막대가 움직이고, 다시 누르면 멈춘다. */}
                 <button
