@@ -93,8 +93,6 @@ function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpen
     return (
         <article className="region-page">
             <div className="region-hero" style={faction.image ? {backgroundImage: `url("${sizedImage(faction.image, 1920)}")`} : undefined}>
-                {/* 지역 대표 영상(webm)이 있으면 소리 없이 반복 재생한다. 영상이 안 되면 뒤의 배경 그림이 보인다. */}
-                {detail?.video && <video src={detail.video} autoPlay muted loop playsInline/>}
                 <div className="hero-shade"/>
                 <button className="btn back-btn" onClick={onBack}><ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true"/>{t('모든 지역', 'All regions')}</button>
                 <div className="hero-text">

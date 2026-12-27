@@ -127,7 +127,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 /* 큰 그림 (챔피언 · 지역 페이지) */
 .dex-main { min-width: 0; scroll-margin-top: var(--header); }
 .hero, .region-hero { position: relative; height: calc(82vh - var(--header)); min-height: 440px; max-height: 760px; overflow: hidden; background: var(--deep) center / cover no-repeat; }
-.hero > img, .region-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; animation: fade 0.4s var(--ease); }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; animation: fade 0.4s var(--ease); }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg), rgba(22, 21, 19, 0.7) 22%, transparent 62%); }
 .hero-text { position: absolute; left: 48px; right: 200px; bottom: 32px; animation: rise 0.4s var(--ease); }
 .hero-text h2 { font-size: clamp(44px, 6.4vw, 96px); line-height: 1.15; letter-spacing: -0.02em; }

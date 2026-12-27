@@ -144,7 +144,7 @@ export async function loadChampionList() {
 }
 
 /*
-    지역 상세: 소개글, 대표 이미지·영상, 「룬테라 이야기」 같은 영상, 풍경 갤러리, 만화 링크
+    지역 상세: 소개글, 대표 이미지, 「룬테라 이야기」 같은 영상, 풍경 갤러리, 만화 링크
     modules 배열에 type 별로 섞여 오므로 종류별로 나눠서 돌려준다.
 */
 export async function loadFaction(slug) {
@@ -153,7 +153,6 @@ export async function loadFaction(slug) {
     return {
         overview: toParagraphs(json.faction.overview?.short),
         image: json.faction.image?.uri ?? null,
-        video: json.faction.video?.uri ?? null,
         videos: modules.filter(m => m.type === 'featured-video' && youtubeId(m.uri)).map(m => ({
             title: m.title,
             description: stripTags(m.description ?? ''),
