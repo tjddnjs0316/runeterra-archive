@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ERAS, TIMELINE } from '../lol/timeline.js';
-import { centeredUrl, iconUrl, sizedImage, splashUrl } from '../lol/api.js';
+import { ERAS, TIMELINE, sceneUrl } from '../lol/timeline.js';
+import { iconUrl, sizedImage, splashUrl } from '../lol/api.js';
 import { plural, t } from '../lol/i18n.js';
 import { regionColor } from '../lol/regionColor.js';
 import EventPage from './EventPage.jsx';
@@ -10,16 +10,6 @@ import StartPage from './StartPage.jsx';
 // 시대 제목 뒤에 까는 풍경. ERAS 와 같은 순서(오래된 시대부터)이고, 그 시대의 큰 사건이 일어난 지역이다.
 const ERA_SCENES = ['mount-targon', 'shurima', 'shadow-isles', 'demacia', 'ionia', 'piltover'];
 
-// 사건 카드의 대표 인물 { 사건id: 챔피언id }
-// 같은 얼굴이 되풀이되지 않게, 아직 안 쓴 인물을 고른다. 모두 썼으면 첫 번째 인물을 쓴다.
-// 인물이 한 명뿐인 사건은 고를 여지가 없으므로, 인물이 적은 사건부터 정한다.
-const LEADS = {};
-const used = new Set();
-for (const e of [...TIMELINE].sort((a, b) => a.champions.length - b.champions.length)) {
-    LEADS[e.id] = e.champions.find(id => !used.has(id)) ?? e.champions[0];
-    used.add(LEADS[e.id]);
-}
-
 // 사건 카드. 시대마다 첫 카드는 크게(big) 보여준다.
 function EventCard({event, big, byId, regionName, onOpen}) {
     const cast = event.champions.map(id => byId[id]).filter(Boolean);
@@ -27,11 +17,11 @@ function EventCard({event, big, byId, regionName, onOpen}) {
         <a className={big ? 'event-card big' : 'event-card'} href={`#/timeline/${event.id}`} onClick={onOpen}>
             <span className="event-card-img">
                 <img
-                    src={centeredUrl(LEADS[event.id])}
+                    src={sceneUrl(event.id, big ? 1200 : 800)}
                     alt=""
                     loading="lazy"
-                    // 가운데 맞춤 그림이 없는 챔피언은 보통 원화로 바꾼다.
-                    onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = splashUrl(LEADS[event.id]); }}
+                    // 장면 그림을 못 받으면 첫 번째 인물의 원화로 바꾼다.
+                    onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = splashUrl(event.champions[0]); }}
                 />
             </span>
             <span className="event-card-text">

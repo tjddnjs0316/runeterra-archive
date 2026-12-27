@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { TIMELINE, loadEventDetails } from '../lol/timeline.js';
-import { centeredUrl, iconUrl, loadStories, splashUrl } from '../lol/api.js';
+import { TIMELINE, loadEventDetails, sceneUrl } from '../lol/timeline.js';
+import { iconUrl, loadStories, splashUrl } from '../lol/api.js';
 import { regionColor } from '../lol/regionColor.js';
 import { t } from '../lol/i18n.js';
 import { go } from '../lol/route.js';
@@ -24,7 +24,7 @@ function LinkedEvents({title, events}) {
 }
 
 /*
-    사건 페이지: 등장인물 원화 → 본문 → 인물마다 한 일 → 앞뒤로 이어진 사건 → 관련 소설
+    사건 페이지: 장면 그림 → 본문 → 인물마다 한 일 → 앞뒤로 이어진 사건 → 관련 소설
     키보드 ← → 로 시대순 이전·다음 사건으로 넘긴다.
 */
 export default function EventPage({event, champions, factions, onOpenChampion, onOpenStory}) {
@@ -72,17 +72,13 @@ export default function EventPage({event, champions, factions, onOpenChampion, o
     return (
         <article className="event-page" style={{'--accent': regionColor(event.regions[0])}}>
             <div className="event-hero">
-                <div className="event-panels" aria-hidden="true">
-                    {cast.slice(0, 3).map(c => (
-                        <img
-                            key={c.id}
-                            src={centeredUrl(c.id)}
-                            alt=""
-                            // 가운데 맞춤 그림이 없는 챔피언은 보통 원화로 바꾼다.
-                            onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = splashUrl(c.id); }}
-                        />
-                    ))}
-                </div>
+                <img
+                    className="event-scene"
+                    src={sceneUrl(event.id, 1920)}
+                    alt=""
+                    // 장면 그림을 못 받으면 첫 번째 인물의 원화로 바꾼다.
+                    onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = splashUrl(event.champions[0]); }}
+                />
                 <div className="hero-shade"/>
                 <a className="btn back-btn" href="#/timeline/map"><ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true"/>{t('연대기', 'Timeline')}</a>
                 <div className="hero-text">

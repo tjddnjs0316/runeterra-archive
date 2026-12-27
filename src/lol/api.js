@@ -57,7 +57,7 @@ export function toSlug(id) {
     대표 그림을 바꿔 쓰는 지역
     유니버스가 정해 둔 그림이 지역 분위기를 잘 못 보여줘서, 같은 지역 페이지의 풍경 그림으로 바꿨다.
 */
-const UNIVERSE_IMAGES = 'https://cmsassets.rgpub.io/sanity/images/dsfx7636';
+export const UNIVERSE_IMAGES = 'https://cmsassets.rgpub.io/sanity/images/dsfx7636';
 const REGION_IMAGES = {
     // 「밴들 나무」 요들들이 모인 나무집
     'bandle-city': `${UNIVERSE_IMAGES}/universe/f1e3c6d09e5dfa75a7c3a786e87757a04499d76a-800x491.jpg?accountingTag=LoL`,

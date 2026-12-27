@@ -113,6 +113,7 @@ flowchart LR
 | --- | --- |
 | [Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon) | 챔피언 목록 · 이름 · 그림. 시작할 때 `versions.json`에서 최신 버전을 받아 와서, 새 챔피언이 나오면 자동으로 늘어납니다 (키 필요 없음) |
 | 리그 오브 레전드 유니버스 | 소속 지역, 챔피언 이야기, 단편 소설. 공식 문서가 없는 주소라 실패해도 도감은 동작합니다 |
+| [레전드 오브 룬테라 데이터](https://developer.riotgames.com/docs/lor) | 연대기 사건의 장면 그림 일부. 원본이 커서 줄인 파일을 `public/events`에 담았습니다 |
 | CommunityDragon | 챔피언 선택 대사(ogg). ogg를 못 트는 브라우저에서는 대사 버튼이 꺼집니다 |
 | 직접 정리 | 연대기 사건 100개와 사건 본문은 공식 챔피언 이야기를 읽고 요약했습니다. 관계 설명은 공식 이야기와 대조해 115개를 고치고 근거 없는 6개를 뺐습니다 |
 | 나무위키 | 관계 설명을 정리할 때 참고했습니다 (CC BY-NC-SA 2.0 KR, 화면에 출처 표시) |
@@ -142,6 +143,7 @@ src/
   lol/relations.json     챔피언 사이의 관계 설명 (relations.js 가 언어에 맞는 파일을 고른다)
   lol/relationGraph.js   관계도 계산 (이웃, 두 인물을 잇는 길, 얼굴 배치)
   lol/timeline.js        연대기 (시대 목록, 데이터 설명)
+  lol/eventScenes.json   사건마다 짝지은 장면 그림
   lol/events.json        연대기 사건 100개 (제목 · 요약 · 인물마다 한 일 · 이어진 사건)
   lol/eventDetails.json  사건 본문과 근거가 된 챔피언 이야기
   lol/stories.json       단편 소설 목록 (npm run stories 로 생성)
@@ -163,7 +165,7 @@ src/
     Timeline.jsx         연대기
     EventPage.jsx        사건 페이지
     EventList.jsx        사건 짧은 목록 (챔피언 · 지역 화면)
-public/                  로고(favicon.svg), 표지와 시작 화면 그림
+public/                  로고(favicon.svg), 표지와 시작 화면 그림, 연대기 장면 그림(events)
 scripts/build-stories.mjs  소설 목록 생성 스크립트
 docs/screenshots/        README 화면 사진
 lol.jsx                  수업용 원본 (한 파일 버전, 앱에서는 쓰지 않음)
