@@ -101,6 +101,17 @@ export function shuffle(arr) {
 }
 
 /*
+    대표 그림을 바꿔 쓰는 지역
+    유니버스가 정해 둔 그림이 지역 분위기를 잘 못 보여줘서, 같은 지역 페이지의 풍경 그림으로 바꿨다.
+    밴들 시티: 새까만 숲 → 「밴들 나무」,  빌지워터: 안개 낀 바위섬 → 「고지대」(등불 켜진 술집과 배)
+*/
+const UNIVERSE_IMAGES = 'https://cmsassets.rgpub.io/sanity/images/dsfx7636/universe';
+const REGION_IMAGES = {
+    'bandle-city': `${UNIVERSE_IMAGES}/f1e3c6d09e5dfa75a7c3a786e87757a04499d76a-800x491.jpg?accountingTag=LoL`,
+    bilgewater: `${UNIVERSE_IMAGES}/b2d3089700d3bcce2b7681904ca0329d5ea1532f-1920x828.jpg?accountingTag=LoL`,
+};
+
+/*
     전체 목록 요청: 보고 있는 언어 목록, 다른 언어 목록, 유니버스 목록을 Promise.all 로 동시에 요청한다.
     돌려주는 값
       champions : 이름순 배열. 각 챔피언에 otherName(다른 언어 이름. 한국어로 볼 때는 영어 이름), slug(유니버스 이름), faction(지역 slug) 이 붙는다.
@@ -125,7 +136,7 @@ export async function loadChampionList() {
                 slug: f.slug,
                 name: f.name,
                 description: stripTags(f.description),
-                image: f.image?.uri,
+                image: REGION_IMAGES[f.slug] ?? f.image?.uri,
             };
         });
     }
