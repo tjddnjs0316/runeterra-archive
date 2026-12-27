@@ -4,14 +4,9 @@ import ChampionCard from './ChampionCard.jsx';
 import { sortRegions } from './Regions.jsx';
 import { iconUrl, loadChampionDetail, voiceUrl } from '../lol/api.js';
 import { t } from '../lol/i18n.js';
+import { duckMusic } from '../lol/music.js';
 import { searchChampions } from '../lol/search.js';
-
-// 이 브라우저가 ogg(Vorbis) 소리를 재생할 수 있는지. 빈 글자('')면 못 한다.
-const CAN_PLAY_OGG = typeof Audio !== 'undefined' && new Audio().canPlayType('audio/ogg; codecs="vorbis"') !== '';
-
-// 페이지가 열린 뒤 한 번이라도 누르거나 키를 쳤는지. 새로고침하자마자 소리가 나지 않게 하는 데 쓴다.
-let touched = false;
-for (const type of ['pointerdown', 'keydown']) window.addEventListener(type, () => { touched = true; }, {once: true, capture: true});
+import { CAN_PLAY_OGG, isTouched } from '../lol/sound.js';
 
 /*
     도감 화면: 왼쪽 검색·필터·아이콘 목록 + 오른쪽 챔피언 카드
@@ -69,13 +64,16 @@ export default function Dex({champions, factions, index, setIndex, autoPlay, vis
     // 화면에서 사라질 때 소리를 멈춘다.
     useEffect(() => () => audioRef.current?.pause(), []);
 
+    // 대사가 나오는 동안 배경 음악을 줄인다.
+    useEffect(() => duckMusic(playing), [playing]);
+
     /*
         챔피언이 바뀌거나, 자동 재생을 켜고 끄거나, 다른 탭에 다녀올 때마다 실행된다.
         자동 재생이 켜져 있으면 지금 챔피언의 대사를 틀고, 아니면 나오던 소리를 바로 멈춘다.
         새로고침하거나 링크로 막 들어온 직후(아직 아무것도 누르지 않았을 때)에는 틀지 않는다.
     */
     useEffect(() => {
-        if (autoPlay && visible && current && touched) playVoice(current);
+        if (autoPlay && visible && current && isTouched()) playVoice(current);
         else audioRef.current?.pause();
     }, [champId, autoPlay, visible]);
 

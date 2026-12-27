@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
+import { Music, Volume2, VolumeX } from 'lucide-react';
 import Dex from './components/Dex.jsx';
 import Home from './components/Home.jsx';
 import Relations from './components/Relations.jsx';
@@ -9,6 +9,8 @@ import StoryReader from './components/StoryReader.jsx';
 import Timeline from './components/Timeline.jsx';
 import { loadChampionList } from './lol/api.js';
 import { lang, t } from './lol/i18n.js';
+import { musicFor, setMusic } from './lol/music.js';
+import { CAN_PLAY_OGG } from './lol/sound.js';
 import { regionColor } from './lol/regionColor.js';
 import LangMenu from './components/LangMenu.jsx';
 import Logo from './components/Logo.jsx';
@@ -17,6 +19,7 @@ import { go, useRoute } from './lol/route.js';
 
 const SITE_NAME = t('룬록', 'RUNELOG');
 const AUTOPLAY_STORE = 'lol-voice-autoplay';
+const MUSIC_STORE = 'lol-music';
 
 // 라이엇 팬 콘텐츠 정책(Legal Jibber Jabber)에서 요구하는 안내문. 배포할 때 꼭 남겨 둔다.
 function Footer() {
@@ -34,19 +37,33 @@ function Footer() {
                     사람들의 견해나 의견을 반영하지 않습니다. Riot Games 및 관련 자산은 Riot Games, Inc.의 상표 또는 등록 상표입니다.
                 </p>
             )}
-            <p>{t('챔피언 음성은 CommunityDragon 이 공개한 게임 파일을 사용합니다.', 'Champion voice lines are game files published by CommunityDragon.')}</p>
+            <p>{t(
+                '챔피언 음성과 배경 음악(레전드 오브 룬테라)은 CommunityDragon 이 공개한 Riot Games 의 게임 파일을 사용합니다.',
+                'Champion voice lines and background music (Legends of Runeterra) are Riot Games files published by CommunityDragon.',
+            )}</p>
         </footer>
     );
 }
 
-// 대사 자동 재생 설정. 갑자기 소리가 나면 놀라므로, 직접 켠 사람만 켜진다. (처음에는 꺼짐)
-// localStorage 는 막혀 있을 수 있어서 try/catch 로 감싼다.
-function readAutoPlay() {
-    try {
-        return localStorage.getItem(AUTOPLAY_STORE) === 'on';
-    } catch {
-        return false;
+// 소리 설정(대사 자동 재생, 배경 음악). 갑자기 소리가 나면 놀라므로, 직접 켠 사람만 켜진다. (처음에는 꺼짐)
+// 고른 값은 저장해 둬서 다음에 와도 그대로다. localStorage 는 막혀 있을 수 있어서 try/catch 로 감싼다.
+function useSoundSetting(key) {
+    const [on, setOn] = useState(() => {
+        try {
+            return localStorage.getItem(key) === 'on';
+        } catch {
+            return false;
+        }
+    });
+    function toggle() {
+        setOn(!on);
+        try {
+            localStorage.setItem(key, on ? 'off' : 'on');
+        } catch {
+            // 저장 실패는 무시
+        }
     }
+    return [on, toggle];
 }
 
 export default function App() {
@@ -54,7 +71,8 @@ export default function App() {
     const [champions, setChampions] = useState([]);   // 전체 목록 (한글 가나다순)
     const [factions, setFactions] = useState(null);   // 지역 정보 (유니버스 실패 시 null)
     const [lastIndex, setLastIndex] = useState(null); // 챔피언 화면에서 마지막으로 본 순서 (전체 목록이면 -1, 아직 안 열었으면 null)
-    const [autoPlay, setAutoPlay] = useState(readAutoPlay); // 챔피언을 열 때 대사 자동 재생
+    const [autoPlay, toggleAutoPlay] = useSoundSetting(AUTOPLAY_STORE);   // 챔피언을 열 때 대사 자동 재생 (소리는 Dex 가 낸다)
+    const [musicOn, toggleMusic] = useSoundSetting(MUSIC_STORE);          // 배경 음악
     const [story, setStory] = useState(null);         // 읽고 있는 단편 소설 (null = 닫힘)
     const listScrollRef = useRef(0);                  // 챔피언을 고르기 직전, 전체 목록의 스크롤 위치
     const [loadError, setLoadError] = useState(false);
@@ -112,16 +130,15 @@ export default function App() {
         document.title = pageName ? `${pageName} | ${SITE_NAME}` : SITE_NAME;   // 첫 화면은 이름만 (길면 탭에서 잘림)
     }, [pageName]);
 
-    // 자동 재생 켜기/끄기. 고른 값은 저장해 둔다. (다음에 와도 그대로) 소리를 틀고 멈추는 일은 Dex 가 한다.
-    function toggleAutoPlay() {
-        const next = !autoPlay;
-        setAutoPlay(next);
-        try {
-            localStorage.setItem(AUTOPLAY_STORE, next ? 'on' : 'off');
-        } catch {
-            // 저장 실패는 무시
-        }
-    }
+    // 배경 음악: 소설을 읽는 중이면 그 소설의 지역, 아니면 보고 있는 화면의 지역. 정해진 지역이 없으면 메인 테마.
+    const music = musicFor(...(story?.regions ?? []), ...({
+        champions: [champion?.faction],
+        relations: [centerChampion?.faction],
+        regions: [regionSlug],
+        timeline: TIMELINE.find(e => e.id === route.id)?.regions,
+    }[page] ?? []));
+    useEffect(() => setMusic(musicOn ? music : null), [musicOn, music]);
+    const musicName = factions?.[music]?.name ?? t('룬테라', 'Runeterra');
 
     if (loadError) {
         return <div className="lol"><div className="center-msg">{t('챔피언 목록을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.', 'Could not load the champions. Check your connection and refresh.')}</div></div>;
@@ -152,6 +169,21 @@ export default function App() {
                     ))}
                 </nav>
                 <button
+                    className="sound-toggle music-toggle"
+                    onClick={toggleMusic}
+                    disabled={!CAN_PLAY_OGG}
+                    aria-pressed={musicOn}
+                    aria-label={t('배경 음악', 'Background music')}
+                    title={!CAN_PLAY_OGG
+                        ? t('이 브라우저에서는 음악을 틀 수 없어요.', 'This browser cannot play the music.')
+                        : musicOn
+                            ? t(`지금 음악: ${musicName}. 누르면 꺼져요.`, `Now playing: ${musicName}. Click to turn off.`)
+                            : t('누르면 화면에 맞는 지역의 음악이 나와요.', 'Click to play music that matches the region you are viewing.')}
+                >
+                    <Music size={18} strokeWidth={1.5}/>
+                    <span>{musicOn ? t('음악 켜짐', 'Music on') : t('음악 꺼짐', 'Music off')}</span>
+                </button>
+                <button
                     className="sound-toggle"
                     onClick={toggleAutoPlay}
                     aria-pressed={autoPlay}
@@ -161,7 +193,7 @@ export default function App() {
                         : t('누르면 챔피언을 열 때마다 대사가 나와요.', 'Click to play a voice line whenever you open a champion.')}
                 >
                     {autoPlay ? <Volume2 size={18} strokeWidth={1.5}/> : <VolumeX size={18} strokeWidth={1.5}/>}
-                    <span>{autoPlay ? t('자동 재생 켜짐', 'Autoplay on') : t('자동 재생 꺼짐', 'Autoplay off')}</span>
+                    <span>{autoPlay ? t('대사 켜짐', 'Voice on') : t('대사 꺼짐', 'Voice off')}</span>
                 </button>
                 <LangMenu/>
             </header>

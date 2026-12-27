@@ -59,9 +59,13 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .tab { display: flex; align-items: center; color: var(--soft); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; border-top: 2px solid transparent; transition: color 0.15s var(--ease); }
 .tab:hover { color: var(--text); }
 .tab.active { color: var(--text); border-bottom-color: var(--accent); }
-.sound-toggle { margin-left: auto; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border: 0; background: none; color: var(--soft); font-size: 14px; white-space: nowrap; border-radius: 8px; }
+.sound-toggle { height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border: 0; background: none; color: var(--soft); font-size: 14px; white-space: nowrap; border-radius: 8px; }
 .lang-toggle { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--soft); font-size: 14px; white-space: nowrap; }
-.sound-toggle[aria-pressed='true'], .sound-toggle:hover, .lang-toggle:hover, .lang-toggle[aria-expanded='true'] { color: var(--text); }
+.sound-toggle[aria-pressed='true'], .sound-toggle:hover:not(:disabled), .lang-toggle:hover, .lang-toggle[aria-expanded='true'] { color: var(--text); }
+/* 음악 버튼: 대사 버튼과 한 묶음으로 붙인다. 꺼져 있으면 음표에 빗금을 긋는다. */
+.music-toggle { position: relative; margin-left: auto; margin-right: -24px; }
+.music-toggle:disabled { opacity: 0.4; cursor: not-allowed; }
+.music-toggle[aria-pressed='false']::before { content: ''; position: absolute; left: 7px; top: 50%; width: 20px; height: 1.5px; background: currentColor; box-shadow: 0 1.5px 0 var(--deep); transform: rotate(45deg); }
 .flag { flex: none; width: 21px; height: 14px; border-radius: 2px; }
 .lang-name { display: flex; align-items: center; gap: 8px; }
 .lang-menu { position: relative; }
@@ -498,18 +502,30 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
   .cast { position: static; max-height: none; }
   .event-body, .event-links, .event-stories, .event-pager { padding: 40px 32px; }
 }
+@media (max-width: 1060px) {
+  /* 소리 버튼 두 개는 그림만 남긴다 */
+  .lol-header { gap: 24px; }
+  .sound-toggle span { display: none; }
+}
 @media (max-width: 800px) {
   .lol-header, .tabs { gap: 16px; }
-  .sound-toggle span { display: none; }
+  .sound-toggle { padding: 0 6px; }
+  .music-toggle { margin-right: -16px; }
+  .music-toggle[aria-pressed='false']::before { left: 5px; }
 }
 @media (max-width: 740px) {
   /* 머리말을 두 줄로: 이름·언어·소리 / 탭 */
   :root { --header: 92px; }
-  .lol-header { flex-wrap: wrap; align-content: center; gap: 0 12px; padding: 0 12px 0 16px; }
+  .lol-header { flex-wrap: wrap; align-content: center; gap: 0 4px; padding: 0 12px 0 16px; }
   .tabs { order: 1; width: 100%; height: 44px; gap: 20px; font-size: 15px; }
   .lang-toggle { height: 32px; gap: 6px; padding: 0 8px; }
+  .music-toggle { margin-right: 0; }
   .logo-mark { height: 44px; }
   :lang(en) .logo-mark { height: 38px; }
+}
+@media (max-width: 400px) {
+  /* 영어 이름이 길어서, 좁은 휴대폰에서는 언어 버튼에 국기만 남긴다 */
+  :lang(en) .lang-toggle span { display: none; }
 }
 @media (max-width: 600px) {
   .path { padding: 20px 16px; }
