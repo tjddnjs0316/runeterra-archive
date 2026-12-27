@@ -65,6 +65,7 @@ export const musicFor = (...regions) => regions.find(r => r && r !== 'home' && T
 
 let audio = null;        // 음악용 Audio 하나를 계속 다시 쓴다. 그래서 두 곡이 겹쳐 나오지 않는다.
 let wanted = null;       // 지금 틀어야 하는 음악 (null = 끔)
+let upNext = null;       // 지금 곡이 끝나면 틀 음악
 let current = null;      // audio 에 들어 있는 음악
 let trackVolume = 0;     // 지금 곡의 소리 크기
 let ducked = false;      // 챔피언 대사가 나오는 중이라 음악을 줄였는지
@@ -73,7 +74,7 @@ let waiting = false;     // 화면을 누르기를 기다리는 중인지
 let fadeTimer, switchTimer;
 const turn = {};         // 화면(지역)마다 다음에 틀 곡 번호
 
-const level = () => Math.min(trackVolume * LOUDNESS, 1) * (ducked ? 0.2 : 1);
+const level = () => Math.min(trackVolume * LOUDNESS, 1) * (ducked ? 0.45 : 1);
 
 // 소리 크기를 ms 동안 조금씩 바꾼다. 다 바뀌면 done 을 부른다.
 function fadeTo(target, ms, done) {
@@ -136,7 +137,11 @@ function apply() {
 
     if (!audio) {
         audio = new Audio();
-        audio.addEventListener('ended', () => { if (wanted) start(wanted); });   // 다음 곡
+        audio.addEventListener('ended', () => {
+            if (!wanted) return;
+            wanted = upNext;
+            start(wanted);
+        });
         audio.addEventListener('error', () => {
             current = null;
             failures += 1;
@@ -149,16 +154,21 @@ function apply() {
     } else if (audio.paused) {
         start(wanted);
     } else {
-        fadeTo(0, 800, () => start(wanted));
+        fadeTo(0, 1500, () => start(wanted));
     }
 }
 
 /*
     틀 음악을 정한다. key 는 TRACKS 의 이름이고, null 이면 끈다.
-    켜고 끄는 것은 바로 하고, 곡을 바꾸는 것은 잠깐 기다린다. (챔피언을 빠르게 넘길 때마다 새로 받지 않게)
+      - switchNow 가 true  : 듣던 곡을 서서히 줄이고 새 음악으로 바꾼다. (지역 · 사건 · 소설을 열었을 때)
+      - switchNow 가 false : 듣던 곡은 그대로 두고, 끝나면 새 음악으로 잇는다. (챔피언을 고르는 중에 음악이 자꾸 끊기지 않게)
+    켜고 끄는 것은 바로 하고, 곡을 바꾸는 것은 잠깐 기다린다. (빠르게 넘길 때마다 새로 받지 않게)
 */
-export function setMusic(key) {
-    if (!CAN_PLAY_OGG || key === wanted) return;
+export function setMusic(key, switchNow) {
+    if (!CAN_PLAY_OGG) return;
+    upNext = key;
+    if (key && wanted && current && !switchNow) return;
+    if (key === wanted) return;
     const switching = key && wanted;
     wanted = key;
     failures = 0;
@@ -171,7 +181,7 @@ export function setMusic(key) {
 export function duckMusic(on) {
     if (on === ducked) return;
     ducked = on;
-    if (audio && !audio.paused && wanted === current) fadeTo(level(), on ? 200 : 1200);
+    if (audio && !audio.paused && wanted === current) fadeTo(level(), on ? 500 : 1500);
 }
 
 // 다른 창이나 다른 앱으로 가면 멈추고, 돌아오면 이어서 튼다.

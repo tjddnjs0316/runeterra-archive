@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Music, Volume2, VolumeX } from 'lucide-react';
+import { Music } from 'lucide-react';
 import Dex from './components/Dex.jsx';
 import Home from './components/Home.jsx';
 import Relations from './components/Relations.jsx';
@@ -18,7 +18,6 @@ import { TIMELINE } from './lol/timeline.js';
 import { go, useRoute } from './lol/route.js';
 
 const SITE_NAME = t('룬록', 'RUNELOG');
-const AUTOPLAY_STORE = 'lol-voice-autoplay';
 const MUSIC_STORE = 'lol-music';
 
 // 라이엇 팬 콘텐츠 정책(Legal Jibber Jabber)에서 요구하는 안내문. 배포할 때 꼭 남겨 둔다.
@@ -45,12 +44,12 @@ function Footer() {
     );
 }
 
-// 소리 설정(대사 자동 재생, 배경 음악). 갑자기 소리가 나면 놀라므로, 직접 켠 사람만 켜진다. (처음에는 꺼짐)
+// 배경 음악 설정. 갑자기 소리가 나면 놀라므로, 직접 켠 사람만 켜진다. (처음에는 꺼짐)
 // 고른 값은 저장해 둬서 다음에 와도 그대로다. localStorage 는 막혀 있을 수 있어서 try/catch 로 감싼다.
-function useSoundSetting(key) {
+function useMusicSetting() {
     const [on, setOn] = useState(() => {
         try {
-            return localStorage.getItem(key) === 'on';
+            return localStorage.getItem(MUSIC_STORE) === 'on';
         } catch {
             return false;
         }
@@ -58,7 +57,7 @@ function useSoundSetting(key) {
     function toggle() {
         setOn(!on);
         try {
-            localStorage.setItem(key, on ? 'off' : 'on');
+            localStorage.setItem(MUSIC_STORE, on ? 'off' : 'on');
         } catch {
             // 저장 실패는 무시
         }
@@ -71,8 +70,7 @@ export default function App() {
     const [champions, setChampions] = useState([]);   // 전체 목록 (한글 가나다순)
     const [factions, setFactions] = useState(null);   // 지역 정보 (유니버스 실패 시 null)
     const [lastIndex, setLastIndex] = useState(null); // 챔피언 화면에서 마지막으로 본 순서 (전체 목록이면 -1, 아직 안 열었으면 null)
-    const [autoPlay, toggleAutoPlay] = useSoundSetting(AUTOPLAY_STORE);   // 챔피언을 열 때 대사 자동 재생 (소리는 Dex 가 낸다)
-    const [musicOn, toggleMusic] = useSoundSetting(MUSIC_STORE);          // 배경 음악
+    const [musicOn, toggleMusic] = useMusicSetting(); // 배경 음악
     const [story, setStory] = useState(null);         // 읽고 있는 단편 소설 (null = 닫힘)
     const listScrollRef = useRef(0);                  // 챔피언을 고르기 직전, 전체 목록의 스크롤 위치
     const [loadError, setLoadError] = useState(false);
@@ -137,8 +135,9 @@ export default function App() {
         regions: [regionSlug],
         timeline: TIMELINE.find(e => e.id === route.id)?.regions,
     }[page] ?? []));
-    useEffect(() => setMusic(musicOn ? music : null), [musicOn, music]);
-    const musicName = factions?.[music]?.name ?? t('룬테라', 'Runeterra');
+    // 지역·사건·소설을 열면 바로 바꾸고, 챔피언을 고르는 등 다른 화면에서는 듣던 곡이 끝난 뒤에 바꾼다.
+    const switchNow = Boolean(story || regionSlug || (page === 'timeline' && TIMELINE.some(e => e.id === route.id)));
+    useEffect(() => setMusic(musicOn ? music : null, switchNow), [musicOn, music, switchNow]);
 
     if (loadError) {
         return <div className="lol"><div className="center-msg">{t('챔피언 목록을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.', 'Could not load the champions. Check your connection and refresh.')}</div></div>;
@@ -169,7 +168,7 @@ export default function App() {
                     ))}
                 </nav>
                 <button
-                    className="sound-toggle music-toggle"
+                    className="sound-toggle"
                     onClick={toggleMusic}
                     disabled={!CAN_PLAY_OGG}
                     aria-pressed={musicOn}
@@ -177,23 +176,11 @@ export default function App() {
                     title={!CAN_PLAY_OGG
                         ? t('이 브라우저에서는 음악을 틀 수 없어요.', 'This browser cannot play the music.')
                         : musicOn
-                            ? t(`지금 음악: ${musicName}. 누르면 꺼져요.`, `Now playing: ${musicName}. Click to turn off.`)
+                            ? t('누르면 음악이 꺼져요.', 'Click to turn the music off.')
                             : t('누르면 화면에 맞는 지역의 음악이 나와요.', 'Click to play music that matches the region you are viewing.')}
                 >
                     <Music size={18} strokeWidth={1.5}/>
                     <span>{musicOn ? t('음악 켜짐', 'Music on') : t('음악 꺼짐', 'Music off')}</span>
-                </button>
-                <button
-                    className="sound-toggle"
-                    onClick={toggleAutoPlay}
-                    aria-pressed={autoPlay}
-                    aria-label={t('챔피언 대사 자동 재생', 'Play champion voice lines automatically')}
-                    title={autoPlay
-                        ? t('챔피언을 열 때마다 대사가 나와요. 누르면 꺼져요.', 'Voice lines play when you open a champion. Click to turn off.')
-                        : t('누르면 챔피언을 열 때마다 대사가 나와요.', 'Click to play a voice line whenever you open a champion.')}
-                >
-                    {autoPlay ? <Volume2 size={18} strokeWidth={1.5}/> : <VolumeX size={18} strokeWidth={1.5}/>}
-                    <span>{autoPlay ? t('대사 켜짐', 'Voice on') : t('대사 꺼짐', 'Voice off')}</span>
                 </button>
                 <LangMenu/>
             </header>
@@ -217,7 +204,6 @@ export default function App() {
                             if (index === -1) listScrollRef.current = window.scrollY;
                             openChampion(champions[i]);
                         }}
-                        autoPlay={autoPlay}
                         visible={page === 'champions' && !dexIntro}
                         onOpenRegion={openRegion}
                         onOpenStory={setStory}

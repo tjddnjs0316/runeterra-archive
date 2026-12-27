@@ -6,7 +6,7 @@ import { iconUrl, loadChampionDetail, voiceUrl } from '../lol/api.js';
 import { t } from '../lol/i18n.js';
 import { duckMusic } from '../lol/music.js';
 import { searchChampions } from '../lol/search.js';
-import { CAN_PLAY_OGG, isTouched } from '../lol/sound.js';
+import { CAN_PLAY_OGG } from '../lol/sound.js';
 
 /*
     도감 화면: 왼쪽 검색·필터·아이콘 목록 + 오른쪽 챔피언 카드
@@ -14,7 +14,7 @@ import { CAN_PLAY_OGG, isTouched } from '../lol/sound.js';
     index(몇 번째 챔피언인지)는 App 이 가지고 있다. 아직 고르지 않았으면 -1 이다.
     visible: 이 화면이 지금 보이는지. 다른 탭에 가면 사라지지 않고 숨겨지기만 해서 따로 받는다.
 */
-export default function Dex({champions, factions, index, setIndex, autoPlay, visible, onOpenRegion, onOpenStory}) {
+export default function Dex({champions, factions, index, setIndex, visible, onOpenRegion, onOpenStory}) {
 
     const [champion, setChampion] = useState(null);   // 현재 챔피언 상세 정보
     const [search, setSearch] = useState('');         // 검색창에 입력한 글자
@@ -37,7 +37,7 @@ export default function Dex({champions, factions, index, setIndex, autoPlay, vis
     /*
         선택 대사 재생
         Audio 객체 하나를 useRef 에 담아 두고 계속 다시 쓴다. (챔피언을 바꾸면 이전 소리를 멈추고 새 소리를 튼다)
-        "대사 듣기" 버튼을 누르면 언제나 나오고, 챔피언을 열 때 저절로 나오는 것은 자동 재생을 켠 사람만이다.
+        저절로 나오면 놀라므로, "대사 듣기" 버튼을 눌렀을 때만 나온다.
     */
     const audioRef = useRef(null);
     const [playing, setPlaying] = useState(false);   // 지금 대사가 나오는 중인지 (버튼 모양에 쓴다)
@@ -67,15 +67,8 @@ export default function Dex({champions, factions, index, setIndex, autoPlay, vis
     // 대사가 나오는 동안 배경 음악을 줄인다.
     useEffect(() => duckMusic(playing), [playing]);
 
-    /*
-        챔피언이 바뀌거나, 자동 재생을 켜고 끄거나, 다른 탭에 다녀올 때마다 실행된다.
-        자동 재생이 켜져 있으면 지금 챔피언의 대사를 틀고, 아니면 나오던 소리를 바로 멈춘다.
-        새로고침하거나 링크로 막 들어온 직후(아직 아무것도 누르지 않았을 때)에는 틀지 않는다.
-    */
-    useEffect(() => {
-        if (autoPlay && visible && current && isTouched()) playVoice(current);
-        else audioRef.current?.pause();
-    }, [champId, autoPlay, visible]);
+    // 다른 챔피언으로 넘기거나 다른 탭으로 가면 나오던 대사를 멈춘다.
+    useEffect(() => audioRef.current?.pause(), [champId, visible]);
 
     // 아이콘·관련 챔피언 클릭 / 검색: 고른 챔피언이 전체 목록에서 몇 번째인지 찾아 바꾼다.
     function selectChampion(c) {
