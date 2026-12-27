@@ -161,7 +161,7 @@ export default function App() {
                 <LangMenu/>
             </header>
 
-            {page === 'home' && <Home champions={champions} factions={factions} championHref={tabs[0][2]}/>}
+            {page === 'home' && <Home champions={champions} factions={factions}/>}
 
             {dexIntro && (
                 <StartPage page="champions">

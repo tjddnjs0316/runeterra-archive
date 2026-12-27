@@ -89,21 +89,25 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .region-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ───────────── 표지 ───────────── */
-.home { position: relative; margin-top: calc(-1 * var(--header)); min-height: 100vh; min-height: 100svh; display: flex; overflow: hidden; background: var(--deep); }
+.home { position: relative; margin-top: calc(-1 * var(--header)); min-height: 100vh; min-height: 100svh; display: flex; background: var(--deep); }
 .home-scene, .home-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
-.home-scene { object-fit: cover; animation: fade 0.5s var(--ease); }
-.home-start { object-position: 74% center; }   /* 휴대폰처럼 좁은 화면에서도 인물들이 보이게 */
-.home-shade { background: linear-gradient(90deg, rgba(18, 17, 15, 0.82), rgba(18, 17, 15, 0.35) 55%, rgba(18, 17, 15, 0.1)), linear-gradient(0deg, rgba(18, 17, 15, 0.85), transparent 45%); }
-.home-body { position: relative; width: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: calc(var(--header) + 14vh) 64px 48px; }
+.home-scene { object-fit: cover; object-position: 74% center; animation: fade 0.5s var(--ease); }   /* 휴대폰처럼 좁은 화면에서도 인물들이 보이게 */
+.home-shade { background: linear-gradient(90deg, rgba(18, 17, 15, 0.82), rgba(18, 17, 15, 0.35) 55%, rgba(18, 17, 15, 0.1)), linear-gradient(0deg, rgba(18, 17, 15, 0.6), transparent 30%); }
+.home-body { position: relative; width: 100%; display: flex; flex-direction: column; justify-content: center; padding: calc(var(--header) + 32px) 64px 160px; }
 .home h1 { font-size: clamp(40px, 5.6vw, 80px); line-height: 1.2; letter-spacing: -0.02em; }
-.home-text p { max-width: 30em; text-wrap: balance; margin: 20px 0 32px; font-size: 18px; color: var(--text); }
-.home .btn { min-height: 48px; padding: 0 20px; }
-.home .row-gap { gap: 12px; }
-.home-regions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding-top: 20px; border-top: 1px solid rgba(239, 233, 222, 0.2); }
-.home-regions a { position: relative; display: flex; align-items: center; gap: 4px; min-height: 40px; font-family: var(--serif); font-size: 18px; text-decoration: none; color: var(--text); transition: color 0.15s var(--ease); }
-.home-regions svg { position: absolute; left: 100%; opacity: 0; transition: opacity 0.15s var(--ease); }
-.home-regions a.active { color: var(--accent); }
-.home-regions a.active svg { opacity: 1; }
+.home-body > p { max-width: 30em; text-wrap: balance; margin: 20px 0 32px; font-size: 18px; }
+/* 검색창: 결과는 아래에 겹쳐서 펼친다. (글자를 칠 때 화면이 밀리지 않게) */
+.home-find { position: relative; max-width: 480px; }
+.home-find .search { height: 56px; padding: 0 8px 0 16px; gap: 12px; border: 1px solid rgba(239, 233, 222, 0.25); border-radius: 12px; background: rgba(18, 17, 15, 0.85); color: var(--soft); }
+.home-find .search:focus-within { outline: 0; border-color: var(--text); }
+.home-find input { font-size: 16px; }
+.home-find input::placeholder { color: var(--soft); }
+.home-results { position: absolute; z-index: 5; top: calc(100% + 8px); left: 0; right: 0; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--deep); }
+.home-results a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 12px 4px 8px; border-radius: 8px; text-decoration: none; }
+.home-results a:hover, .home-results a:focus-visible { background: var(--raised); }
+.home-results img, .home-noimg { flex-shrink: 0; width: 36px; height: 36px; border-radius: 8px; object-fit: cover; background: var(--raised); }
+.home-result-name { flex: 1; min-width: 0; }
+.home-results p { padding: 12px; color: var(--soft); }
 
 /* ───────────── 도감 ───────────── */
 .layout { display: grid; grid-template-columns: 304px minmax(0, 1fr); }
@@ -478,7 +482,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
   .start::after { content: none; }
   .start-text { position: relative; left: auto; right: auto; bottom: auto; margin-top: -72px; padding: 72px 32px 40px; background: linear-gradient(transparent, var(--bg) 72px); }
   .page { padding: 40px 24px 64px; }
-  .home-body { padding: calc(var(--header) + 12vh) 32px 32px; }
+  /* 첫 화면: 글자는 하늘 쪽에 두고 그 부분만 어둡게 덮는다. 아래 인물과 책은 가리지 않는다. */
+  .home-body { justify-content: flex-start; padding-left: 32px; padding-right: 32px; }
+  .home-shade { background: linear-gradient(180deg, rgba(18, 17, 15, 0.8) 45%, rgba(18, 17, 15, 0.15) 70%); }
   .region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .region-grid .region-tile { grid-column: span 1; height: 280px; }
   .timeline-intro, .time-bar-body, .era-head-text, .era-events, .time-result { padding-left: 32px; padding-right: 32px; }
@@ -508,12 +514,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
   .path-form h3 { width: 100%; }
   .path-form select { flex: 1 1 40%; min-width: 0; }
   .home-body { padding-left: 20px; padding-right: 20px; }
-  .home-text p { font-size: 16px; }
-  /* 글자가 그림 한가운데에 놓이므로 전체를 더 어둡게 덮는다. */
-  .home-shade { background: linear-gradient(0deg, rgba(18, 17, 15, 0.9), rgba(18, 17, 15, 0.35) 45%, rgba(18, 17, 15, 0.62) 58%, rgba(18, 17, 15, 0.55)); }
-  .home-regions { justify-content: flex-start; gap: 0 20px; }
-  .home-regions a { font-size: 16px; }
-  .home-regions svg { display: none; }
+  .home-body > p { margin: 12px 0 24px; font-size: 16px; }
   .section { padding: 32px 20px; }
   .hero-text, .region-page .hero-text { left: 20px; right: 20px; bottom: 80px; }
   .region-page .hero-text { bottom: 20px; }

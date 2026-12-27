@@ -1,4 +1,4 @@
-// 챔피언 이름 검색. 한글 이름 '오공', 영어 이름 'wukong', 영문 id 'monkeyking', 초성 'ㅇㄱ' 모두 찾는다. (어느 언어로 보고 있어도)
+// 이름 검색. 챔피언은 한글 이름 '오공', 영어 이름 'wukong', 영문 id 'monkeyking', 초성 'ㅇㄱ' 모두 찾는다. (어느 언어로 보고 있어도)
 
 /*
     한글은 글자를 치는 도중에 모양이 바뀐다.  '오공' 을 치면  ㅇ → 오 → 옥 → 오고 → 오공
@@ -25,14 +25,14 @@ const initials = text => [...text].map(ch => (order(ch) < 0 ? ch : FIRST[Math.fl
 // 띄어쓰기와 ' . & 같은 기호는 빼고 비교한다.  "Kai'Sa" → kaisa
 const clean = text => text.toLowerCase().replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]/g, '');
 
-// 얼마나 잘 맞는지: 0 = 이름이 그 글자로 시작, 1 = 이름 중간에 있음, -1 = 안 맞음
-function rank(c, keyword) {
+// 이름들(names) 가운데 하나라도 얼마나 잘 맞는지: 0 = 이름이 그 글자로 시작, 1 = 이름 중간에 있음, -1 = 안 맞음
+export function rank(names, keyword) {
     const word = clean(keyword);
     if (!word) return keyword.trim() ? -1 : 0;   // 아무것도 안 썼으면 모두 맞는 것으로 본다.
     const onlyConsonants = /^[ㄱ-ㅎ]+$/.test(word);
     const toKey = onlyConsonants ? initials : spell;
     const key = spell(word);
-    const places = [c.name, c.otherName, c.id].map(name => toKey(clean(name)).indexOf(key)).filter(i => i >= 0);
+    const places = names.map(name => toKey(clean(name)).indexOf(key)).filter(i => i >= 0);
     if (places.length === 0) return -1;
     return places.includes(0) ? 0 : 1;
 }
@@ -40,7 +40,7 @@ function rank(c, keyword) {
 // 맞는 챔피언을 '그 글자로 시작하는 이름' 먼저 늘어놓는다. (sort 는 순서가 같으면 원래 이름순을 지킨다)
 export function searchChampions(champions, keyword) {
     return champions
-        .map(c => ({c, r: rank(c, keyword)}))
+        .map(c => ({c, r: rank([c.name, c.otherName, c.id], keyword)}))
         .filter(x => x.r >= 0)
         .sort((a, b) => a.r - b.r)
         .map(x => x.c);
