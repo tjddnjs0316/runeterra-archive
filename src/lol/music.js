@@ -5,14 +5,16 @@ import { CAN_PLAY_OGG, isTouched, onNextTouch } from './sound.js';
     라이엇의 카드 게임 '레전드 오브 룬테라'는 지역마다 게임판이 있고, 게임판마다 그 지역의 음악이 있다.
     CommunityDragon 이 공개한 그 게임 파일을 그대로 가져와 튼다. (이 저장소에는 음악 파일을 넣지 않는다)
 
-    [파일 이름, 소리 크기]
+    [파일 이름, 소리 크기, 폴더]
       - 파일 이름은 숫자뿐이라, 게임 안의 음악 연결표(Board 상태 → 곡)를 읽어서 지역을 찾았다.
       - 소리 크기는 곡마다 녹음 크기가 달라서, 비슷하게 들리도록 재서 맞춘 값이다. (0 ~ 1)
-    이쉬탈과 공허는 게임판이 없어 전용 음악도 없다. 이런 곳에서는 메인 테마(home)를 튼다.
+      - 폴더는 적지 않으면 stage1 이다.
+    첫 화면의 메인 테마(home)는 특정 지역이 아닌 기본 게임판(소환사의 협곡)의 웅장한 곡이다.
+    이쉬탈과 공허는 게임판이 없어 전용 음악도 없다. 이런 곳에서도 메인 테마를 튼다.
 */
-const BASE = 'https://explore.communitydragon.org/lor/latest/audio/stage1/streams';
+const BASE = 'https://explore.communitydragon.org/lor/latest/audio';
 const TRACKS = {
-    home: [['38092b1e', 0.52], ['32d92ec6', 0.86]],
+    home: [['324ca101', 0.27, 'stage0'], ['3e655233', 0.32, 'stage0'], ['162e2f04', 0.4, 'stage0']],
     demacia: [['2e53e49e', 0.28], ['19fa95b6', 0.3], ['322f1af4', 0.32]],
     noxus: [['124773c0', 0.35], ['38986d88', 0.32], ['2fcbb776', 0.38]],
     ionia: [['183f365f', 0.46], ['27511caf', 0.31], ['0d06ff29', 0.37]],
@@ -71,11 +73,11 @@ function start(key) {
     const list = TRACKS[key];
     const n = turn[key] ?? 0;
     turn[key] = n + 1;
-    const [file, volume] = list[n % list.length];
+    const [file, volume, folder = 'stage1'] = list[n % list.length];
     clearInterval(fadeTimer);
     current = key;
     trackVolume = volume;
-    audio.src = `${BASE}/${file}.ogg`;
+    audio.src = `${BASE}/${folder}/streams/${file}.ogg`;
     audio.volume = 0;
     play();
 }
