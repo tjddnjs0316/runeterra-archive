@@ -14,8 +14,8 @@ import Logo from './components/Logo.jsx';
 import { TIMELINE } from './lol/timeline.js';
 import { go, useRoute } from './lol/route.js';
 
-const SITE_NAME = t('룬록', 'Runeterra Archive');
-const SITE_TITLE = t('룬록 | 룬테라 이야기 기록소', 'Runeterra Archive');   // 첫 화면의 탭 제목. 길면 탭에서 잘리므로 영어는 이름만
+const SITE_NAME = t('룬록', 'RUNELOG');
+const SITE_TITLE = t('룬록 | 룬테라 이야기 기록소', 'RUNELOG');   // 첫 화면의 탭 제목. 길면 탭에서 잘리므로 영어는 이름만
 const SOUND_STORE = 'lol-sound-on';
 
 // 라이엇 팬 콘텐츠 정책(Legal Jibber Jabber)에서 요구하는 안내문. 배포할 때 꼭 남겨 둔다.
@@ -24,7 +24,7 @@ function Footer() {
         <footer className="lol-footer">
             {lang === 'en' ? (
                 <p>
-                    Runeterra Archive isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially
+                    RUNELOG isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially
                     involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or
                     registered trademarks of Riot Games, Inc.
                 </p>
