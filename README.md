@@ -153,6 +153,7 @@ src/
     Logo.jsx             룬록 로고 (책 위에 선 R과 잎사귀)
     logoShapes.js        로고 그림의 SVG 선
     LangMenu.jsx         언어 고르는 목록
+    Flag.jsx             언어 이름 앞의 작은 국기
     Dex.jsx              도감 (검색 · 필터 · 목록)
     ChampionCard.jsx     챔피언 상세 카드 (이야기 · 관계 · 연대기 · 소설 · 지역)
     Relations.jsx        인물 관계도, 두 인물 잇기

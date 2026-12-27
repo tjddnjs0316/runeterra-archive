@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown, Globe } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
+import Flag from './Flag.jsx';
 import { lang, switchLang, t } from '../lol/i18n.js';
 
 // 언어 이름은 그 언어로 적는다. 그래야 못 읽는 언어로 들어와도 자기 언어를 찾을 수 있다.
@@ -50,7 +51,7 @@ export default function LangMenu() {
                 aria-controls="lang-list"
                 aria-label={t('언어 선택, 지금은 한국어', 'Choose language, currently English')}
             >
-                <Globe size={16} strokeWidth={1.5} aria-hidden="true"/>
+                <Flag code={lang}/>
                 <span>{t('한국어', 'English')}</span>
                 <ChevronDown size={14} strokeWidth={1.5} aria-hidden="true"/>
             </button>
@@ -60,7 +61,7 @@ export default function LangMenu() {
                         {LANGS.map(([code, name]) => (
                             <li key={code}>
                                 <button lang={code} aria-current={code === lang ? 'true' : undefined} onClick={() => (code === lang ? setOpen(false) : switchLang(code))}>
-                                    {name}
+                                    <span className="lang-name"><Flag code={code}/>{name}</span>
                                     {code === lang && <Check size={16} strokeWidth={1.5} aria-hidden="true"/>}
                                 </button>
                             </li>
