@@ -24,8 +24,9 @@ export default function Home({champions, factions}) {
             <img className="home-scene" src={START_IMAGE} alt=""/>
             <div className="home-shade"/>
             <div className="home-body">
-                <h1>{t('룬테라에 남은', `${champions.length} lives,`)}<br/>{t(`${champions.length}명의 기록`, 'one Runeterra')}</h1>
-                <p>{t('챔피언의 생애와 관계, 그들이 떠나온 땅, 그 사이에 벌어진 일을 한곳에서 읽습니다.', 'Read who the champions are, who they know, where they came from and what happened between them.')}</p>
+                <h1>{t('저마다의 전설,', 'Many legends,')}<br/>{t('하나의 룬테라', 'one Runeterra')}</h1>
+                {/* \u00a0 은 줄이 나뉘지 않는 빈칸. "그리고"가 앞줄 끝에 혼자 남지 않게 한다. */}
+                <p>{t('챔피언들이 걸어온 길과 서로 얽힌 운명, 그리고\u00a0룬테라의 역사를 바꾼 순간들을 만나보세요.', 'Follow the paths the champions walked, the fates that bind them and the moments that changed Runeterra.')}</p>
                 <nav className="home-doors" aria-label={t('바로 가기', 'Go to')}>
                     {doors.map(([href, name, note]) => (
                         <a key={href} href={href}>
