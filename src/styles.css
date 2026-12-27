@@ -169,6 +169,21 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .lands-scenes img { width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0.7; transition: opacity 0.2s var(--ease); }
 .lands-scenes a:hover img, .lands-scenes a:focus-visible img { opacity: 1; }
 .lands-scenes span { position: absolute; inset: auto 0 0; padding: 40px 24px 12px; background: linear-gradient(transparent, rgba(18, 17, 15, 0.8)); font-family: var(--serif); font-size: 20px; font-weight: 700; }
+/* 연대기 시작 화면: 시대가 오른쪽으로 갈수록 계단처럼 높아지고, 비어 있는 왼쪽 위에 글자를 둔다. */
+.ages { position: relative; height: calc(100vh - var(--header)); min-height: 600px; overflow: hidden; background: var(--deep); }
+.ages-text { position: absolute; z-index: 1; top: 0; left: 0; width: 50%; padding: 48px 0 0 48px; pointer-events: none; }
+.ages-text h1 { font-size: clamp(40px, 5.6vw, 80px); line-height: 1.2; letter-spacing: -0.02em; }
+.ages-text p { max-width: 24em; margin-top: 12px; font-size: 18px; text-wrap: balance; }
+.ages-text .btn { margin-top: 24px; min-height: 48px; padding: 0 20px; pointer-events: auto; }
+.ages-steps { height: 100%; display: flex; align-items: flex-end; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.ages-steps li { flex: 1 1 0; min-width: 0; height: calc(40% + 12% * var(--step)); }
+.ages-steps a { position: relative; display: block; height: 100%; overflow: hidden; text-decoration: none; }
+.ages-steps a:focus-visible { outline-offset: -2px; }
+.ages-steps img { width: 100%; height: 100%; display: block; object-fit: cover; opacity: 0.7; transition: opacity 0.2s var(--ease); }
+.ages-steps a:hover img, .ages-steps a:focus-visible img { opacity: 1; }
+.ages-label { position: absolute; inset: auto 0 0; display: grid; padding: 72px 16px 20px; background: linear-gradient(transparent, rgba(18, 17, 15, 0.9) 55%); font-size: 14px; line-height: 1.5; }
+.ages-label strong { font-family: var(--serif); font-size: 20px; }
+.ages-count { color: var(--soft); font-size: 13px; }
 .hero, .region-hero { position: relative; height: calc(82vh - var(--header)); min-height: 440px; max-height: 760px; overflow: hidden; background: var(--deep) center / cover no-repeat; }
 .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; animation: fade 0.4s var(--ease); }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(0deg, var(--bg), rgba(22, 21, 19, 0.7) 22%, transparent 62%); }
@@ -508,6 +523,18 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
   .hero-text, .region-page .hero-text { left: 20px; right: 20px; bottom: 80px; }
   .region-page .hero-text { bottom: 20px; }
   .hero-title { font-size: 16px; }
+  /* 휴대폰에서는 계단을 눕혀서, 아래로 갈수록 넓어지게 한다. */
+  .ages { height: auto; min-height: calc(100svh - var(--header)); display: flex; flex-direction: column; }
+  .ages-text { position: static; width: auto; padding: 24px 20px; }
+  .ages-text p { font-size: 16px; }
+  .ages-text .btn { margin-top: 16px; }
+  .ages-steps { flex: 1; height: auto; flex-direction: column; align-items: flex-start; }
+  .ages-steps li { flex: 1 0 72px; height: auto; width: calc(65% + 7% * var(--step)); position: relative; }
+  .ages-steps a { position: absolute; inset: 0; }
+  .ages-steps img { object-position: center 25%; }
+  .ages-label { inset: 0; align-content: center; padding: 0 20px; background: linear-gradient(90deg, rgba(18, 17, 15, 0.85), transparent); font-size: 13px; }
+  .ages-label strong { font-size: 17px; }
+  .ages-count { display: none; }
   .lands { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; height: calc(100svh - var(--header)); min-height: 560px; }
   .lands-scenes { order: -1; }
   .lands-text { padding: 20px 20px 24px; }

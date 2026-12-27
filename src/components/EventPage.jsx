@@ -84,7 +84,7 @@ export default function EventPage({event, champions, factions, onOpenChampion, o
                     ))}
                 </div>
                 <div className="hero-shade"/>
-                <a className="btn back-btn" href="#/timeline"><ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true"/>{t('연대기', 'Timeline')}</a>
+                <a className="btn back-btn" href="#/timeline/map"><ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true"/>{t('연대기', 'Timeline')}</a>
                 <div className="hero-text">
                     <p className="hero-title">{event.era}</p>
                     <h2>{event.title}</h2>

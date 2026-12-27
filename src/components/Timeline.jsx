@@ -5,10 +5,11 @@ import { plural, t } from '../lol/i18n.js';
 import { LANES, LANE_WIDTH, laneX } from '../lol/lanes.js';
 import { regionColor } from '../lol/regionColor.js';
 import EventPage from './EventPage.jsx';
+import TimelineIntro from './TimelineIntro.jsx';
 
 /*
     룬테라 연대기
-    - eventId 가 없으면 연대기 지도, 있으면 그 사건 페이지를 보여준다. (#/timeline/사건id)
+    - eventId 가 없으면 시작 화면, 'map' 이나 'era-번호' 면 연대기 지도, 사건 id 면 그 사건 페이지를 보여준다.
     - 지도: 지역마다 세로줄이 하나씩 있고, 사건은 관련된 지역 줄 위에 점으로 찍힌다. 여러 지역이 얽히면 가로선으로 잇는다.
     - 지역 이름을 누르면 그 지역 사건만, 인물을 고르면 그 인물이 겪은 사건만 남는다.
 */
@@ -19,14 +20,28 @@ export default function Timeline({eventId, champions, factions, onOpenChampion, 
 
     const event = TIMELINE.find(e => e.id === eventId);
 
-    // 사건을 열면 맨 위에서 시작하고, 지도로 돌아오면 보던 자리로 돌아간다.
+    const showMap = eventId === 'map' || /^era-\d$/.test(eventId ?? '');
+    const lastEventRef = useRef(null);              // 바로 전에 보던 사건 (지도나 시작 화면이었으면 undefined)
+
+    // 사건을 열면 맨 위에서 시작하고, 사건에서 지도로 돌아오면 보던 자리로 돌아간다.
+    // 시작 화면에서 시대를 골라 왔으면 그 시대가 보이는 곳으로 간다.
     useLayoutEffect(() => {
-        window.scrollTo(0, event ? 0 : scrollRef.current);
-    }, [event]);
+        const cameFromEvent = Boolean(lastEventRef.current);
+        lastEventRef.current = event;
+        window.scrollTo(0, showMap && cameFromEvent ? scrollRef.current : 0);
+        if (showMap && !cameFromEvent) document.getElementById(eventId)?.scrollIntoView();
+        // 시작 화면으로 나오면 거르기를 풀어서, 어느 시대를 골라도 사건이 보이게 한다.
+        if (!showMap && !event) {
+            setSelected([]);
+            setPerson('');
+        }
+    }, [eventId]);
 
     if (event) {
         return <EventPage key={event.id} event={event} champions={champions} factions={factions} onOpenChampion={onOpenChampion} onOpenStory={onOpenStory}/>;
     }
+
+    if (!showMap) return <TimelineIntro/>;
 
     const byId = Object.fromEntries(champions.map(c => [c.id, c]));
     const regionName = slug => factions?.[slug]?.name ?? slug;
