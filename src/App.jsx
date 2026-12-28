@@ -227,7 +227,7 @@ export default function App() {
                     onOpenStory={setStory}
                 />
             )}
-            {page === 'relations' && <Relations centerId={route.id} champions={champions} factions={factions}/>}
+            {page === 'relations' && <Relations centerId={route.id} champions={champions} factions={factions} footer={<Footer/>}/>}
             {page === 'timeline' && (
                 <Timeline
                     eventId={route.id}
@@ -238,7 +238,8 @@ export default function App() {
                 />
             )}
 
-            <Footer/>
+            {/* 인물 관계도에서는 안내문이 오른쪽 설명 칸의 맨 아래에 들어간다. (Relations.jsx) */}
+            {!centerChampion && <Footer/>}
             {story && <StoryReader story={story} onClose={() => setStory(null)}/>}
         </div>
     );

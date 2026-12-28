@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Shuffle } from 'lucide-react';
 import { centeredUrl, iconUrl } from '../lol/api.js';
 import { regionColor } from '../lol/regionColor.js';
@@ -137,73 +137,106 @@ function Overview({champions, byId, factions}) {
     );
 }
 
+// 타원 둘레에 count 명을 같은 간격으로 세운다. ratio = 가로 / 세로. 돌려주는 값은 [가로 %, 세로 %] 목록.
+// 각도만 똑같이 나누면 납작한 타원에서는 양옆 얼굴끼리 붙어 버려서, 둘레를 잘게 나눠 걸은 거리로 자리를 정한다.
+function placeAround(count, ratio) {
+    const STEPS = 720;
+    const at = i => -Math.PI / 2 + i / STEPS * Math.PI * 2;   // 맨 위에서 시작해 시계 방향
+    const walked = [0];                                       // walked[i] = i번째 조각까지 걸은 거리
+    for (let i = 1; i <= STEPS; i++) {
+        const dx = ratio * (Math.cos(at(i)) - Math.cos(at(i - 1)));
+        const dy = Math.sin(at(i)) - Math.sin(at(i - 1));
+        walked.push(walked[i - 1] + Math.hypot(dx, dy));
+    }
+    return Array.from({length: count}, (_, k) => {
+        const angle = at(walked.findIndex(d => d >= k / count * walked[STEPS]));
+        return [50 + 50 * Math.cos(angle), 50 + 50 * Math.sin(angle)];
+    });
+}
+
 // 인물 관계도: 고른 인물을 가운데 두고 관계 인물을 둘러 놓는다. 누르면 그 인물이 가운데로 온다.
-function Focus({center, byId}) {
+// 넓은 화면에서는 왼쪽 그림이 고정되고 오른쪽 칸(.focus-side)만 스크롤된다. footer 는 그 칸의 맨 아래에 놓을 내용이다.
+function Focus({center, byId, footer}) {
     const [hover, setHover] = useState(null);
     const others = neighborsOf(center.id).map(id => byId[id]).filter(Boolean)
         // 같은 지역끼리 붙여 놓아야 무리가 보인다.
         .sort((a, b) => (a.faction ?? '').localeCompare(b.faction ?? '') || a.name.localeCompare(b.name));
 
-    // 타원 위에 고르게 놓는다. (가로·세로 0~100)
-    const spots = others.map((c, i) => {
-        const angle = -Math.PI / 2 + i / others.length * Math.PI * 2;
-        return [50 + 41 * Math.cos(angle), 50 + 38 * Math.sin(angle)];
-    });
+    // 창 크기가 바뀌면 그림의 가로세로 비율을 다시 재서 얼굴 간격을 맞춘다.
+    const ringRef = useRef(null);
+    const [ratio, setRatio] = useState(1.5);
+    useLayoutEffect(() => {
+        const measure = () => {
+            const {offsetWidth, offsetHeight} = ringRef.current;
+            if (offsetHeight > 0) setRatio(offsetWidth / offsetHeight);   // 휴대폰에서는 그림이 숨겨져 있어 0 이다
+        };
+        measure();
+        const observer = new ResizeObserver(measure);
+        observer.observe(ringRef.current);
+        return () => observer.disconnect();
+    }, []);
+    const spots = useMemo(() => placeAround(others.length, ratio), [others.length, ratio]);
 
     return (
         <div className="focus">
             <div className="focus-stage">
-                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    {/* 관계 인물끼리도 아는 사이면 가는 선으로 잇는다. */}
-                    {others.flatMap((a, i) => others.slice(i + 1).map((b, k) => {
-                        const j = i + 1 + k;
-                        return neighborsOf(a.id).includes(b.id)
-                            && <line key={`${a.id}-${b.id}`} className="side" x1={spots[i][0]} y1={spots[i][1]} x2={spots[j][0]} y2={spots[j][1]}/>;
-                    }))}
-                    {others.map((c, i) => (
-                        <line
-                            key={c.id}
-                            className={hover && hover !== c.id ? 'main dim' : 'main'}
-                            x1="50" y1="50" x2={spots[i][0]} y2={spots[i][1]}
-                            style={{stroke: regionColor(c.faction)}}
-                        />
-                    ))}
-                </svg>
-                <div className="focus-center"><img src={centeredUrl(center.id)} alt="" onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = iconUrl(center); }}/></div>
-                {others.map((c, i) => {
-                    const label = (relationOf(center.id, c.id) ?? relationOf(c.id, center.id)).label;
-                    return (
+                <div className="focus-ring" ref={ringRef}>
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        {/* 관계 인물끼리도 아는 사이면 가는 선으로 잇는다. */}
+                        {others.flatMap((a, i) => others.slice(i + 1).map((b, k) => {
+                            const j = i + 1 + k;
+                            return neighborsOf(a.id).includes(b.id)
+                                && <line key={`${a.id}-${b.id}`} className="side" x1={spots[i][0]} y1={spots[i][1]} x2={spots[j][0]} y2={spots[j][1]}/>;
+                        }))}
+                        {others.map((c, i) => (
+                            <line
+                                key={c.id}
+                                className={hover && hover !== c.id ? 'main dim' : 'main'}
+                                x1="50" y1="50" x2={spots[i][0]} y2={spots[i][1]}
+                                style={{stroke: regionColor(c.faction)}}
+                            />
+                        ))}
+                    </svg>
+                    <div className="focus-center"><img src={centeredUrl(center.id)} alt="" onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = iconUrl(center); }}/></div>
+                    {others.map((c, i) => {
+                        const label = (relationOf(center.id, c.id) ?? relationOf(c.id, center.id)).label;
+                        return (
+                            <a
+                                key={c.id}
+                                className={hover && hover !== c.id ? 'focus-node dim' : 'focus-node'}
+                                href={`#/relations/${c.id}`}
+                                style={{left: `${spots[i][0]}%`, top: `${spots[i][1]}%`, '--accent': regionColor(c.faction)}}
+                                onMouseEnter={() => setHover(c.id)}
+                                onMouseLeave={() => setHover(null)}
+                            >
+                                <img src={iconUrl(c)} alt=""/>
+                                <strong>{c.name}</strong>
+                                {/* 이 인물이 가운데 인물에게 어떤 사이인지. 반대 방향만 적혀 있으면 오해가 없게 화살표 없이 목록에서만 보여준다. */}
+                                {relationOf(center.id, c.id) && <span>{label}</span>}
+                            </a>
+                        );
+                    })}
+                </div>
+            </div>
+            <div className="focus-side">
+                <div className="focus-list">
+                    {others.length === 0 && <p className="muted">{t('아직 정리된 관계가 없어요.', 'No relations recorded yet.')}</p>}
+                    {others.map(c => (
                         <a
                             key={c.id}
-                            className={hover && hover !== c.id ? 'focus-node dim' : 'focus-node'}
+                            className={hover === c.id ? 'on' : ''}
                             href={`#/relations/${c.id}`}
-                            style={{left: `${spots[i][0]}%`, top: `${spots[i][1]}%`, '--accent': regionColor(c.faction)}}
+                            style={{'--accent': regionColor(c.faction)}}
                             onMouseEnter={() => setHover(c.id)}
                             onMouseLeave={() => setHover(null)}
                         >
-                            <img src={iconUrl(c)} alt=""/>
-                            <strong>{c.name}</strong>
-                            {/* 이 인물이 가운데 인물에게 어떤 사이인지. 반대 방향만 적혀 있으면 오해가 없게 화살표 없이 목록에서만 보여준다. */}
-                            {relationOf(center.id, c.id) && <span>{label}</span>}
+                            <img src={iconUrl(c)} alt="" loading="lazy"/>
+                            <span><strong>{c.name}</strong><RelationText a={center} b={c}/></span>
                         </a>
-                    );
-                })}
-            </div>
-            <div className="focus-list">
-                {others.length === 0 && <p className="muted">{t('아직 정리된 관계가 없어요.', 'No relations recorded yet.')}</p>}
-                {others.map(c => (
-                    <a
-                        key={c.id}
-                        className={hover === c.id ? 'on' : ''}
-                        href={`#/relations/${c.id}`}
-                        style={{'--accent': regionColor(c.faction)}}
-                        onMouseEnter={() => setHover(c.id)}
-                        onMouseLeave={() => setHover(null)}
-                    >
-                        <img src={iconUrl(c)} alt="" loading="lazy"/>
-                        <span><strong>{c.name}</strong><RelationText a={center} b={c}/></span>
-                    </a>
-                ))}
+                    ))}
+                </div>
+                <RelationCredit/>
+                {footer}
             </div>
         </div>
     );
@@ -215,10 +248,11 @@ function Focus({center, byId}) {
       #/relations/map    전체 관계도 + 두 인물 잇기
       #/relations/Ahri   그 인물의 관계도
 */
-export default function Relations({centerId, champions, factions}) {
+export default function Relations({centerId, champions, factions, footer}) {
     const [trail, setTrail] = useState([]);   // 지금까지 가운데에 놓았던 인물들 (따라온 길)
     const byId = useMemo(() => Object.fromEntries(champions.map(c => [c.id, c])), [champions]);
     const center = byId[centerId];
+    const trailRef = useRef(null);
 
     // 이미 지나온 인물로 돌아가면 그 뒤의 길은 지운다.
     useEffect(() => {
@@ -226,26 +260,34 @@ export default function Relations({centerId, champions, factions}) {
         setTrail(prev => prev.includes(center.id) ? prev.slice(0, prev.indexOf(center.id) + 1) : [...prev, center.id]);
     }, [center]);
 
+    // 따라온 길이 길어져 한 줄에 다 안 들어가면, 지금 보는 인물(맨 끝)이 보이게 밀어 둔다.
+    useEffect(() => {
+        const box = trailRef.current;
+        if (!box) return;
+        const observer = new ResizeObserver(() => { box.scrollLeft = box.scrollWidth; });   // 처음 한 번, 그리고 칸의 너비가 바뀔 때마다
+        observer.observe(box);
+        return () => observer.disconnect();
+    }, [trail]);
+
     if (center) {
         return (
-            <div className="page">
+            <div className="page focus-page">
                 <div className="focus-head">
                     <a className="btn" href="#/relations/map"><ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true"/>{t('전체 관계도', 'Full map')}</a>
                     <h2>{center.name}</h2>
                     <span className="region-link">{factions?.[center.faction]?.name}</span>
+                    {trail.length > 1 && (
+                        <nav className="trail" ref={trailRef} aria-label={t('따라온 길', 'Path so far')}>
+                            {trail.map(id => (
+                                <a key={id} href={`#/relations/${id}`} aria-current={id === center.id ? 'page' : undefined}>
+                                    <img src={iconUrl(byId[id])} alt=""/>{byId[id].name}
+                                </a>
+                            ))}
+                        </nav>
+                    )}
                     <a className="btn btn-primary" href={`#/champions/${center.id}`}>{t('이야기 읽기', 'Read the story')}</a>
                 </div>
-                {trail.length > 1 && (
-                    <nav className="trail" aria-label={t('따라온 길', 'Path so far')}>
-                        {trail.map(id => (
-                            <a key={id} href={`#/relations/${id}`} aria-current={id === center.id ? 'page' : undefined}>
-                                <img src={iconUrl(byId[id])} alt=""/>{byId[id].name}
-                            </a>
-                        ))}
-                    </nav>
-                )}
-                <Focus key={center.id} center={center} byId={byId}/>
-                <RelationCredit/>
+                <Focus key={center.id} center={center} byId={byId} footer={footer}/>
             </div>
         );
     }

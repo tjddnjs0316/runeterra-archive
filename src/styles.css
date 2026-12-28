@@ -431,14 +431,30 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .focus-head .region-link:hover { text-decoration: none; }
 .focus-head .btn { align-self: center; }
 .focus-head .btn-primary { margin-left: auto; }
-.trail { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font-size: 14px; }
+.trail { order: 1; width: 100%; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
 .trail a { display: flex; align-items: center; gap: 8px; color: var(--soft); text-decoration: none; }
 .trail a:hover, .trail [aria-current] { color: var(--text); }
 .trail a + a::before { content: '›'; margin-right: 12px; color: var(--muted); }
 .trail img { width: 24px; height: 24px; border-radius: 4px; }
-.focus { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; margin-top: 24px; }
-.focus-stage { position: sticky; top: calc(var(--header) + 16px); align-self: start; height: min(720px, calc(100vh - var(--header) - 32px)); min-height: 560px; animation: fade 0.4s var(--ease); }
-.focus-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* 휴대폰처럼 좁거나 낮은 화면: 둥글게 펼칠 자리가 없으니 목록만 보여준다. */
+.focus { margin-top: 24px; }
+.focus-stage { display: none; }
+.focus-side .lol-footer { margin-top: 32px; padding: 24px 0; }
+/* 넓은 화면: 이름 줄과 왼쪽 그림을 화면에 고정하고, 오른쪽 설명만 움직인다.
+   그림의 높이가 (화면 - 머리말 - 이름 줄)이라서 스크롤해도 그림이 밀리거나 따라 내려가지 않는다.
+   1px 은 화면 끝에서 소수점 때문에 그림이 떨리지 않게 남겨 두는 여유다.
+   아래에 다른 내용을 두면 끝에서 그림이 같이 올라가므로, 출처와 안내문도 오른쪽 칸 안에 넣는다. */
+@media (min-width: 901px) and (min-height: 521px) {
+  .focus-page { --focus-head: 84px; padding-top: 0; padding-bottom: 0; }
+  .focus-head { position: sticky; top: var(--header); z-index: 5; flex-wrap: nowrap; height: var(--focus-head); align-items: center; background: var(--bg); white-space: nowrap; }
+  .trail { order: 0; flex: 1; width: auto; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .trail a { flex-shrink: 0; }
+  .focus { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; margin-top: 0; }
+  .focus-stage { display: block; position: sticky; top: calc(var(--header) + var(--focus-head)); align-self: start; height: calc(100vh - var(--header) - var(--focus-head) - 1px); animation: fade 0.4s var(--ease); }
+}
+/* 얼굴의 가운데가 놓이는 자리. 바깥 여백은 얼굴과 이름표가 잘리지 않을 만큼이다. */
+.focus-ring { position: absolute; inset: 40px 64px 96px; max-height: 640px; margin: auto; }
+.focus-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .focus-stage line { vector-effect: non-scaling-stroke; }
 .focus-stage .main { stroke-width: 2; transition: opacity 0.15s var(--ease); }
 .focus-stage .side { stroke: var(--text); stroke-opacity: 0.14; stroke-width: 1; }
@@ -451,6 +467,17 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .focus-node strong, .focus-node span { padding: 0 4px; background: var(--bg); }
 .focus-node strong { font-size: 14px; }
 .focus-node span { color: var(--accent); }
+/* 낮거나 좁은 창에서는 얼굴을 조금 줄여 서로 겹치지 않게 한다. */
+@media (max-height: 680px), (max-width: 1100px) {
+  .focus-ring { inset: 28px 52px 80px; }
+  .focus-center { width: 112px; height: 112px; }
+  .focus-node { width: 100px; transform: translate(-50%, -25px); font-size: 12px; line-height: 1.3; }
+  .focus-node img { width: 50px; height: 50px; }
+  .focus-node strong { font-size: 13px; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .focus { grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; }
+}
 .focus-list a { display: flex; gap: 12px; padding: 16px 8px; border-radius: 8px; text-decoration: none; }
 .focus-list a.on { background: var(--raised); }
 .focus-list img { flex-shrink: 0; width: 48px; height: 48px; border-radius: 8px; background: var(--raised); }
@@ -502,9 +529,6 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
   .era-events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .event-card.big { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .event-card.big img { aspect-ratio: 16 / 9; }
-  /* 관계도: 둥글게 펼칠 자리가 없으면 목록만 보여준다. */
-  .focus { grid-template-columns: minmax(0, 1fr); }
-  .focus-stage { display: none; }
   .event-body { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .cast { position: static; max-height: none; }
   .event-body, .event-links, .event-stories, .event-pager { padding: 40px 32px; }
