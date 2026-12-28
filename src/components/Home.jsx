@@ -1,3 +1,4 @@
+import InstallApp from './InstallApp.jsx';
 import { t } from '../lol/i18n.js';
 import { TIMELINE } from '../lol/timeline.js';
 
@@ -35,6 +36,7 @@ export default function Home({champions, factions}) {
                         </a>
                     ))}
                 </nav>
+                <InstallApp/>
             </div>
         </div>
     );

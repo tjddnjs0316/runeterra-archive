@@ -1,0 +1,77 @@
+{
+  "id": "./",
+  "name": "룬록 | 룬테라 이야기 기록소",
+  "short_name": "룬록",
+  "description": "리그 오브 레전드 챔피언의 이야기와 관계, 지역, 단편 소설, 연대기를 모은 팬 아카이브",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12110f",
+  "theme_color": "#12110f",
+  "categories": [
+    "books",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "챔피언",
+      "url": "./#/champions/all"
+    },
+    {
+      "name": "관계도",
+      "url": "./#/relations/map"
+    },
+    {
+      "name": "지역",
+      "url": "./#/regions/all"
+    },
+    {
+      "name": "연대기",
+      "url": "./#/timeline/map"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "app/home.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "첫 화면"
+    },
+    {
+      "src": "app/champion.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "챔피언 이야기"
+    },
+    {
+      "src": "app/relations.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "인물 관계"
+    }
+  ]
+}

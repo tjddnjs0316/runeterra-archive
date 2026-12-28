@@ -119,6 +119,15 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .home-doors a:hover, .home-doors a:focus-visible { background: var(--text); border-color: var(--text); color: var(--deep); }
 .home-doors a:hover span, .home-doors a:focus-visible span { color: var(--deep); }
 
+/* 휴대폰에서만 나오는 '앱으로 설치' 버튼과 설치 방법 안내 */
+.install-btn { align-self: flex-start; margin-top: 16px; }
+.install-guide { width: min(400px, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); color: var(--text); }
+.install-guide::backdrop { background: rgba(10, 9, 8, 0.8); }
+.install-guide > div { padding: 24px; }
+.install-guide h2 { font-size: 20px; line-height: 1.4; }
+.install-guide ol { margin: 16px 0 24px; padding-left: 20px; color: var(--soft); }
+.install-guide li + li { margin-top: 8px; }
+
 /* ───────────── 도감 ───────────── */
 .layout { display: grid; grid-template-columns: 304px minmax(0, 1fr); }
 /* 왼쪽 칸은 화면에 고정하고, 아이콘 목록만 안에서 따로 스크롤한다.

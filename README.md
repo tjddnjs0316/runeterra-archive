@@ -65,6 +65,7 @@ flowchart LR
 | 🗺️ | **지역 페이지** | 지역 소개, 영상, 소속 챔피언, 그 지역의 단편 소설과 만화를 모아 봅니다 |
 | 📖 | **단편 소설 읽기 창** | 사이트 안에서 바로 소설을 읽습니다. 읽기 창 안에서 따로 언어를 고를 수 있고, 라이엇 한국어판이 영어 그대로인 소설은 직접 번역해 두었습니다 |
 | 🌏 | **한국어 · 영어** | 한국어가 기본이고, 오른쪽 위 언어 목록에서 영어로 바꿉니다. 연대기와 관계 설명도 영어판을 따로 만들었습니다 |
+| 📱 | **웹앱** | 휴대폰 첫 화면의 '앱으로 설치'를 누르면 홈 화면에 룬록이 생기고, 주소창 없이 앱처럼 열립니다. 한 번 본 글과 그림은 인터넷이 없어도 나옵니다 (음악 · 대사 · 영상 제외) |
 | 🔗 | **화면마다 주소** | 챔피언, 관계도, 지역, 사건마다 주소가 있어서 링크로 바로 보낼 수 있습니다 |
 
 ## 화면 둘러보기
@@ -105,6 +106,7 @@ flowchart LR
 | Frontend | React 19 · Vite 8 · JavaScript (ES Modules) · lucide-react 아이콘 |
 | Routing | 해시 주소(`#/champions/Ahri`) 직접 구현. 서버 설정 없이 어디에 배포해도 새로고침과 링크 공유가 됩니다 |
 | 다국어 | 직접 만든 `t('한국어', 'English')` 함수 · `?lang=en` 주소 |
+| 웹앱 | 웹 앱 매니페스트(한국어 · 영어) · 직접 쓴 서비스 워커 `src/sw.js`. 저장할 파일 목록은 빌드할 때 `vite.config.js`가 채웁니다 |
 | 폰트 | Noto Serif KR · Cinzel(로고 글자만 받아 가볍게) · Pretendard |
 | 배포 | Vercel (`main`에 push하면 자동 빌드 · 배포, 다른 브랜치는 미리보기 주소) |
 
@@ -136,12 +138,14 @@ src/
   main.jsx               시작점
   App.jsx                머리말 · 탭 · 소리 설정, 목록 요청, 주소에 맞는 화면 고르기
   styles.css             전체 스타일
+  sw.js                  서비스 워커 (인터넷이 없을 때 쓸 파일 저장)
   lol/api.js             Data Dragon · 유니버스 요청, 공통 도구
   lol/route.js           주소(#/champions/Ahri 등)로 화면 나누기
   lol/i18n.js            언어 설정. 화면 글자는 t('한국어', 'English') 로 적는다
   lol/search.js          챔피언 이름 검색 (한글 · 영어 · 초성)
   lol/music.js           배경 음악 (트는 곡, 끊기지 않게 넘기기)
   lol/sound.js           대사와 음악이 같이 쓰는 소리 도구
+  lol/install.js         웹앱 설치 (설치 창, 서비스 워커 켜기)
   lol/regionColor.js     지역별 강조색
   lol/relations.json     챔피언 사이의 관계 설명 (relations.js 가 언어에 맞는 파일을 고른다)
   lol/relationGraph.js   관계도 계산 (이웃, 두 인물을 잇는 길, 얼굴 배치)
@@ -154,6 +158,7 @@ src/
   lol/en/                영어판 (events, eventDetails, relations 는 직접 번역, stories 는 npm run stories 로 생성)
   components/
     Home.jsx             표지 (바로 가기 버튼 네 개)
+    InstallApp.jsx       휴대폰에서 나오는 '앱으로 설치' 버튼과 안내
     StartPage.jsx        메뉴마다 먼저 나오는 시작 화면
     Logo.jsx             룬록 로고 (책 위에 선 R과 잎사귀)
     logoShapes.js        로고 그림의 SVG 선
@@ -169,6 +174,8 @@ src/
     EventPage.jsx        사건 페이지
     EventList.jsx        사건 짧은 목록 (챔피언 · 지역 화면)
 public/                  로고(favicon.svg), 표지와 시작 화면 그림, 연대기 장면 그림(events)
+  manifest*.webmanifest  웹앱 이름 · 아이콘 (한국어 / 영어)
+  app/                   웹앱 아이콘과 설치 안내 사진
 scripts/build-stories.mjs  소설 목록 생성 스크립트
 docs/screenshots/        README 화면 사진
 lol.jsx                  수업용 원본 (한 파일 버전, 앱에서는 쓰지 않음)

@@ -1,0 +1,77 @@
+{
+  "id": "./",
+  "name": "RUNELOG | Runeterra Archive",
+  "short_name": "RUNELOG",
+  "description": "A fan archive of League of Legends champion stories, relations, regions, short stories and a timeline",
+  "lang": "en",
+  "start_url": "./?lang=en",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12110f",
+  "theme_color": "#12110f",
+  "categories": [
+    "books",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Champions",
+      "url": "./?lang=en#/champions/all"
+    },
+    {
+      "name": "Relations",
+      "url": "./?lang=en#/relations/map"
+    },
+    {
+      "name": "Regions",
+      "url": "./?lang=en#/regions/all"
+    },
+    {
+      "name": "Timeline",
+      "url": "./?lang=en#/timeline/map"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "app/home-en.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Home"
+    },
+    {
+      "src": "app/champion-en.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Champion story"
+    },
+    {
+      "src": "app/relations-en.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Relations"
+    }
+  ]
+}
