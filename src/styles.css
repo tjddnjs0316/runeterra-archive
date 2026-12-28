@@ -62,6 +62,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .sound-toggle { position: relative; margin-left: auto; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border: 0; background: none; color: var(--soft); font-size: 14px; white-space: nowrap; border-radius: 8px; }
 .lang-toggle { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--soft); font-size: 14px; white-space: nowrap; }
 .sound-toggle[aria-pressed='true'], .sound-toggle:hover:not(:disabled), .lang-toggle:hover, .lang-toggle[aria-expanded='true'] { color: var(--text); }
+.skip-btn { width: 36px; height: 36px; display: grid; place-items: center; margin: 0 -20px 0 -32px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--soft); }
+.skip-btn:hover { color: var(--text); }
+.skip-btn:active { transform: scale(0.94); }
 .sound-toggle:disabled { opacity: 0.4; cursor: not-allowed; }
 /* 음악이 꺼져 있으면 음표에 빗금을 긋는다. */
 .sound-toggle[aria-pressed='false']::before { content: ''; position: absolute; left: 7px; top: 50%; width: 20px; height: 1.5px; background: currentColor; box-shadow: 0 1.5px 0 var(--deep); transform: rotate(45deg); }
@@ -504,15 +507,27 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 @media (max-width: 800px) {
   .lol-header, .tabs { gap: 16px; }
   .sound-toggle span { display: none; }
+  .skip-btn { margin: 0 -8px 0 -12px; }
+}
+@media (min-width: 741px) and (max-width: 900px) {
+  /* 영어는 글자가 길어서 조금 더 넓은 화면부터 음표만 보인다 */
+  :lang(en) .lol-header, :lang(en) .tabs { gap: 16px; }
+  :lang(en) .sound-toggle span { display: none; }
+  :lang(en) .skip-btn { margin: 0 -8px 0 -12px; }
 }
 @media (max-width: 740px) {
   /* 머리말을 두 줄로: 이름·언어·소리 / 탭 */
   :root { --header: 92px; }
-  .lol-header { flex-wrap: wrap; align-content: center; gap: 0 12px; padding: 0 12px 0 16px; }
+  .lol-header { flex-wrap: wrap; align-content: center; gap: 0 4px; padding: 0 12px 0 16px; }
+  .skip-btn { margin: 0; }
   .tabs { order: 1; width: 100%; height: 44px; gap: 20px; font-size: 15px; }
   .lang-toggle { height: 32px; gap: 6px; padding: 0 8px; }
   .logo-mark { height: 44px; }
   :lang(en) .logo-mark { height: 38px; }
+}
+@media (max-width: 400px) {
+  /* 영어 이름이 길어서, 좁은 휴대폰에서는 언어 버튼에 국기만 남긴다 */
+  :lang(en) .lang-toggle span { display: none; }
 }
 @media (max-width: 600px) {
   .path { padding: 20px 16px; }

@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Play } from 'lucide-react';
 import { iconUrl, loadFaction, loadStories, sizedImage, universeLink } from '../lol/api.js';
 import { lang, plural, t } from '../lol/i18n.js';
+import { holdMusic } from '../lol/music.js';
 import { regionColor } from '../lol/regionColor.js';
 import { TIMELINE } from '../lol/timeline.js';
 import EventList from './EventList.jsx';
@@ -63,6 +64,57 @@ function RegionList({factions, champions, stories, onSelect}) {
                     </div>
                 </button>
             ))}
+        </div>
+    );
+}
+
+// 지역 영상. 영상을 보는 동안에는 배경 음악을 멈춘다.
+const YOUTUBE = 'https://www.youtube-nocookie.com';   // 재생 전에는 쿠키를 남기지 않는 유튜브 주소
+
+function RegionVideo({video}) {
+    const frameRef = useRef(null);
+    const askTimer = useRef(null);
+
+    // 유튜브 재생기는 'listening' 을 보내 두면, 재생하거나 멈출 때마다 상태를 알려 준다. (주소에 enablejsapi=1 필요)
+    function askState() {
+        clearInterval(askTimer.current);
+        const ask = () => frameRef.current?.contentWindow.postMessage(JSON.stringify({event: 'listening', id: 1, channel: 'widget'}), YOUTUBE);
+        ask();
+        askTimer.current = setInterval(ask, 500);   // 재생기가 아직 준비 중일 수 있어서, 답이 올 때까지 다시 보낸다
+    }
+
+    useEffect(() => {
+        function onMessage(e) {
+            if (e.origin !== YOUTUBE || e.source !== frameRef.current?.contentWindow) return;
+            clearInterval(askTimer.current);
+            let data;
+            try {
+                data = JSON.parse(e.data);
+            } catch {
+                return;
+            }
+            const state = data.event === 'onStateChange' ? data.info : data.info?.playerState;
+            if (typeof state === 'number') holdMusic(state === 1 || state === 3);   // 1 = 재생 중, 3 = 재생하려고 받는 중
+        }
+        window.addEventListener('message', onMessage);
+        return () => {
+            window.removeEventListener('message', onMessage);
+            clearInterval(askTimer.current);
+            holdMusic(false);
+        };
+    }, []);
+
+    return (
+        <div className="video-frame">
+            <iframe
+                ref={frameRef}
+                onLoad={askState}
+                src={`${YOUTUBE}/embed/${video.youtube}?enablejsapi=1`}
+                title={video.title}
+                loading="lazy"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+            />
         </div>
     );
 }
@@ -131,16 +183,7 @@ function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpen
                 <section className="section">
                     <h3 className="section-title">{t('영상', 'Video')}</h3>
                     <div className="section-body">
-                        {/* youtube-nocookie: 재생 전에는 쿠키를 남기지 않는 유튜브 주소 */}
-                        <div className="video-frame">
-                            <iframe
-                                src={`https://www.youtube-nocookie.com/embed/${mainVideo.youtube}`}
-                                title={mainVideo.title}
-                                loading="lazy"
-                                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-                                allowFullScreen
-                            />
-                        </div>
+                        <RegionVideo key={mainVideo.youtube} video={mainVideo}/>
                         <p className="video-caption"><strong>{mainVideo.title}</strong> {mainVideo.description}</p>
                         {detail.videos.slice(1).map(v => (
                             <a key={v.youtube} className="link block-link" href={`https://www.youtube.com/watch?v=${v.youtube}`} target="_blank" rel="noreferrer">

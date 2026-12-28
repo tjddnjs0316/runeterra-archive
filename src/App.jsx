@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { Music } from 'lucide-react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { Music, SkipForward } from 'lucide-react';
 import Dex from './components/Dex.jsx';
 import Home from './components/Home.jsx';
 import Relations from './components/Relations.jsx';
@@ -9,7 +9,7 @@ import StoryReader from './components/StoryReader.jsx';
 import Timeline from './components/Timeline.jsx';
 import { loadChampionList } from './lol/api.js';
 import { lang, t } from './lol/i18n.js';
-import { musicFor, setMusic } from './lol/music.js';
+import { isMusicBlocked, setMusic, skipMusic, unblockMusic, watchMusic } from './lol/music.js';
 import { CAN_PLAY_OGG } from './lol/sound.js';
 import { regionColor } from './lol/regionColor.js';
 import LangMenu from './components/LangMenu.jsx';
@@ -44,14 +44,14 @@ function Footer() {
     );
 }
 
-// 배경 음악 설정. 갑자기 소리가 나면 놀라므로, 직접 켠 사람만 켜진다. (처음에는 꺼짐)
+// 배경 음악 설정. 처음에는 켜져 있고, 직접 끈 사람만 꺼진다.
 // 고른 값은 저장해 둬서 다음에 와도 그대로다. localStorage 는 막혀 있을 수 있어서 try/catch 로 감싼다.
 function useMusicSetting() {
     const [on, setOn] = useState(() => {
         try {
-            return localStorage.getItem(MUSIC_STORE) === 'on';
+            return localStorage.getItem(MUSIC_STORE) !== 'off';
         } catch {
-            return false;
+            return true;
         }
     });
     function toggle() {
@@ -71,6 +71,8 @@ export default function App() {
     const [factions, setFactions] = useState(null);   // 지역 정보 (유니버스 실패 시 null)
     const [lastIndex, setLastIndex] = useState(null); // 챔피언 화면에서 마지막으로 본 순서 (전체 목록이면 -1, 아직 안 열었으면 null)
     const [musicOn, toggleMusic] = useMusicSetting(); // 배경 음악
+    const musicBlocked = useSyncExternalStore(watchMusic, isMusicBlocked);   // 브라우저가 소리를 막고 있는지 (화면을 한 번 누르면 풀린다)
+    const musicPlaying = musicOn && !musicBlocked;
     const [story, setStory] = useState(null);         // 읽고 있는 단편 소설 (null = 닫힘)
     const listScrollRef = useRef(0);                  // 챔피언을 고르기 직전, 전체 목록의 스크롤 위치
     const [loadError, setLoadError] = useState(false);
@@ -128,16 +130,8 @@ export default function App() {
         document.title = pageName ? `${pageName} | ${SITE_NAME}` : SITE_NAME;   // 첫 화면은 이름만 (길면 탭에서 잘림)
     }, [pageName]);
 
-    // 배경 음악: 소설을 읽는 중이면 그 소설의 지역, 아니면 보고 있는 화면의 지역. 정해진 지역이 없으면 메인 테마.
-    const music = musicFor(...(story?.regions ?? []), ...({
-        champions: [champion?.faction],
-        relations: [centerChampion?.faction],
-        regions: [regionSlug],
-        timeline: TIMELINE.find(e => e.id === route.id)?.regions,
-    }[page] ?? []));
-    // 지역·사건·소설을 열면 바로 바꾸고, 챔피언을 고르는 등 다른 화면에서는 듣던 곡이 끝난 뒤에 바꾼다.
-    const switchNow = Boolean(story || regionSlug || (page === 'timeline' && TIMELINE.some(e => e.id === route.id)));
-    useEffect(() => setMusic(musicOn ? music : null, switchNow), [musicOn, music, switchNow]);
+    // 배경 음악: 어느 화면에 가도 메인 테마가 끊기지 않고 이어진다.
+    useEffect(() => setMusic(musicOn), [musicOn]);
 
     if (loadError) {
         return <div className="lol"><div className="center-msg">{t('챔피언 목록을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.', 'Could not load the champions. Check your connection and refresh.')}</div></div>;
@@ -169,18 +163,22 @@ export default function App() {
                 </nav>
                 <button
                     className="sound-toggle"
-                    onClick={toggleMusic}
+                    onClick={musicOn && musicBlocked ? unblockMusic : toggleMusic}
                     disabled={!CAN_PLAY_OGG}
-                    aria-pressed={musicOn}
+                    aria-pressed={musicPlaying}
                     aria-label={t('배경 음악', 'Background music')}
                     title={!CAN_PLAY_OGG
                         ? t('이 브라우저에서는 음악을 틀 수 없어요.', 'This browser cannot play the music.')
-                        : musicOn
+                        : musicPlaying
                             ? t('누르면 음악이 꺼져요.', 'Click to turn the music off.')
-                            : t('누르면 화면에 맞는 지역의 음악이 나와요.', 'Click to play music that matches the region you are viewing.')}
+                            : t('누르면 음악이 나와요.', 'Click to play the music.')}
                 >
                     <Music size={18} strokeWidth={1.5}/>
-                    <span>{musicOn ? t('음악 켜짐', 'Music on') : t('음악 꺼짐', 'Music off')}</span>
+                    <span>{musicPlaying ? t('음악 켜짐', 'Music on') : musicOn ? t('음악 듣기', 'Play music') : t('음악 꺼짐', 'Music off')}</span>
+                </button>
+                {/* 음악이 꺼져 있으면 안 보이지만 자리는 남겨 둔다. 켜고 끌 때 옆 버튼이 움직이지 않게. */}
+                <button className="skip-btn" onClick={skipMusic} style={{visibility: musicPlaying ? 'visible' : 'hidden'}} aria-label={t('다음 곡', 'Next song')} title={t('다음 곡', 'Next song')}>
+                    <SkipForward size={18} strokeWidth={1.5}/>
                 </button>
                 <LangMenu/>
             </header>
