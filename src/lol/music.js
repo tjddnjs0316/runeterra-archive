@@ -16,6 +16,7 @@ const TRACKS = [
     ['3e655233.ogg', 0.32, 4.9, 207.2],
     ['162e2f04.ogg', 0.4, 6.6, 520.3],
 ];
+export const SONG_COUNT = TRACKS.length;
 
 const LOUDNESS = 1.2;       // 음악 전체 크기. 더 크게 하려면 올리고 작게 하려면 내린다.
 const START_FADE = 0.8;     // 처음 켤 때 소리가 커지는 시간(초)
@@ -26,34 +27,45 @@ const SKIP_FADE = 0.6;      // '다음 곡'을 눌렀을 때
     재생기를 두 대 두고 번갈아 쓴다. (DJ 처럼)
     새 곡은 쉬고 있는 재생기에서 준비하고, 그 곡의 소리가 정말 나기 시작하면 그때 듣던 곡을 줄인다.
     그래서 인터넷이 느려도 두 곡 사이에 조용한 틈이 생기지 않는다.
+    곡이 나오기 시작하면 쉬는 재생기에 다음 곡을 미리 받아 둬서, '다음 곡'을 누르면 바로 넘어간다.
 */
 let ctx = null;             // 소리 크기를 다루는 Web Audio
 let master = null;          // 전체 크기 (대사가 나올 때 줄인다)
-let decks = [];             // { audio, gain, track, fade, stopTimer }
+let decks = [];             // { audio, gain, n(곡 번호), track, prepared, fade, stopTimer }
 let active = null;          // 지금 들리는 재생기
 let loading = null;         // 새 곡을 준비하는 재생기
 
 let wanted = false;         // 음악을 켜 두었는지
-let turn = 0;               // 다음에 틀 곡 번호
+let song = 0;               // 틀어야 하는 곡 번호 (0부터)
 let ducked = false;         // 챔피언 대사가 나오는 중인지
 let held = false;           // 지역 영상을 보는 중인지
 let failures = 0;           // 잇달아 못 받은 횟수
 let busyUntil = 0;          // 두 곡이 겹쳐 바뀌는 중이면, 그게 끝나는 시각
-let timer;
+let timer;                  // 잠시 뒤에 곡을 바꾸는 예약
+let prepareTimer;           // 다음 곡을 미리 받는 예약
+let loadTimer;              // 너무 오래 걸리면 포기하는 예약
 
-// 브라우저가 소리를 막고 있는지. 화면의 버튼이 이 값을 보고 모양을 바꾼다.
-let blocked = false;
+// 화면의 버튼이 보는 값. blocked: 브라우저가 소리를 막고 있는지, song: 지금 곡(1부터), changing: 다음 곡으로 바꾸는 중인지
+let status = {blocked: false, song: 1, changing: false};
 const listeners = new Set();
-export const isMusicBlocked = () => blocked;
+export const getMusicStatus = () => status;
 export function watchMusic(fn) {
     listeners.add(fn);
     return () => listeners.delete(fn);
 }
 
-function setBlocked(value) {
-    if (blocked === value) return;
-    blocked = value;
+function setStatus(patch) {
+    if (Object.keys(patch).every(k => status[k] === patch[k])) return;
+    status = {...status, ...patch};
     listeners.forEach(fn => fn());
+}
+
+const following = n => (n + 1) % TRACKS.length;
+
+// 틀 곡을 정하고 버튼의 번호를 바로 바꾼다. 소리는 준비되는 대로 따라온다.
+function choose(n) {
+    song = n;
+    setStatus({song: n + 1, changing: Boolean(active)});
 }
 
 function setup() {
@@ -64,15 +76,16 @@ function setup() {
     master.connect(ctx.destination);
     decks = [0, 1].map(() => {
         const audio = new Audio();
+        audio.preload = 'auto';
         audio.crossOrigin = 'anonymous';   // 다른 사이트의 소리를 Web Audio 로 다루려면 필요하다
         const gain = ctx.createGain();
         gain.gain.value = 0;
         ctx.createMediaElementSource(audio).connect(gain).connect(master);
-        const deck = {audio, gain, track: null, fade: 0, stopTimer: 0};
+        const deck = {audio, gain, n: null, track: null, prepared: false, fade: 0, stopTimer: 0};
         // 앞의 무음을 건너뛴다.
         audio.addEventListener('loadedmetadata', () => { audio.currentTime = deck.track[2]; });
         ['playing', 'seeked', 'timeupdate'].forEach(type => audio.addEventListener(type, () => onProgress(deck)));
-        audio.addEventListener('ended', () => { if (deck === active && !loading) playNext(SWITCH_FADE); });
+        audio.addEventListener('ended', () => { if (deck === active && !loading && deck.n === song) playNext(); });
         audio.addEventListener('error', () => onError(deck));
         return deck;
     });
@@ -102,14 +115,16 @@ function fadeOut(deck, seconds) {
 
 function tryPlay(deck) {
     ctx.resume();
+    clearTimeout(loadTimer);
+    if (deck === loading) loadTimer = setTimeout(() => { if (deck === loading && !status.blocked) onError(deck); }, 20000);
     deck.audio.play()
         .then(() => {
-            setBlocked(false);
-            setTimeout(() => { if (!silenced() && ctx.state !== 'running') setBlocked(true); }, 500);   // 곡은 도는데 소리만 막힌 경우
+            setStatus({blocked: false});
+            setTimeout(() => { if (!silenced() && ctx.state !== 'running') setStatus({blocked: true}); }, 500);   // 곡은 도는데 소리만 막힌 경우
         })
         .catch(e => {
             // 처음 들어온 사이트는, 화면을 한 번 누르기 전까지 브라우저가 소리를 막을 수 있다.
-            if (e.name === 'NotAllowedError') setBlocked(true);
+            if (e.name === 'NotAllowedError') setStatus({blocked: true});
         });
 }
 
@@ -121,9 +136,10 @@ function onProgress(deck) {
         if (audio.currentTime < track[2] - 0.2 || ctx.state !== 'running') return;
         failures = 0;
         loading = null;
+        clearTimeout(loadTimer);
         switchTo(deck, deck.fade);
-    } else if (deck === active && !loading && audio.currentTime > track[3] - SWITCH_FADE - 0.5) {
-        playNext(SWITCH_FADE);
+    } else if (deck === active && !loading && deck.n === song && audio.currentTime > track[3] - SWITCH_FADE - 0.5) {
+        playNext();
     }
 }
 
@@ -137,43 +153,68 @@ function switchTo(deck, seconds) {
         busyUntil = performance.now() + seconds * 1000;
     }
     fadeIn(deck, overlap ? seconds : START_FADE);
+    if (deck.n === song) setStatus({changing: false});
+    clearTimeout(prepareTimer);
+    prepareTimer = setTimeout(() => {
+        if (deck === active && !loading) prepare(resting(), following(deck.n));
+    }, (overlap ? seconds : START_FADE) * 1000 + 500);
 }
 
 function cancelLoading() {
     if (!loading) return;
+    clearTimeout(loadTimer);
     loading.audio.pause();
     loading = null;
 }
 
-// 쉬고 있는 재생기에 다음 곡을 올린다.
-function load(fade) {
-    cancelLoading();
-    const deck = decks.find(d => d !== active);
+const resting = () => decks.find(d => d !== active);
+
+// 재생기에 n번 곡을 올려 받기 시작한다. 아직 틀지는 않는다.
+function prepare(deck, n) {
+    if (deck.prepared && deck.n === n) return;
     clearTimeout(deck.stopTimer);
     ramp(deck.gain.gain, 0, 0.02);
-    deck.track = TRACKS[turn % TRACKS.length];
-    deck.fade = fade;
-    turn += 1;
-    loading = deck;
+    deck.audio.pause();
+    deck.n = n;
+    deck.track = TRACKS[n];
+    deck.prepared = true;
     deck.audio.src = BASE + deck.track[0];
+}
+
+// 정해진 곡(song)을 쉬고 있는 재생기에서 튼다.
+function load(fade) {
+    cancelLoading();
+    if (silenced()) return;
+    const deck = resting();
+    prepare(deck, song);
+    deck.prepared = false;      // 틀고 나면 더는 '처음부터 틀 준비가 된' 상태가 아니다
+    deck.fade = fade;
+    loading = deck;
     tryPlay(deck);
 }
 
-// 다음 곡으로 넘어간다. 앞의 두 곡이 아직 겹쳐 있으면 끝날 때까지 기다린다.
-function playNext(fade) {
+// 곡이 끝나 가면 다음 곡으로 넘어간다. 앞의 두 곡이 아직 겹쳐 있으면 끝날 때까지 기다린다.
+function playNext() {
     if (!wanted) return;
+    choose(following(song));
     clearTimeout(timer);
-    const wait = busyUntil - performance.now();
-    if (wait > 0) timer = setTimeout(() => load(fade), wait);
-    else load(fade);
+    timer = setTimeout(() => load(SWITCH_FADE), Math.max(0, busyUntil - performance.now()));
 }
 
 function onError(deck) {
+    deck.prepared = false;
     if (deck === active) active = null;
-    else if (deck === loading) loading = null;
+    else if (deck === loading) cancelLoading();
     else return;
+    if (loading) return;
     failures += 1;
-    if (wanted && !loading && failures < 3) timer = setTimeout(update, 800);
+    if (wanted && failures < 3) {               // 못 받은 곡은 건너뛰고 그다음 곡을 튼다
+        choose(following(deck.n));
+        timer = setTimeout(() => load(SWITCH_FADE), 800);
+    } else if (active) {                        // 계속 안 되면 듣던 곡을 그대로 듣는다
+        choose(active.n);
+        setStatus({changing: false});
+    }
 }
 
 const silenced = () => !wanted || held || document.hidden;
@@ -182,7 +223,6 @@ const silenced = () => !wanted || held || document.hidden;
 function update() {
     clearTimeout(timer);
     if (silenced()) {
-        if (loading) turn -= 1;     // 준비하다 만 곡은 돌아왔을 때 다시 튼다
         cancelLoading();
         if (!active || active.audio.paused) return;
         if (document.hidden) decks.forEach(d => d.audio.pause());   // 숨은 창에서는 천천히 줄일 수 없어 바로 멈춘다
@@ -190,11 +230,11 @@ function update() {
         return;
     }
     setup();
-    if (active) {                   // 듣고 있거나 멈춰 둔 곡이 있으면 그 자리에서 잇는다
+    if (active?.n === song) {       // 듣고 있거나 멈춰 둔 곡이면 그 자리에서 잇는다
         fadeIn(active, 0.6);
         if (active.audio.paused) tryPlay(active);
     } else if (!loading) {
-        load(START_FADE);
+        load(active ? SWITCH_FADE : START_FADE);
     }
 }
 
@@ -206,13 +246,26 @@ export function setMusic(on) {
     update();
 }
 
-// '다음 곡' 버튼
+/*
+    '다음 곡' 버튼
+    미리 받아 둔 곡이면 바로 넘어간다. 연달아 누르면 번호만 먼저 넘기고, 손을 멈췄을 때 그 곡을 튼다.
+    (누를 때마다 새로 받으면, 빠르게 누르는 동안 아무 곡도 나오지 않는다)
+*/
 export function skipMusic() {
     if (silenced() || !ctx) return;
+    if (!active) {                  // 첫 곡이 나오기 전이면 첫 곡부터
+        if (!loading) load(START_FADE);
+        return;
+    }
     failures = 0;
     ctx.resume();
-    busyUntil = 0;
-    playNext(SKIP_FADE);
+    cancelLoading();
+    clearTimeout(timer);
+    choose(following(song));
+    const next = resting();
+    const fading = busyUntil - performance.now();
+    if (fading <= 0 && next.prepared && next.n === song) load(SKIP_FADE);
+    else timer = setTimeout(() => load(SKIP_FADE), Math.max(250, fading));
 }
 
 // 챔피언 대사가 나오는 동안 음악을 작게 줄인다.
@@ -231,7 +284,7 @@ export function holdMusic(on) {
 
 // 브라우저가 막아 둔 소리를 시작한다. 반드시 누르거나 키를 친 순간에 불러야 한다.
 export function unblockMusic() {
-    if (!blocked || silenced()) return;
+    if (!status.blocked || silenced()) return;
     const deck = loading ?? active;
     if (deck) tryPlay(deck);
     else update();
@@ -240,7 +293,7 @@ export function unblockMusic() {
 // 막혀 있으면 화면 어디든 처음 누르는 순간 시작한다. 음악 버튼은 스스로 처리하므로 뺀다.
 for (const type of ['pointerdown', 'pointerup', 'click', 'keydown']) {
     window.addEventListener(type, e => {
-        if (blocked && !e.target.closest?.('.sound-toggle')) unblockMusic();
+        if (status.blocked && !e.target.closest?.('.sound-toggle')) unblockMusic();
     }, true);
 }
 

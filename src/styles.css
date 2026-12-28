@@ -62,9 +62,14 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
 .sound-toggle { position: relative; margin-left: auto; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border: 0; background: none; color: var(--soft); font-size: 14px; white-space: nowrap; border-radius: 8px; }
 .lang-toggle { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--soft); font-size: 14px; white-space: nowrap; }
 .sound-toggle[aria-pressed='true'], .sound-toggle:hover:not(:disabled), .lang-toggle:hover, .lang-toggle[aria-expanded='true'] { color: var(--text); }
-.skip-btn { width: 36px; height: 36px; display: grid; place-items: center; margin: 0 -20px 0 -32px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--soft); }
-.skip-btn:hover { color: var(--text); }
-.skip-btn:active { transform: scale(0.94); }
+/* 음악 버튼과 한 묶음으로 보이게 사이를 좁힌다. */
+.skip-btn { height: 36px; display: flex; align-items: center; gap: 8px; margin-left: -20px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--soft); font-size: 14px; white-space: nowrap; }
+.skip-btn:hover:not(:disabled) { color: var(--text); }
+.skip-btn:disabled { opacity: 0.4; cursor: default; }
+.skip-btn svg { transition: transform 0.15s var(--ease); }
+.skip-btn:active:not(:disabled) svg { transform: translateX(3px); }
+.skip-count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; transition: opacity 0.15s var(--ease); animation: fade 0.2s var(--ease); }
+.skip-btn[aria-busy='true'] .skip-count { opacity: 0.4; }
 .sound-toggle:disabled { opacity: 0.4; cursor: not-allowed; }
 /* 음악이 꺼져 있으면 음표에 빗금을 긋는다. */
 .sound-toggle[aria-pressed='false']::before { content: ''; position: absolute; left: 7px; top: 50%; width: 20px; height: 1.5px; background: currentColor; box-shadow: 0 1.5px 0 var(--deep); transform: rotate(45deg); }
@@ -504,16 +509,19 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
   .cast { position: static; max-height: none; }
   .event-body, .event-links, .event-stories, .event-pager { padding: 40px 32px; }
 }
-@media (max-width: 800px) {
+/* 좁아지면 음악 버튼의 글자를 숨기고 그림과 곡 번호만 남긴다. 영어는 글자가 길어서 더 일찍 숨긴다. */
+@media (max-width: 860px) {
   .lol-header, .tabs { gap: 16px; }
-  .sound-toggle span { display: none; }
-  .skip-btn { margin: 0 -8px 0 -12px; }
+  .sound-toggle span, .skip-label { display: none; }
+  .skip-btn { margin: 0 -8px 0 -12px; gap: 6px; }
 }
-@media (min-width: 741px) and (max-width: 900px) {
-  /* 영어는 글자가 길어서 조금 더 넓은 화면부터 음표만 보인다 */
+@media (min-width: 741px) and (max-width: 1100px) {
   :lang(en) .lol-header, :lang(en) .tabs { gap: 16px; }
-  :lang(en) .sound-toggle span { display: none; }
-  :lang(en) .skip-btn { margin: 0 -8px 0 -12px; }
+  :lang(en) .sound-toggle span, :lang(en) .skip-label { display: none; }
+  :lang(en) .skip-btn { margin: 0 -8px 0 -12px; gap: 6px; }
+}
+@media (min-width: 741px) and (max-width: 800px) {
+  :lang(en) .lang-toggle span { display: none; }
 }
 @media (max-width: 740px) {
   /* 머리말을 두 줄로: 이름·언어·소리 / 탭 */
@@ -525,9 +533,12 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-wrap: balance; }
   .logo-mark { height: 44px; }
   :lang(en) .logo-mark { height: 38px; }
 }
-@media (max-width: 400px) {
-  /* 영어 이름이 길어서, 좁은 휴대폰에서는 언어 버튼에 국기만 남긴다 */
-  :lang(en) .lang-toggle span { display: none; }
+@media (max-width: 440px) {
+  /* 좁은 휴대폰에서는 한 줄에 다 들어가게, 언어 버튼에 국기만 남긴다 */
+  .lang-toggle span { display: none; }
+}
+@media (max-width: 350px) {
+  .skip-count { display: none; }
 }
 @media (max-width: 600px) {
   .path { padding: 20px 16px; }

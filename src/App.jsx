@@ -9,7 +9,7 @@ import StoryReader from './components/StoryReader.jsx';
 import Timeline from './components/Timeline.jsx';
 import { loadChampionList } from './lol/api.js';
 import { lang, t } from './lol/i18n.js';
-import { isMusicBlocked, setMusic, skipMusic, unblockMusic, watchMusic } from './lol/music.js';
+import { getMusicStatus, setMusic, skipMusic, SONG_COUNT, unblockMusic, watchMusic } from './lol/music.js';
 import { CAN_PLAY_OGG } from './lol/sound.js';
 import { regionColor } from './lol/regionColor.js';
 import LangMenu from './components/LangMenu.jsx';
@@ -71,8 +71,8 @@ export default function App() {
     const [factions, setFactions] = useState(null);   // 지역 정보 (유니버스 실패 시 null)
     const [lastIndex, setLastIndex] = useState(null); // 챔피언 화면에서 마지막으로 본 순서 (전체 목록이면 -1, 아직 안 열었으면 null)
     const [musicOn, toggleMusic] = useMusicSetting(); // 배경 음악
-    const musicBlocked = useSyncExternalStore(watchMusic, isMusicBlocked);   // 브라우저가 소리를 막고 있는지 (화면을 한 번 누르면 풀린다)
-    const musicPlaying = musicOn && !musicBlocked;
+    const musicStatus = useSyncExternalStore(watchMusic, getMusicStatus);
+    const musicPlaying = musicOn && !musicStatus.blocked;   // 브라우저가 소리를 막고 있으면, 화면을 한 번 눌러야 나온다
     const [story, setStory] = useState(null);         // 읽고 있는 단편 소설 (null = 닫힘)
     const listScrollRef = useRef(0);                  // 챔피언을 고르기 직전, 전체 목록의 스크롤 위치
     const [loadError, setLoadError] = useState(false);
@@ -163,7 +163,7 @@ export default function App() {
                 </nav>
                 <button
                     className="sound-toggle"
-                    onClick={musicOn && musicBlocked ? unblockMusic : toggleMusic}
+                    onClick={musicOn && musicStatus.blocked ? unblockMusic : toggleMusic}
                     disabled={!CAN_PLAY_OGG}
                     aria-pressed={musicPlaying}
                     aria-label={t('배경 음악', 'Background music')}
@@ -176,9 +176,18 @@ export default function App() {
                     <Music size={18} strokeWidth={1.5}/>
                     <span>{musicPlaying ? t('음악 켜짐', 'Music on') : musicOn ? t('음악 듣기', 'Play music') : t('음악 꺼짐', 'Music off')}</span>
                 </button>
-                {/* 음악이 꺼져 있으면 안 보이지만 자리는 남겨 둔다. 켜고 끌 때 옆 버튼이 움직이지 않게. */}
-                <button className="skip-btn" onClick={skipMusic} style={{visibility: musicPlaying ? 'visible' : 'hidden'}} aria-label={t('다음 곡', 'Next song')} title={t('다음 곡', 'Next song')}>
+                {/* 누르면 번호가 바로 바뀌고, 곡을 받는 동안에는 번호가 흐려진다. */}
+                <button
+                    className="skip-btn"
+                    onClick={skipMusic}
+                    disabled={!musicOn || !CAN_PLAY_OGG}
+                    aria-busy={musicStatus.changing}
+                    aria-label={t(`다음 곡 (지금 ${SONG_COUNT}곡 중 ${musicStatus.song}번째)`, `Next song (now ${musicStatus.song} of ${SONG_COUNT})`)}
+                    title={t(`다음 곡 틀기 (지금 ${SONG_COUNT}곡 중 ${musicStatus.song}번째)`, `Play the next song (now ${musicStatus.song} of ${SONG_COUNT})`)}
+                >
                     <SkipForward size={18} strokeWidth={1.5}/>
+                    <span className="skip-label">{t('다음 곡', 'Next')}</span>
+                    <span className="skip-count" key={musicStatus.song}>{musicStatus.song}/{SONG_COUNT}</span>
                 </button>
                 <LangMenu/>
             </header>
