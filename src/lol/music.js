@@ -1,4 +1,4 @@
-import { CAN_PLAY_OGG } from './sound.js';
+import { CAN_PLAY_OGG, createPlayer, getAudioContext, playEvenIfMuted } from './sound.js';
 
 /*
     배경 음악
@@ -70,17 +70,19 @@ function choose(n) {
 
 function setup() {
     if (ctx) return;
-    ctx = new AudioContext();
+    ctx = getAudioContext();
+    // 전화가 오는 등 기기가 소리를 멈추면, 다음에 화면을 누를 때 다시 시작한다.
+    ctx.addEventListener('statechange', () => {
+        setTimeout(() => { if (active && !silenced() && ctx.state !== 'running') setStatus({blocked: true}); }, 500);
+    });
     master = ctx.createGain();
     master.gain.value = ducked ? 0.45 : 1;
     master.connect(ctx.destination);
     decks = [0, 1].map(() => {
-        const audio = new Audio();
-        audio.preload = 'auto';
-        audio.crossOrigin = 'anonymous';   // 다른 사이트의 소리를 Web Audio 로 다루려면 필요하다
         const gain = ctx.createGain();
         gain.gain.value = 0;
-        ctx.createMediaElementSource(audio).connect(gain).connect(master);
+        gain.connect(master);
+        const audio = createPlayer(gain);
         const deck = {audio, gain, n: null, track: null, prepared: false, fade: 0, stopTimer: 0};
         // 앞의 무음을 건너뛴다.
         audio.addEventListener('loadedmetadata', () => { audio.currentTime = deck.track[2]; });
@@ -252,6 +254,7 @@ export function setMusic(on) {
     (누를 때마다 새로 받으면, 빠르게 누르는 동안 아무 곡도 나오지 않는다)
 */
 export function skipMusic() {
+    playEvenIfMuted();
     if (silenced() || !ctx) return;
     if (!active) {                  // 첫 곡이 나오기 전이면 첫 곡부터
         if (!loading) load(START_FADE);
@@ -291,7 +294,7 @@ export function unblockMusic() {
 }
 
 // 막혀 있으면 화면 어디든 처음 누르는 순간 시작한다. 음악 버튼은 스스로 처리하므로 뺀다.
-for (const type of ['pointerdown', 'pointerup', 'click', 'keydown']) {
+for (const type of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) {
     window.addEventListener(type, e => {
         if (status.blocked && !e.target.closest?.('.sound-toggle')) unblockMusic();
     }, true);

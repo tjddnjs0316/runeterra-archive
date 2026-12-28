@@ -11,6 +11,7 @@
     "stories": "node scripts/build-stories.mjs"
   },
   "dependencies": {
+    "@wasm-audio-decoders/ogg-vorbis": "^0.1.20",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

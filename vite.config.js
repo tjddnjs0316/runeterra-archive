@@ -11,7 +11,8 @@ function serviceWorker() {
         apply: 'build',
         generateBundle(_, bundle) {
             const pictures = ['favicon.svg', 'home.webp', 'regions/unaffiliated.webp', ...readdirSync('public/start').map(f => `start/${f}`)];
-            const built = Object.keys(bundle).filter(f => /\.(js|css)$/.test(f)).sort();
+            // 아이폰용 ogg 재생 파일은 필요한 기기만 받게 뺀다. (어차피 음악은 인터넷이 있어야 나온다)
+            const built = Object.keys(bundle).filter(f => /\.(js|css)$/.test(f) && !f.includes('ogg-vorbis')).sort();
             const source = readFileSync('src/sw.js', 'utf8');
             const hash = createHash('sha256').update(source).update(readFileSync('index.html')).update(built.join());
             pictures.forEach(f => hash.update(readFileSync(`public/${f}`)));

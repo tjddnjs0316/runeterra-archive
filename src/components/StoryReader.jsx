@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 import { loadStory, sizedImage, universeLink } from '../lol/api.js';
 import { lang, t } from '../lol/i18n.js';
+import { useBackToClose } from '../lol/route.js';
 
 /*
     단편 소설 읽기 창 (화면 위에 겹쳐 뜨는 창)
@@ -22,6 +23,8 @@ export default function StoryReader({story, onClose}) {
             .catch(() => { if (!ignore) setFailed(true); });
         return () => { ignore = true; };
     }, [story.slug, storyLang]);
+
+    useBackToClose(true, onClose);
 
     // 창이 열려 있는 동안: Esc 로 닫기 + 뒤 페이지 스크롤 막기
     useEffect(() => {

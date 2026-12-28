@@ -6,7 +6,7 @@ import { iconUrl, loadChampionDetail, voiceUrl } from '../lol/api.js';
 import { t } from '../lol/i18n.js';
 import { duckMusic } from '../lol/music.js';
 import { searchChampions } from '../lol/search.js';
-import { CAN_PLAY_OGG } from '../lol/sound.js';
+import { CAN_PLAY_OGG, createPlayer, getAudioContext, playEvenIfMuted } from '../lol/sound.js';
 
 /*
     도감 화면: 왼쪽 검색·필터·아이콘 목록 + 오른쪽 챔피언 카드
@@ -36,7 +36,7 @@ export default function Dex({champions, factions, index, setIndex, visible, onOp
 
     /*
         선택 대사 재생
-        Audio 객체 하나를 useRef 에 담아 두고 계속 다시 쓴다. (챔피언을 바꾸면 이전 소리를 멈추고 새 소리를 튼다)
+        재생기 하나를 useRef 에 담아 두고 계속 다시 쓴다. (챔피언을 바꾸면 이전 소리를 멈추고 새 소리를 튼다)
         저절로 나오면 놀라므로, "대사 듣기" 버튼을 눌렀을 때만 나온다.
     */
     const audioRef = useRef(null);
@@ -45,8 +45,11 @@ export default function Dex({champions, factions, index, setIndex, visible, onOp
     function playVoice(c) {
         if (!CAN_PLAY_OGG) return;
         if (!audioRef.current) {
-            const audio = new Audio();
-            audio.volume = 0.5;   // 게임 파일 그대로는 커서 절반으로 줄인다
+            const ctx = getAudioContext();
+            const volume = ctx.createGain();
+            volume.gain.value = 0.5;   // 게임 파일 그대로는 커서 절반으로 줄인다
+            volume.connect(ctx.destination);
+            const audio = createPlayer(volume);
             audio.addEventListener('play', () => setPlaying(true));   // 받아 오는 동안에도 버튼이 바로 바뀐다
             audio.addEventListener('playing', () => setPlaying(true));
             audio.addEventListener('pause', () => setPlaying(false));
@@ -57,6 +60,8 @@ export default function Dex({champions, factions, index, setIndex, visible, onOp
         const audio = audioRef.current;
         audio.pause();
         audio.src = voiceUrl(c);
+        playEvenIfMuted();
+        getAudioContext().resume();
         // play() 는 Promise 를 돌려준다. 막히거나 실패해도 화면이 멈추지 않도록 catch 로 받는다.
         audio.play().catch(() => setPlaying(false));
     }

@@ -4,6 +4,7 @@ import { iconUrl, loadFaction, loadStories, sizedImage, universeLink } from '../
 import { lang, plural, t } from '../lol/i18n.js';
 import { holdMusic } from '../lol/music.js';
 import { regionColor } from '../lol/regionColor.js';
+import { useBackToClose } from '../lol/route.js';
 import { TIMELINE } from '../lol/timeline.js';
 import EventList from './EventList.jsx';
 import StartPage from './StartPage.jsx';
@@ -125,6 +126,7 @@ function RegionPage({faction, champions, stories, onBack, onOpenChampion, onOpen
     const [showAll, setShowAll] = useState(false);
     const [showEvents, setShowEvents] = useState(false);
     const [photo, setPhoto] = useState(null);     // 크게 보는 풍경 사진
+    useBackToClose(photo !== null, () => setPhoto(null));
 
     useEffect(() => {
         if (faction.slug === 'unaffiliated') return;

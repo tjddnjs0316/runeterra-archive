@@ -11,11 +11,12 @@ const isApple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigato
 const insideOtherApp = /KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|Line\//i.test(ua);
 export const guideKind = insideOtherApp ? 'other-app' : isApple ? 'apple' : 'android';
 
-const isApp = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;   // 이미 앱으로 연 화면인지
+const installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;   // 이미 앱으로 연 화면인지
 const isPhone = window.matchMedia('(pointer: coarse)').matches;                                            // 손가락으로 쓰는 기기인지
+export const isApp = installed && isPhone;     // 앱 모양(위 막대, 아래 메뉴)으로 보여줄지. 컴퓨터에 설치하면 사이트 모양 그대로 쓴다
 
 let installEvent = null;
-let canInstall = isPhone && !isApp;
+let canInstall = isPhone && !installed;
 const listeners = new Set();
 const tell = () => listeners.forEach(f => f());
 
@@ -45,6 +46,7 @@ export function askInstall() {
 }
 
 export function setupApp() {
+    document.documentElement.classList.toggle('app', isApp);   // styles.css 가 앱 모양으로 바꿀 때 본다
     // 영어로 보는 사람에게는 영어 이름으로 설치되게 한다.
     if (lang === 'en') {
         document.querySelector('link[rel=manifest]').href = './manifest.en.webmanifest';

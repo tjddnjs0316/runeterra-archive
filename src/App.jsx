@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Music, SkipForward } from 'lucide-react';
+import { AppBar, AppTabs } from './components/AppShell.jsx';
 import Dex from './components/Dex.jsx';
 import Home from './components/Home.jsx';
 import Relations from './components/Relations.jsx';
@@ -9,8 +10,9 @@ import StoryReader from './components/StoryReader.jsx';
 import Timeline from './components/Timeline.jsx';
 import { loadChampionList } from './lol/api.js';
 import { lang, t } from './lol/i18n.js';
+import { isApp } from './lol/install.js';
 import { getMusicStatus, setMusic, skipMusic, SONG_COUNT, unblockMusic, watchMusic } from './lol/music.js';
-import { CAN_PLAY_OGG } from './lol/sound.js';
+import { CAN_PLAY_OGG, playEvenIfMuted } from './lol/sound.js';
 import { regionColor } from './lol/regionColor.js';
 import LangMenu from './components/LangMenu.jsx';
 import Logo from './components/Logo.jsx';
@@ -150,47 +152,58 @@ export default function App() {
         ['timeline', t('연대기', 'Timeline'), '#/timeline'],
     ];
 
+    // 음악 켜기 · 다음 곡 버튼. 사이트의 머리말과 앱의 위 막대가 같이 쓴다.
+    const soundButtons = (
+        <>
+            <button
+                className="sound-toggle"
+                onClick={() => { playEvenIfMuted(); (musicOn && musicStatus.blocked ? unblockMusic : toggleMusic)(); }}
+                disabled={!CAN_PLAY_OGG}
+                aria-pressed={musicPlaying}
+                aria-label={t('배경 음악', 'Background music')}
+                title={!CAN_PLAY_OGG
+                    ? t('이 브라우저에서는 음악을 틀 수 없어요.', 'This browser cannot play the music.')
+                    : musicPlaying
+                        ? t('누르면 음악이 꺼져요.', 'Click to turn the music off.')
+                        : t('누르면 음악이 나와요.', 'Click to play the music.')}
+            >
+                <Music size={18} strokeWidth={1.5}/>
+                <span>{musicPlaying ? t('음악 켜짐', 'Music on') : musicOn ? t('음악 듣기', 'Play music') : t('음악 꺼짐', 'Music off')}</span>
+            </button>
+            {/* 누르면 번호가 바로 바뀌고, 곡을 받는 동안에는 번호가 흐려진다. */}
+            <button
+                className="skip-btn"
+                onClick={skipMusic}
+                disabled={!musicOn || !CAN_PLAY_OGG}
+                aria-busy={musicStatus.changing}
+                aria-label={t(`다음 곡 (지금 ${SONG_COUNT}곡 중 ${musicStatus.song}번째)`, `Next song (now ${musicStatus.song} of ${SONG_COUNT})`)}
+                title={t(`다음 곡 틀기 (지금 ${SONG_COUNT}곡 중 ${musicStatus.song}번째)`, `Play the next song (now ${musicStatus.song} of ${SONG_COUNT})`)}
+            >
+                <SkipForward size={18} strokeWidth={1.5}/>
+                <span className="skip-label">{t('다음 곡', 'Next')}</span>
+                <span className="skip-count" key={musicStatus.song}>{musicStatus.song}/{SONG_COUNT}</span>
+            </button>
+        </>
+    );
+
     return (
         <div className={`lol page-${page}${champion && page === 'champions' ? ' has-sidebar' : ''}`} style={{'--accent': accent}}>
-            <header className="lol-header">
-                <Logo/>
-                <nav className="tabs">
-                    {tabs.map(([value, label, href]) => (
-                        <a key={value} className={page === value ? 'tab active' : 'tab'} href={href} aria-current={page === value ? 'page' : undefined}>
-                            {label}
-                        </a>
-                    ))}
-                </nav>
-                <button
-                    className="sound-toggle"
-                    onClick={musicOn && musicStatus.blocked ? unblockMusic : toggleMusic}
-                    disabled={!CAN_PLAY_OGG}
-                    aria-pressed={musicPlaying}
-                    aria-label={t('배경 음악', 'Background music')}
-                    title={!CAN_PLAY_OGG
-                        ? t('이 브라우저에서는 음악을 틀 수 없어요.', 'This browser cannot play the music.')
-                        : musicPlaying
-                            ? t('누르면 음악이 꺼져요.', 'Click to turn the music off.')
-                            : t('누르면 음악이 나와요.', 'Click to play the music.')}
-                >
-                    <Music size={18} strokeWidth={1.5}/>
-                    <span>{musicPlaying ? t('음악 켜짐', 'Music on') : musicOn ? t('음악 듣기', 'Play music') : t('음악 꺼짐', 'Music off')}</span>
-                </button>
-                {/* 누르면 번호가 바로 바뀌고, 곡을 받는 동안에는 번호가 흐려진다. */}
-                <button
-                    className="skip-btn"
-                    onClick={skipMusic}
-                    disabled={!musicOn || !CAN_PLAY_OGG}
-                    aria-busy={musicStatus.changing}
-                    aria-label={t(`다음 곡 (지금 ${SONG_COUNT}곡 중 ${musicStatus.song}번째)`, `Next song (now ${musicStatus.song} of ${SONG_COUNT})`)}
-                    title={t(`다음 곡 틀기 (지금 ${SONG_COUNT}곡 중 ${musicStatus.song}번째)`, `Play the next song (now ${musicStatus.song} of ${SONG_COUNT})`)}
-                >
-                    <SkipForward size={18} strokeWidth={1.5}/>
-                    <span className="skip-label">{t('다음 곡', 'Next')}</span>
-                    <span className="skip-count" key={musicStatus.song}>{musicStatus.song}/{SONG_COUNT}</span>
-                </button>
-                <LangMenu/>
-            </header>
+            {isApp ? (
+                <AppBar page={page} title={pageName}>{soundButtons}<LangMenu/></AppBar>
+            ) : (
+                <header className="lol-header">
+                    <Logo/>
+                    <nav className="tabs">
+                        {tabs.map(([value, label, href]) => (
+                            <a key={value} className={page === value ? 'tab active' : 'tab'} href={href} aria-current={page === value ? 'page' : undefined}>
+                                {label}
+                            </a>
+                        ))}
+                    </nav>
+                    {soundButtons}
+                    <LangMenu/>
+                </header>
+            )}
 
             {page === 'home' && <Home champions={champions} factions={factions}/>}
 
@@ -240,6 +253,7 @@ export default function App() {
 
             {/* 인물 관계도에서는 안내문이 오른쪽 설명 칸의 맨 아래에 들어간다. (Relations.jsx) */}
             {!centerChampion && <Footer/>}
+            {isApp && <AppTabs page={page}/>}
             {story && <StoryReader story={story} onClose={() => setStory(null)}/>}
         </div>
     );
